@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Structured Portfolio Data — Rehman Ali, Full-Stack Software Engineer
-   Plain, human, outcome-focused copy. Zero AI jargon, zero fake telemetry.
+   Structured Portfolio Data — Rehman Ali, Full Stack Web Automation
+   Authentic, client-focused independent builder & AI-assisted workflow copy.
    ========================================================================== */
 
 export const PROFILE = {
   name: 'Rehman Ali',
-  role: 'Full-Stack Software Engineer',
+  role: 'Full Stack Web Automation',
   email: 'abdulrehmanb119@gmail.com',
   phone: '0325-2951875',
   phoneHref: 'tel:+923252951875',
@@ -14,204 +14,186 @@ export const PROFILE = {
 
 export const PROJECTS = [
   {
-    id: 'pulsedb',
-    name: 'PulseDB',
-    category: 'Distributed systems',
-    filterKey: 'systems',
-    year: '2026',
-    tagline: 'Real-time event ingestion and query engine for high-traffic web apps',
+    id: 'client-portal',
+    name: 'Client & Compliance Portal',
+    category: 'Business portals',
+    filterKey: 'portals',
+    year: 'Featured',
+    tagline: 'Centralized client tracking, deadline alerts, and organized document delivery',
     summary:
-      'Built an edge telemetry pipeline across 12 regions that reduced p99 query latency from 410 ms to 28 ms.',
+      'A custom web portal built for service teams to track client deliverables, surface upcoming compliance deadlines, and keep required files organized in one place.',
     metrics: [
-      { value: '28 ms', label: 'p99 query time' },
-      { value: '420k/s', label: 'peak events' },
-      { value: '99.99%', label: 'uptime' }
+      { value: 'Role-Based', label: 'Client & team access' },
+      { value: 'Automated', label: 'Deadline alerts' },
+      { value: 'Centralized', label: 'Document hub' }
     ],
     architecture: [
-      { name: 'Edge Gateways', sub: '12 Regions' },
-      { name: 'Stream Log', sub: 'Batched Ingest' },
-      { name: 'Columnar Store', sub: 'ClickHouse' },
-      { name: 'Trace Explorer', sub: 'Web Interface' }
+      { name: 'Client Login', sub: 'Secure Auth' },
+      { name: 'Task Tracker', sub: 'Live Statuses' },
+      { name: 'Document Vault', sub: 'Structured Files' },
+      { name: 'Alert Engine', sub: 'Deadline Notices' }
     ],
-    challenge:
-      'Existing monitoring tools delayed trace visibility during traffic spikes and made high-volume event filtering slow for product engineers.',
-    solution:
-      'Designed an edge batching pipeline paired with partitioned columnar storage and a fast browser trace viewer capable of filtering tens of thousands of spans smoothly.',
-    stack: ['TypeScript', 'Node.js', 'ClickHouse', 'Kafka', 'Go', 'PostgreSQL', 'Docker']
+    problem:
+      'Client requests, compliance deadlines, and supporting documents were scattered across email threads and chat messages, leading to missed follow-ups and time-consuming manual check-ins.',
+    built:
+      'Built a clean browser-based portal with dedicated client and admin views, automated due-date reminders, structured document uploads, and filterable status tracking across every active account.',
+    outcome:
+      'Replaced fragmented email chains with a single source of truth so teams stay ahead of deadlines and clients can check progress or upload files without back-and-forth messages.',
+    stack: ['React', 'TypeScript', 'Firebase', 'Tailwind CSS', 'Automated Alerts']
   },
   {
-    id: 'clearledger',
-    name: 'ClearLedger',
-    category: 'Distributed systems',
-    filterKey: 'systems',
-    year: '2025',
-    tagline: 'Double-entry financial ledger with strict retry safety and live audits',
-    summary:
-      'Engineered a multi-currency accounting core and operations dashboard handling $18M in monthly volume with zero balance discrepancies.',
-    metrics: [
-      { value: '$18M', label: 'monthly settled' },
-      { value: '3.4 ms', label: 'write commit' },
-      { value: 'Zero', label: 'balance drift' }
-    ],
-    architecture: [
-      { name: 'Payment API', sub: 'Idempotent' },
-      { name: 'Ledger Store', sub: 'PostgreSQL 16' },
-      { name: 'Event Worker', sub: 'Outbox Sync' },
-      { name: 'Audit Portal', sub: 'Live Reports' }
-    ],
-    challenge:
-      'Duplicate webhooks and concurrent transfers across payment providers created reconciliation mismatches and slow end-of-day closes.',
-    solution:
-      'Modeled immutable balanced journal entries inside partitioned PostgreSQL tables with strict idempotency keys and a real-time reconciliation console.',
-    stack: ['TypeScript', 'PostgreSQL', 'Go', 'Redis', 'gRPC', 'Terraform']
-  },
-  {
-    id: 'atelier-sync',
-    name: 'Atelier Sync',
-    category: 'Developer tools',
-    filterKey: 'tools',
-    year: '2025',
-    tagline: 'Local-first API design workspace with instant breaking-change checks',
-    summary:
-      'Created a fast browser workbench for authoring OpenAPI specs, catching breaking payload edits early, and generating typed clients.',
-    metrics: [
-      { value: '14 ms', label: 'local check' },
-      { value: '38%', label: 'faster reviews' },
-      { value: 'Offline', label: 'local-first' }
-    ],
-    architecture: [
-      { name: 'Local Storage', sub: 'IndexedDB' },
-      { name: 'Spec Checker', sub: 'WebAssembly' },
-      { name: 'Mock Server', sub: 'Browser Worker' },
-      { name: 'Client Output', sub: 'TypeScript' }
-    ],
-    challenge:
-      'Frontend and backend teams frequently shipped mismatched API payloads, catching breaking changes only after staging deploys.',
-    solution:
-      'Built an offline-capable schema studio that parses OpenAPI 3.1 directly in the browser and highlights incompatible changes before pull requests open.',
-    stack: ['TypeScript', 'WebAssembly', 'IndexedDB', 'OpenAPI 3.1', 'CSS']
-  },
-  {
-    id: 'relaykit',
-    name: 'RelayKit',
+    id: 'ops-dashboard',
+    name: 'Invoicing & Operations Dashboard',
     category: 'Web platforms',
     filterKey: 'platforms',
-    year: '2024',
-    tagline: 'Reliable outbound webhook delivery with per-customer isolation',
+    year: 'Featured',
+    tagline: 'Clean browser-based workflow replacing manual spreadsheets and ad-hoc tracking',
     summary:
-      'Built fair-queued delivery workers, automatic circuit breakers, and a self-serve replay dashboard that cut integration support tickets by 61%.',
+      'A practical operations and billing web app that consolidates client orders, payment statuses, and printable invoices inside one fast dashboard.',
     metrics: [
-      { value: '6.2M', label: 'daily events' },
-      { value: '-61%', label: 'support load' },
-      { value: '120 ms', label: 'median delivery' }
+      { value: 'Live View', label: 'Orders & billing' },
+      { value: 'Structured', label: 'Database records' },
+      { value: 'One-Click', label: 'Invoice export' }
     ],
     architecture: [
-      { name: 'Event Intake', sub: 'Signed Hooks' },
-      { name: 'Fair Queues', sub: 'Per Tenant' },
-      { name: 'Workers', sub: 'Auto Backoff' },
-      { name: 'Replay UI', sub: 'Self-Serve' }
+      { name: 'Web Dashboard', sub: 'React Interface' },
+      { name: 'Cloud Database', sub: 'Firebase Store' },
+      { name: 'Billing Logic', sub: 'Auto Totals' },
+      { name: 'PDF Export', sub: 'Clean Invoices' }
     ],
-    challenge:
-      'A single unresponsive customer server could clog shared queues and delay billing notifications for everyone else.',
-    solution:
-      'Isolated delivery concurrency per customer with automatic backoff and gave teams a clear delivery log with one-click event replay.',
-    stack: ['Node.js', 'Redis Streams', 'PostgreSQL', 'React', 'AWS ECS']
+    problem:
+      'Day-to-day billing and job tracking depended on fragile multi-tab spreadsheets where copy-paste errors, version conflicts, and slow invoice formatting slowed down operations.',
+    built:
+      'Designed and shipped a responsive web dashboard with validated entry forms, automatic subtotal and balance calculations, instant search and filtering, and print-ready digital invoice generation.',
+    outcome:
+      'Eliminated manual spreadsheet errors, cut weekly invoicing overhead, and gave business owners clear visibility into pending and completed work from desktop or mobile.',
+    stack: ['React', 'TypeScript', 'Firebase', 'HTML5 / CSS3', 'REST APIs']
   },
   {
-    id: 'canvasdoc',
-    name: 'CanvasDoc',
-    category: 'Web platforms',
-    filterKey: 'platforms',
-    year: '2024',
-    tagline: 'Real-time collaborative technical writing workspace for engineering teams',
+    id: 'doc-pipeline',
+    name: 'Document & Reporting Pipeline',
+    category: 'Automation & tools',
+    filterKey: 'automation',
+    year: 'Featured',
+    tagline: 'Streamlined data extraction, automated PDF generation, and client notifications',
     summary:
-      'Shipped a lightweight multiplayer editor with live presence, structured architecture diagrams, and clean PDF export.',
+      'An automated back-office workflow that turns structured form and spreadsheet entries into formatted PDF reports and triggers timely client updates.',
     metrics: [
-      { value: '24 ms', label: 'live sync' },
-      { value: '18 KB', label: 'editor bundle' },
-      { value: '60 fps', label: 'smooth canvas' }
+      { value: 'Automated', label: 'PDF reporting' },
+      { value: 'Synced', label: 'Sheets & APIs' },
+      { value: 'Instant', label: 'Client notices' }
     ],
     architecture: [
-      { name: 'Editor View', sub: 'Rich Canvas' },
-      { name: 'Sync Layer', sub: 'WebSockets' },
-      { name: 'History', sub: 'Snapshots' },
-      { name: 'Export', sub: 'Clean PDF' }
+      { name: 'Data Intake', sub: 'Forms & Sheets' },
+      { name: 'Parser Step', sub: 'Structured Sync' },
+      { name: 'PDF Builder', sub: 'Clean Templates' },
+      { name: 'Delivery', sub: 'Email & Alerts' }
     ],
-    challenge:
-      'Engineering specs lived scattered across docs, diagrams, and chat threads, going out of date within weeks of implementation.',
-    solution:
-      'Unified focused long-form writing with embedded live diagrams and versioned review threads in a fast, low-overhead web app.',
-    stack: ['TypeScript', 'WebSockets', 'Yjs', 'PostgreSQL', 'Cloudflare Workers']
+    problem:
+      'Team members spent hours every week copying raw figures from forms and Google Sheets into formatted documents, exporting PDFs by hand, and emailing clients individually.',
+    built:
+      'Created an automated reporting pipeline connecting structured input sources with templated PDF generation, clean data validation, and automatic delivery notifications.',
+    outcome:
+      'Turned a repetitive manual reporting process into a reliable one-click workflow with consistent formatting and faster client communication.',
+    stack: ['JavaScript', 'Google Workspace', 'Sheets Automation', 'REST APIs', 'AI Workflows']
+  },
+  {
+    id: 'service-suite',
+    name: 'Business Website & Service Suite',
+    category: 'Web platforms',
+    filterKey: 'platforms',
+    year: 'Featured',
+    tagline: 'Modern responsive web presence with direct client inquiry workflows',
+    summary:
+      'A fast, conversion-focused business website built for clear service positioning, effortless mobile browsing, and direct WhatsApp and email lead capture.',
+    metrics: [
+      { value: 'Mobile-First', label: 'Responsive UI' },
+      { value: 'Direct', label: 'Inquiry capture' },
+      { value: 'Fast Host', label: 'Global edge CDN' }
+    ],
+    architecture: [
+      { name: 'Brand Landing', sub: 'Responsive UI' },
+      { name: 'Service Showcase', sub: 'Clear Hierarchy' },
+      { name: 'Lead Capture', sub: 'Direct Routing' },
+      { name: 'Edge Hosting', sub: 'Vercel / Cloudflare' }
+    ],
+    problem:
+      'Outdated templates and cluttered landing pages made services hard to understand on mobile devices and added friction before potential clients could reach out.',
+    built:
+      'Crafted a clean, responsive web presence with clear service breakdowns, fast-loading visual assets, and direct one-tap WhatsApp and inquiry form workflows hosted on modern edge infrastructure.',
+    outcome:
+      'Delivered a sharp, trustworthy first impression on every screen size with a frictionless path from visitor to direct client conversation.',
+    stack: ['HTML5 / CSS3', 'React', 'Tailwind CSS', 'Vercel', 'Cloudflare']
   }
 ];
 
 export const CRAFT_LAYERS = {
   frontend: {
-    headline: 'Interfaces that feel natural on every screen.',
+    headline: 'Responsive interfaces, client portals, and interactive dashboards.',
     summary:
-      'I build web applications with clean structure, responsive layouts, and fluid interactions that work just as effortlessly on a phone as on a desktop monitor.',
+      'I design and build clean browser-based interfaces that are intuitive from day one—so clients and internal teams can get work done without training manuals or clutter.',
     callouts: [
-      { figure: 'Fast loads', caption: 'Lean pages that open cleanly without heavy framework bloat' },
-      { figure: 'Accessible', caption: 'Full keyboard navigation, legible contrast, and clear focus states' }
+      { figure: 'React & TypeScript', caption: 'Modern component architecture for portals, dashboards, and web apps' },
+      { figure: 'HTML5, CSS3 & Tailwind', caption: 'Responsive layouts and crisp UI/UX tailored for mobile and desktop' }
     ],
     pillars: [
       {
-        title: 'Responsive layout craft',
-        body: 'Spacing, typography, and touch targets tailored deliberately for mobile, tablet, and widescreen displays.'
+        title: 'Custom client portals',
+        body: 'Clear, structured workspaces where clients can log in, review progress, share files, and stay updated.'
       },
       {
-        title: 'Fluid interactions',
-        body: 'Restrained transitions and instant visual feedback that clarify navigation without distracting from content.'
+        title: 'Interactive dashboards',
+        body: 'Practical views that turn messy spreadsheets into searchable, filterable screens built around daily tasks.'
       },
       {
-        title: 'Maintainable UI systems',
-        body: 'Reusable components and shared design tokens so teams can ship new screens quickly and consistently.'
+        title: 'Modern UI/UX craft',
+        body: 'Clear typography, balanced spacing, and smooth interactions that feel polished on phones, tablets, and desktops.'
       }
     ]
   },
   backend: {
-    headline: 'APIs and databases built to stay dependable.',
+    headline: 'Databases, authentication, and third-party integrations.',
     summary:
-      'From relational data modeling to high-volume endpoints, I design backend services that handle retries gracefully and keep critical business data accurate.',
+      'I connect your frontend to structured data, secure user logins, and automated workflows—keeping everything practical, reliable, and easy to manage.',
     callouts: [
-      { figure: 'Safe writes', caption: 'Idempotent endpoints and database constraints that prevent duplicate records' },
-      { figure: 'Clear contracts', caption: 'Well-typed APIs that keep frontend and backend teams moving in sync' }
+      { figure: 'Firebase & Auth', caption: 'Structured cloud databases and role-based user access without heavy overhead' },
+      { figure: 'APIs & Workspace', caption: 'REST APIs, Google Workspace / Sheets automation, and clean data sync' }
     ],
     pillars: [
       {
-        title: 'Relational data modeling',
-        body: 'Clean PostgreSQL schemas, thoughtful indexing, and transactional integrity built to hold up as tables grow.'
+        title: 'Structured cloud databases',
+        body: 'Clean data schemas in Firebase and relational stores that keep client records, invoices, and statuses accurate.'
       },
       {
-        title: 'Resilient service design',
-        body: 'Bounded timeouts, fair rate limits, and clean background queues that keep traffic spikes from cascading.'
+        title: 'Google Workspace & Sheets automation',
+        body: 'Connecting forms, spreadsheets, documents, and notifications so routine office tasks run automatically.'
       },
       {
-        title: 'Actionable visibility',
-        body: 'Structured logging and clear error reporting so issues are diagnosed in minutes rather than hours.'
+        title: 'REST APIs & integrations',
+        body: 'Linking payment tools, messaging channels, and external services into one streamlined workflow.'
       }
     ]
   },
   cloud: {
-    headline: 'Calm, automated deployments from commit to production.',
+    headline: 'Fast hosting, version control, and AI-assisted delivery.',
     summary:
-      'Infrastructure should stay predictable and easy to reason about. I set up repeatable cloud environments and automated release pipelines so shipping is routine.',
+      'By pairing modern hosting platforms with AI-accelerated prototyping and clean version control, I take ideas from initial concept to live URL quickly without sacrificing quality.',
     callouts: [
-      { figure: 'Zero downtime', caption: 'Progressive rollouts with automated health checks and quick rollback' },
-      { figure: 'Reproducible', caption: 'Version-controlled environments across local development, staging, and production' }
+      { figure: 'Vercel, Netlify & Cloudflare', caption: 'Fast, reliable HTTPS hosting with zero-friction updates' },
+      { figure: 'AI-Accelerated Prototyping', caption: 'Early live previews and rapid iterations driven by your direct feedback' }
     ],
     pillars: [
       {
-        title: 'Automated delivery',
-        body: 'CI/CD pipelines that verify builds, run automated checks, and deploy cleanly without manual steps.'
+        title: 'Fast edge deployment',
+        body: 'Clean launches on Vercel, Netlify, or Cloudflare so your site or portal loads quickly anywhere.'
       },
       {
-        title: 'Edge performance',
-        body: 'Global caching, optimized media delivery, and strict HTTPS so visitors load pages fast anywhere.'
+        title: 'Version-controlled delivery',
+        body: 'Organized repositories and predictable updates using GitHub so every change is tracked and reversible.'
       },
       {
-        title: 'Security by default',
-        body: 'Least-privilege access, clean secret handling, and sensible HTTP headers configured from day one.'
+        title: 'Clean handover & ownership',
+        body: 'Clear setup documentation and full access handed directly to you—never locked into a black box.'
       }
     ]
   }

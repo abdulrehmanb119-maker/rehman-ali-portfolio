@@ -595,22 +595,27 @@ function openCaseStudy(projectId) {
     </div>
 
     <div>
-      <h3 class="sheet-section-title">System architecture</h3>
+      <h3 class="sheet-section-title">Workflow overview</h3>
       <div class="arch-diagram">${archHtml}</div>
     </div>
 
     <div>
-      <h3 class="sheet-section-title">Problem context</h3>
-      <p class="sheet-prose">${project.challenge}</p>
+      <h3 class="sheet-section-title">The Problem</h3>
+      <p class="sheet-prose">${project.problem}</p>
     </div>
 
     <div>
-      <h3 class="sheet-section-title">Engineering approach</h3>
-      <p class="sheet-prose">${project.solution}</p>
+      <h3 class="sheet-section-title">What I Built</h3>
+      <p class="sheet-prose">${project.built}</p>
     </div>
 
     <div>
-      <h3 class="sheet-section-title">Technologies</h3>
+      <h3 class="sheet-section-title">Key Outcome</h3>
+      <p class="sheet-prose">${project.outcome}</p>
+    </div>
+
+    <div>
+      <h3 class="sheet-section-title">Tools &amp; stack</h3>
       <div class="sheet-stack">
         ${project.stack.map((tech) => `<span class="stack-tag">${tech}</span>`).join('')}
       </div>
