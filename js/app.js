@@ -545,9 +545,10 @@ function openCaseStudy(projectId) {
   const backdrop = $('#sheet-backdrop');
   const dialog = $('.sheet-dialog', backdrop || document);
   const content = $('#sheet-content');
-  const kicker = $('#sheet-kicker');
   const prevLabel = $('#sheet-prev-label');
   const nextLabel = $('#sheet-next-label');
+  const counter = $('#sheet-counter');
+  const topbarTitle = $('#sheet-topbar-title');
   if (!project || !backdrop || !content) return;
 
   if (!backdrop.classList.contains('is-open')) {
@@ -559,70 +560,95 @@ function openCaseStudy(projectId) {
   const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
   if (prevLabel) prevLabel.textContent = prevProject.name;
   if (nextLabel) nextLabel.textContent = nextProject.name;
-  if (kicker) kicker.textContent = `${project.category} · ${project.year}`;
+  if (topbarTitle) topbarTitle.textContent = project.name;
+  if (counter) {
+    counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(PROJECTS.length).padStart(2, '0')}`;
+  }
 
-  const archHtml = project.architecture
+  const stepsHtml = project.architecture
     .map(
       (node, i) => `
-      <div class="arch-node">
-        <div class="arch-node-name">${node.name}</div>
-        <div class="arch-node-sub">${node.sub}</div>
-      </div>
-      ${
-        i < project.architecture.length - 1
-          ? `<svg class="icon arch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`
-          : ''
-      }`
+      <li class="sheet-step">
+        <span class="sheet-step-index tabular">${String(i + 1).padStart(2, '0')}</span>
+        <span class="sheet-step-name">${node.name}</span>
+        <span class="sheet-step-sub">${node.sub}</span>
+      </li>`
     )
     .join('');
 
   content.innerHTML = `
-    <div>
-      <h2 id="sheet-title" class="sheet-title">${project.name}</h2>
-      <p class="sheet-subtitle">${project.tagline}</p>
-    </div>
+    <figure class="sheet-hero">
+      <img src="${project.image}" alt="${project.imageAlt || project.name}" loading="eager" decoding="async">
+    </figure>
 
-    <div class="sheet-metrics">
-      ${project.metrics
-        .map(
-          (m) => `
-        <div class="project-metric">
-          <span class="project-metric-val tabular">${m.value}</span>
-          <span class="project-metric-label">${m.label}</span>
-        </div>`
-        )
-        .join('')}
-    </div>
+    <div class="sheet-body">
+      <header class="sheet-intro">
+        <p class="sheet-kicker">${project.category} · ${project.year}</p>
+        <h2 id="sheet-title" class="sheet-title">${project.name}</h2>
+        <p class="sheet-subtitle">${project.tagline}</p>
+      </header>
 
-    <div>
-      <h3 class="sheet-section-title">Workflow overview</h3>
-      <div class="arch-diagram">${archHtml}</div>
-    </div>
+      <dl class="sheet-pillars" aria-label="Project highlights">
+        ${project.metrics
+          .map(
+            (m) => `
+          <div class="sheet-pillar">
+            <dt class="sheet-pillar-val tabular">${m.value}</dt>
+            <dd class="sheet-pillar-label">${m.label}</dd>
+          </div>`
+          )
+          .join('')}
+      </dl>
 
-    <div>
-      <h3 class="sheet-section-title">The Problem</h3>
-      <p class="sheet-prose">${project.problem}</p>
-    </div>
+      <section class="sheet-editorial-row" aria-label="Workflow overview">
+        <h3 class="sheet-section-title">Workflow overview</h3>
+        <ol class="sheet-steps">${stepsHtml}</ol>
+      </section>
 
-    <div>
-      <h3 class="sheet-section-title">What I Built</h3>
-      <p class="sheet-prose">${project.built}</p>
-    </div>
+      <section class="sheet-editorial-row">
+        <h3 class="sheet-section-title">The Problem</h3>
+        <p class="sheet-prose">${project.problem}</p>
+      </section>
 
-    <div>
-      <h3 class="sheet-section-title">Key Outcome</h3>
-      <p class="sheet-prose">${project.outcome}</p>
-    </div>
+      <section class="sheet-editorial-row">
+        <h3 class="sheet-section-title">What I Built</h3>
+        <p class="sheet-prose">${project.built}</p>
+      </section>
 
-    <div>
-      <h3 class="sheet-section-title">Tools &amp; stack</h3>
-      <div class="sheet-stack">
-        ${project.stack.map((tech) => `<span class="stack-tag">${tech}</span>`).join('')}
+      <section class="sheet-editorial-row">
+        <h3 class="sheet-section-title">Key Outcome</h3>
+        <p class="sheet-prose">${project.outcome}</p>
+      </section>
+
+      <section class="sheet-editorial-row">
+        <h3 class="sheet-section-title">Tools &amp; stack</h3>
+        <div class="sheet-stack">
+          ${project.stack.map((tech) => `<span class="stack-tag">${tech}</span>`).join('')}
+        </div>
+      </section>
+
+      <div class="sheet-cta-band">
+        <p class="sheet-cta-copy">Have a similar workflow in mind?</p>
+        <button id="sheet-inquire-btn" class="btn btn-primary-dark sheet-cta-btn" type="button">
+          <span>Start a conversation</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
       </div>
     </div>
   `;
 
-  if (dialog) dialog.scrollTop = 0;
+  $('#sheet-inquire-btn', content)?.addEventListener('click', () => {
+    closeCaseStudy();
+    const contactEl = $('#contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+
+  if (dialog) {
+    dialog.scrollTop = 0;
+    dialog.classList.remove('is-scrolled');
+  }
   backdrop.classList.add('is-open');
   backdrop.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
@@ -641,9 +667,18 @@ function closeCaseStudy() {
 
 function initCaseStudyModal() {
   const backdrop = $('#sheet-backdrop');
+  const dialog = $('.sheet-dialog', backdrop || document);
   const closeBtn = $('#sheet-close');
   const prevBtn = $('#sheet-prev');
   const nextBtn = $('#sheet-next');
+
+  dialog?.addEventListener(
+    'scroll',
+    () => {
+      dialog.classList.toggle('is-scrolled', dialog.scrollTop > 160);
+    },
+    { passive: true }
+  );
 
   $$('.project-card[data-project]').forEach((card) => {
     const id = card.dataset.project;

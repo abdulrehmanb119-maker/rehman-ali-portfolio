@@ -19,6 +19,8 @@ export const PROJECTS = [
     category: 'Business portals',
     filterKey: 'portals',
     year: 'Featured',
+    image: './assets/project-telemetry.webp',
+    imageAlt: 'Client and compliance portal interface visual',
     tagline: 'Centralized client tracking, deadline alerts, and organized document delivery',
     summary:
       'A custom web portal built for service teams to track client deliverables, surface upcoming compliance deadlines, and keep required files organized in one place.',
@@ -47,6 +49,8 @@ export const PROJECTS = [
     category: 'Web platforms',
     filterKey: 'platforms',
     year: 'Featured',
+    image: './assets/project-ledger.webp',
+    imageAlt: 'Invoicing and operations dashboard visual',
     tagline: 'Clean browser-based workflow replacing manual spreadsheets and ad-hoc tracking',
     summary:
       'A practical operations and billing web app that consolidates client orders, payment statuses, and printable invoices inside one fast dashboard.',
@@ -75,6 +79,8 @@ export const PROJECTS = [
     category: 'Automation & tools',
     filterKey: 'automation',
     year: 'Featured',
+    image: './assets/project-platform.webp',
+    imageAlt: 'Automated document and reporting pipeline visual',
     tagline: 'Streamlined data extraction, automated PDF generation, and client notifications',
     summary:
       'An automated back-office workflow that turns structured form and spreadsheet entries into formatted PDF reports and triggers timely client updates.',
@@ -103,6 +109,8 @@ export const PROJECTS = [
     category: 'Web platforms',
     filterKey: 'platforms',
     year: 'Featured',
+    image: './assets/hero-stage.webp',
+    imageAlt: 'Business website and service suite studio visual',
     tagline: 'Modern responsive web presence with direct client inquiry workflows',
     summary:
       'A fast, conversion-focused business website built for clear service positioning, effortless mobile browsing, and direct WhatsApp and email lead capture.',

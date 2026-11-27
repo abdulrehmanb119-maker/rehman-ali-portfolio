@@ -660,21 +660,24 @@
   <!-- Case Study Slide-Up Sheet Modal -->
   <div id="sheet-backdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <div class="sheet-dialog">
-      <div class="sheet-header">
-        <span id="sheet-kicker" style="font-size: 13px; color: var(--dark-text-muted);">Case study</span>
+      <div class="sheet-topbar">
+        <span class="sheet-grabber" aria-hidden="true"></span>
+        <span id="sheet-topbar-title" class="sheet-topbar-title"></span>
         <button id="sheet-close" class="sheet-close" type="button" aria-label="Close case study">
-          <span>Close</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div id="sheet-content" class="sheet-content"></div>
       <div class="sheet-footer">
-        <button id="sheet-prev" class="sheet-nav-btn" type="button">
+        <button id="sheet-prev" class="sheet-nav-btn sheet-nav-prev" type="button" aria-label="Previous case study">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-          <span id="sheet-prev-label">Previous</span>
+          <span class="sheet-nav-short">Prev</span>
+          <span id="sheet-prev-label" class="sheet-nav-full">Previous</span>
         </button>
-        <button id="sheet-next" class="sheet-nav-btn" type="button">
-          <span id="sheet-next-label">Next</span>
+        <span id="sheet-counter" class="sheet-counter tabular" aria-live="polite">01 / 04</span>
+        <button id="sheet-next" class="sheet-nav-btn sheet-nav-next" type="button" aria-label="Next case study">
+          <span class="sheet-nav-short">Next</span>
+          <span id="sheet-next-label" class="sheet-nav-full">Next</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
