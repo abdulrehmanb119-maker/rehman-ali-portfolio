@@ -113,19 +113,26 @@ function initScrollChoreography() {
       header.dataset.surface = activeSurface;
     }
 
-    // Active nav link spy
-    let currentId = '';
-    const offset = 120;
-    for (const sec of spySections) {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= offset && rect.bottom > offset) {
-        currentId = `#${sec.id}`;
-        break;
+    // Active nav link spy (only for in-page hash nav links; multi-page routes use aria-current="page")
+    const hasHashNav = navLinks.some((link) => (link.getAttribute('href') || '').startsWith('#'));
+    if (hasHashNav) {
+      let currentId = '';
+      const offset = 120;
+      for (const sec of spySections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= offset && rect.bottom > offset) {
+          currentId = `#${sec.id}`;
+          break;
+        }
       }
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === currentId);
+      });
+    } else {
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('aria-current') === 'page');
+      });
     }
-    navLinks.forEach((link) => {
-      link.classList.toggle('is-active', link.getAttribute('href') === currentId);
-    });
 
     const reduced = isMotionReduced();
 
@@ -642,6 +649,8 @@ function openCaseStudy(projectId) {
     const contactEl = $('#contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth', block: 'start' });
+    } else {
+      window.location.href = `./contact.html?project=${encodeURIComponent(project.name)}`;
     }
   });
 
@@ -717,17 +726,45 @@ function initCaseStudyModal() {
 }
 
 /* --------------------------------------------------------------------------
-   12. Contact Interactions
+   12. Contact Interactions & Topic Selector
    -------------------------------------------------------------------------- */
 function initContact() {
   const form = $('#contact-form');
   const feedback = $('#form-feedback');
+  const topicPills = $$('.topic-pill');
+  const topicInput = $('#contact-topic');
+  const copyEmailBtn = $('#copy-email-btn');
+
+  // Pre-fill note if arriving from a Case Study CTA (?project=...)
+  const params = new URLSearchParams(window.location.search);
+  const refProject = params.get('project');
+  const messageEl = $('#contact-message');
+  if (refProject && messageEl && !messageEl.value.trim()) {
+    messageEl.value = `Interested in a workflow similar to ${refProject}.`;
+  }
+
+  topicPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      topicPills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+      if (topicInput) topicInput.value = pill.dataset.topic || '';
+    });
+  });
+
+  copyEmailBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      showToast('Email copied');
+    } catch {
+      showToast(PROFILE.email);
+    }
+  });
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = $('#contact-name')?.value.trim();
     const email = $('#contact-email')?.value.trim();
     const message = $('#contact-message')?.value.trim();
+    const topic = topicInput?.value.trim();
 
     if (!name || !email || !message) {
       feedback.textContent = 'Please complete your name, email, and project note';
@@ -742,14 +779,39 @@ function initContact() {
     }
 
     feedback.classList.remove('is-error');
-    feedback.textContent = `Message prepared for ${PROFILE.name}. Direct email: ${PROFILE.email}`;
+    const topicNote = topic ? ` (${topic})` : '';
+    feedback.textContent = `Message prepared for ${PROFILE.name}${topicNote}. Direct email: ${PROFILE.email}`;
     showToast('Inquiry noted');
     form.reset();
   });
 }
 
 /* --------------------------------------------------------------------------
-   13. Interactive 3D Card Tilt & Draggable 3D Spatial Prism
+   13. Interactive FAQ Hairline Accordion (Process / About Page)
+   -------------------------------------------------------------------------- */
+function initFaqAccordion() {
+  const items = $$('.faq-item');
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const btn = $('.faq-trigger', item);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        $('.faq-trigger', other)?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   14. Interactive 3D Card Tilt & Draggable 3D Spatial Prism
    -------------------------------------------------------------------------- */
 function init3DInteractions() {
   if (isMotionReduced()) return;
@@ -823,5 +885,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCraftExplorer();
   initCaseStudyModal();
   initContact();
+  initFaqAccordion();
   init3DInteractions();
 });

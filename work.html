@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Work — Rehman Ali</title>
+  <meta name="description" content="Selected client portals, operations dashboards, automated PDF pipelines, and responsive business websites built by Rehman Ali.">
+  <meta name="theme-color" content="#060606">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060606'/%3E%3Cpath d='M11 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L21 22' stroke='%23f5f5f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+</head>
+<body>
+
+  <header id="site-header" class="site-header" data-surface="dark">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-mark" aria-label="Rehman Ali home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19V5h6.5a4 4 0 0 1 0 8H7"/>
+            <path d="m13 13 4.5 6"/>
+          </svg>
+        </span>
+        <span>Rehman Ali</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="./index.html">Home</a></li>
+          <li><a class="nav-link is-active" href="./work.html" aria-current="page">Work</a></li>
+          <li><a class="nav-link" href="./services.html">Services</a></li>
+          <li><a class="nav-link" href="./about.html">Process</a></li>
+          <li><a class="nav-link" href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./contact.html" class="nav-cta">Get in touch</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
+          <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-links">
+      <a href="./index.html" style="--item-delay: 20ms"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./work.html" aria-current="page" style="--item-delay: 55ms"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./services.html" style="--item-delay: 90ms"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./about.html" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./contact.html" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+    </div>
+
+    <div class="mobile-drawer-footer">
+      <p style="font-size: 13px; color: var(--dark-text-muted);">Direct contact</p>
+      <div class="mobile-drawer-actions">
+        <a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark">WhatsApp</a>
+        <a href="mailto:abdulrehmanb119@gmail.com" class="btn btn-secondary-dark">Email</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Subpage Hero -->
+    <section class="page-hero" data-surface-band="dark" aria-labelledby="work-page-heading">
+      <div class="container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker hero-enter" style="--enter-delay: 0ms">Selected Work · 04 Case Studies</p>
+          <h1 id="work-page-heading" class="page-hero-title hero-enter" style="--enter-delay: 55ms">
+            Practical tools built for real workflows
+          </h1>
+          <p class="page-hero-lead hero-enter" style="--enter-delay: 110ms">
+            Every project is tailored to eliminate manual busywork—combining clean browser interfaces, structured databases, and reliable automations. Select any project below to inspect the full case study.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Filterable Work Grid — Porcelain Light Band -->
+    <section id="work" class="section-light" data-surface-band="light" aria-label="Filterable case studies">
+      <div class="container">
+        <div class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="section-kicker">Filter by domain</p>
+            <h2 class="section-title">Client portals, platforms &amp; automation</h2>
+          </div>
+
+          <div id="work-filter" class="segmented" role="group" aria-label="Filter projects by domain">
+            <div class="segmented-thumb" aria-hidden="true"></div>
+            <button class="segmented-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="segmented-btn" type="button" data-filter="platforms" aria-pressed="false">Web platforms</button>
+            <button class="segmented-btn" type="button" data-filter="portals" aria-pressed="false">Business portals</button>
+            <button class="segmented-btn" type="button" data-filter="automation" aria-pressed="false">Automation &amp; tools</button>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <!-- Project 1: Business portals -->
+          <article class="project-card project-card--lead" data-project="client-portal" data-category="portals" tabindex="0" role="button" aria-label="Inspect Client and Compliance Management Portal case study" data-reveal>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Business portals</span>
+                  <span class="project-year">Featured</span>
+                </div>
+                <h3 class="project-name">Client &amp; Compliance Portal</h3>
+                <p class="project-summary">
+                  Centralized client tracking, automated deadline alerts, and structured document organization built to replace messy email threads.
+                </p>
+              </div>
+
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val">Role-Based</span>
+                    <span class="project-metric-label">Client &amp; team access</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val">Automated</span>
+                    <span class="project-metric-label">Deadline alerts</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val">Centralized</span>
+                    <span class="project-metric-label">Document hub</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>View case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <img
+                src="./assets/portal-ui.webp"
+                alt="Client and Compliance Management Portal interface showing compliance overview and document vault"
+                width="1376"
+                height="768"
+                loading="eager"
+              >
+            </div>
+          </article>
+
+          <!-- Project 2: Web platforms -->
+          <article class="project-card project-card--wide project-card--obsidian" data-project="ops-dashboard" data-category="platforms" tabindex="0" role="button" aria-label="Inspect Digital Invoicing and Operations Dashboard case study" data-reveal style="--reveal-delay: 45ms">
+            <div class="project-media" style="max-height: 300px;">
+              <img
+                src="./assets/invoicing-ui.webp"
+                alt="Digital Invoicing and Operations Dashboard interface showing live orders, invoice ledger, and PDF export"
+                width="1376"
+                height="768"
+                loading="lazy"
+              >
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Web platforms</span>
+                  <span class="project-year">Featured</span>
+                </div>
+                <h3 class="project-name">Invoicing &amp; Operations Dashboard</h3>
+                <p class="project-summary">
+                  Clean browser-based billing and operations workflow replacing manual spreadsheets with structured records and one-click invoice exports.
+                </p>
+              </div>
+
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val">Live View</span>
+                    <span class="project-metric-label">Orders &amp; billing</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val">One-Click</span>
+                    <span class="project-metric-label">Invoice export</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>View case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Automation & tools -->
+          <article class="project-card project-card--narrow" data-project="doc-pipeline" data-category="automation" tabindex="0" role="button" aria-label="Inspect Automated Document and Reporting Pipeline case study" data-reveal style="--reveal-delay: 90ms">
+            <div class="project-media" style="max-height: 240px;">
+              <img
+                src="./assets/pipeline-ui.webp"
+                alt="Automated Document and Reporting Pipeline workflow showing data intake, PDF report builder, and client delivery"
+                width="1376"
+                height="768"
+                loading="lazy"
+              >
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Automation &amp; tools</span>
+                  <span class="project-year">Featured</span>
+                </div>
+                <h3 class="project-name">Document &amp; Reporting Pipeline</h3>
+                <p class="project-summary">
+                  Streamlined data extraction, templated PDF generation, and automated client notifications replacing repetitive manual formatting.
+                </p>
+              </div>
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val">Automated</span>
+                    <span class="project-metric-label">PDF reporting</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val">Instant</span>
+                    <span class="project-metric-label">Client notices</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>View case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Web platforms -->
+          <article class="project-card project-card--lead" data-project="service-suite" data-category="platforms" tabindex="0" role="button" aria-label="Inspect Interactive Business Website and Service Suite case study" data-reveal>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Web platforms</span>
+                  <span class="project-year">Featured</span>
+                </div>
+                <h3 class="project-name">Business Website &amp; Service Suite</h3>
+                <p class="project-summary">
+                  Modern responsive business web presence crafted for instant clarity, fast mobile browsing, and direct client inquiry workflows.
+                </p>
+              </div>
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val">Mobile-First</span>
+                    <span class="project-metric-label">Responsive UI</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val">Direct</span>
+                    <span class="project-metric-label">Inquiry capture</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val">Fast Host</span>
+                    <span class="project-metric-label">Global edge CDN</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>View case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <img
+                src="./assets/website-ui.webp"
+                alt="Responsive business website and direct client inquiry interface in dark mode"
+                width="1376"
+                height="768"
+                loading="lazy"
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Band -->
+    <section class="closing-band" data-surface-band="dark" aria-labelledby="work-cta-heading">
+      <div class="container closing-band-inner" data-reveal>
+        <div class="closing-band-copy">
+          <p class="section-kicker">Custom Builds</p>
+          <h2 id="work-cta-heading" class="section-title">Need a portal, dashboard, or automation tailored to your team?</h2>
+        </div>
+
+        <div class="closing-band-actions">
+          <a href="./contact.html" class="btn btn-primary-dark">
+            <span>Start a conversation</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a href="./services.html" class="btn btn-secondary-dark">View services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-surface-band="dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand-name">Rehman Ali</p>
+          <p class="footer-brand-desc">
+            Full Stack Web Automation — fast web applications, custom client portals, dashboards, and practical workflow automations.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Pages</p>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./work.html" aria-current="page">Work</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./about.html">Process</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Direct</p>
+          <ul class="footer-links">
+            <li><a href="mailto:abdulrehmanb119@gmail.com" class="contact-email-value">abdulrehmanb119@gmail.com</a></li>
+            <li><a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer">WhatsApp: 0325-2951875</a></li>
+            <li><a href="tel:+923252951875">Call: 0325-2951875</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-inner">
+        <p>© 2026 Rehman Ali</p>
+        <a href="#top" class="footer-top-link">
+          <span>Back to top</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Slide-Up Sheet Modal -->
+  <div id="sheet-backdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-dialog">
+      <div class="sheet-topbar">
+        <span class="sheet-grabber" aria-hidden="true"></span>
+        <span id="sheet-topbar-title" class="sheet-topbar-title"></span>
+        <button id="sheet-close" class="sheet-close" type="button" aria-label="Close case study">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div id="sheet-content" class="sheet-content"></div>
+      <div class="sheet-footer">
+        <button id="sheet-prev" class="sheet-nav-btn sheet-nav-prev" type="button" aria-label="Previous case study">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span class="sheet-nav-short">Prev</span>
+          <span id="sheet-prev-label" class="sheet-nav-full">Previous</span>
+        </button>
+        <span id="sheet-counter" class="sheet-counter tabular" aria-live="polite">01 / 04</span>
+        <button id="sheet-next" class="sheet-nav-btn sheet-nav-next" type="button" aria-label="Next case study">
+          <span class="sheet-nav-short">Next</span>
+          <span id="sheet-next-label" class="sheet-nav-full">Next</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js?v=4"></script>
+</body>
+</html>

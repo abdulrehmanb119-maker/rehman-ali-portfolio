@@ -16,15 +16,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=3">
-  <link rel="stylesheet" href="./css/styles.css?v=3">
+  <link rel="stylesheet" href="./css/tokens.css?v=4">
+  <link rel="stylesheet" href="./css/styles.css?v=4">
 </head>
 <body>
 
   <!-- Adaptive Translucent Apple Navigation -->
   <header id="site-header" class="site-header" data-surface="dark">
     <div class="container nav-inner">
-      <a href="#top" class="brand-mark" aria-label="Rehman Ali home">
+      <a href="./index.html" class="brand-mark" aria-label="Rehman Ali home">
         <span class="brand-glyph" aria-hidden="true">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 19V5h6.5a4 4 0 0 1 0 8H7"/>
@@ -36,16 +36,16 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a class="nav-link" href="#highlights">Highlights</a></li>
-          <li><a class="nav-link" href="#work">Selected work</a></li>
-          <li><a class="nav-link" href="#craft">Capabilities</a></li>
-          <li><a class="nav-link" href="#experience">Process</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="nav-link is-active" href="./index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="./work.html">Work</a></li>
+          <li><a class="nav-link" href="./services.html">Services</a></li>
+          <li><a class="nav-link" href="./about.html">Process</a></li>
+          <li><a class="nav-link" href="./contact.html">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="#contact" class="nav-cta">Get in touch</a>
+        <a href="./contact.html" class="nav-cta">Get in touch</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
           <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
@@ -57,11 +57,11 @@
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="#highlights" style="--item-delay: 20ms"><span>Highlights</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="#work" style="--item-delay: 55ms"><span>Selected work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="#craft" style="--item-delay: 90ms"><span>Capabilities</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="#experience" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="#contact" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./index.html" aria-current="page" style="--item-delay: 20ms"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./work.html" style="--item-delay: 55ms"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./services.html" style="--item-delay: 90ms"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./about.html" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="./contact.html" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     </div>
 
     <div class="mobile-drawer-footer">
@@ -88,11 +88,11 @@
         </p>
 
         <div class="hero-actions hero-enter" style="--enter-delay: 165ms">
-          <a href="#work" class="btn btn-primary-dark">
-            <span>Selected work</span>
+          <a href="./work.html" class="btn btn-primary-dark">
+            <span>Explore work</span>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </a>
-          <a href="#contact" class="btn btn-secondary-dark">Get in touch</a>
+          <a href="./contact.html" class="btn btn-secondary-dark">Start a project</a>
         </div>
       </div>
 
@@ -277,26 +277,22 @@
       </div>
     </section>
 
-    <!-- Section 4: Selected Work — Porcelain Light Band -->
-    <section id="work" class="section-light" data-surface-band="light" aria-labelledby="work-heading">
+    <!-- Section 4: Featured Work Preview — Porcelain Light Band -->
+    <section id="featured-work" class="section-light" data-surface-band="light" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-head section-head-split" data-reveal>
           <div>
-            <p class="section-kicker">Selected work</p>
+            <p class="section-kicker">Featured work</p>
             <h2 id="work-heading" class="section-title">Practical tools built for real workflows</h2>
           </div>
 
-          <div id="work-filter" class="segmented" role="group" aria-label="Filter projects by domain">
-            <div class="segmented-thumb" aria-hidden="true"></div>
-            <button class="segmented-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
-            <button class="segmented-btn" type="button" data-filter="platforms" aria-pressed="false">Web platforms</button>
-            <button class="segmented-btn" type="button" data-filter="portals" aria-pressed="false">Business portals</button>
-            <button class="segmented-btn" type="button" data-filter="automation" aria-pressed="false">Automation &amp; tools</button>
-          </div>
+          <a href="./work.html" class="btn btn-secondary-light">
+            <span>View all 4 case studies</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
 
         <div class="work-grid">
-          <!-- Project 1: Business portals -->
           <article class="project-card project-card--lead" data-project="client-portal" data-category="portals" tabindex="0" role="button" aria-label="Inspect Client and Compliance Management Portal case study" data-reveal>
             <div class="project-body">
               <div>
@@ -343,7 +339,6 @@
             </div>
           </article>
 
-          <!-- Project 2: Web platforms -->
           <article class="project-card project-card--wide project-card--obsidian" data-project="ops-dashboard" data-category="platforms" tabindex="0" role="button" aria-label="Inspect Digital Invoicing and Operations Dashboard case study" data-reveal style="--reveal-delay: 45ms">
             <div class="project-media" style="max-height: 300px;">
               <img
@@ -385,7 +380,6 @@
             </div>
           </article>
 
-          <!-- Project 3: Automation & tools -->
           <article class="project-card project-card--narrow" data-project="doc-pipeline" data-category="automation" tabindex="0" role="button" aria-label="Inspect Automated Document and Reporting Pipeline case study" data-reveal style="--reveal-delay: 90ms">
             <div class="project-media" style="max-height: 240px;">
               <img
@@ -425,235 +419,111 @@
               </div>
             </div>
           </article>
-
-          <!-- Project 4: Web platforms (Full-width balanced lead row) -->
-          <article class="project-card project-card--lead" data-project="service-suite" data-category="platforms" tabindex="0" role="button" aria-label="Inspect Interactive Business Website and Service Suite case study" data-reveal>
-            <div class="project-body">
-              <div>
-                <div class="project-meta-row">
-                  <span class="project-category">Web platforms</span>
-                  <span class="project-year">Featured</span>
-                </div>
-                <h3 class="project-name">Business Website &amp; Service Suite</h3>
-                <p class="project-summary">
-                  Modern responsive business web presence crafted for instant clarity, fast mobile browsing, and direct client inquiry workflows.
-                </p>
-              </div>
-              <div>
-                <div class="project-metrics">
-                  <div class="project-metric">
-                    <span class="project-metric-val">Mobile-First</span>
-                    <span class="project-metric-label">Responsive UI</span>
-                  </div>
-                  <div class="project-metric">
-                    <span class="project-metric-val">Direct</span>
-                    <span class="project-metric-label">Inquiry capture</span>
-                  </div>
-                  <div class="project-metric">
-                    <span class="project-metric-val">Fast Host</span>
-                    <span class="project-metric-label">Global edge CDN</span>
-                  </div>
-                </div>
-                <span class="project-action">
-                  <span>View case study</span>
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                </span>
-              </div>
-            </div>
-
-            <div class="project-media">
-              <img
-                src="./assets/website-ui.webp"
-                alt="Responsive business website and direct client inquiry interface in dark mode"
-                width="1376"
-                height="768"
-                loading="lazy"
-              >
-            </div>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Capabilities — Borderless Apple Editorial Stage -->
-    <section id="craft" class="section-dark" data-surface-band="dark" aria-labelledby="craft-heading">
+    <!-- Section 5: Capabilities Preview Strip — Dark Obsidian Band -->
+    <section class="section-dark" data-surface-band="dark" aria-labelledby="services-preview-heading">
       <div class="container">
         <div class="section-head section-head-split" data-reveal>
           <div>
-            <p class="section-kicker">Capabilities</p>
-            <h2 id="craft-heading" class="section-title">How every layer works together</h2>
+            <p class="section-kicker">Services &amp; Stack</p>
+            <h2 id="services-preview-heading" class="section-title">What I design, build, and automate</h2>
           </div>
 
-          <div id="craft-switcher" class="segmented" role="tablist" aria-label="Capabilities">
-            <div class="segmented-thumb" aria-hidden="true"></div>
-            <button class="segmented-btn" role="tab" type="button" data-layer="frontend" aria-selected="true">Web Applications</button>
-            <button class="segmented-btn" role="tab" type="button" data-layer="backend" aria-selected="false">Backend &amp; Data</button>
-            <button class="segmented-btn" role="tab" type="button" data-layer="cloud" aria-selected="false">Deployment &amp; Workflows</button>
-          </div>
+          <a href="./services.html" class="btn btn-secondary-dark">
+            <span>Explore capabilities</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
         </div>
 
-        <div id="craft-editorial" class="craft-editorial" data-reveal style="--reveal-delay: 50ms">
-          <div>
-            <h3 id="craft-headline" class="craft-lead-title"></h3>
-            <p id="craft-summary" class="craft-lead-summary"></p>
-            <div id="craft-callouts" class="craft-callouts"></div>
+        <div class="home-services-grid" data-reveal>
+          <div class="home-service-item">
+            <span class="home-service-num tabular">01</span>
+            <h3 class="home-service-title">Web Applications</h3>
+            <p class="home-service-desc">
+              Responsive interfaces, custom client portals, and interactive dashboards built with React, TypeScript, and modern UI/UX.
+            </p>
           </div>
-
-          <ul id="craft-pillars" class="craft-pillars"></ul>
+          <div class="home-service-item">
+            <span class="home-service-num tabular">02</span>
+            <h3 class="home-service-title">Backend &amp; Data</h3>
+            <p class="home-service-desc">
+              Structured Firebase databases, role-based authentication, REST APIs, and Google Workspace / Sheets automation.
+            </p>
+          </div>
+          <div class="home-service-item">
+            <span class="home-service-num tabular">03</span>
+            <h3 class="home-service-title">Deployment &amp; Workflows</h3>
+            <p class="home-service-desc">
+              Fast edge hosting on Vercel, Netlify, and Cloudflare paired with AI-accelerated prototyping and clean ownership handover.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: How We Work Together & Core Stack — Porcelain Light Band -->
-    <section id="experience" class="section-light" data-surface-band="light" aria-labelledby="experience-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker">Process</p>
-          <h2 id="experience-heading" class="section-title">How We Work Together</h2>
-          <p class="section-lead">
-            A clear three-step workflow designed to take your idea from first conversation to a live, maintainable product.
+    <!-- Section 6: Closing Editorial CTA Band -->
+    <section class="closing-band" data-surface-band="dark" aria-labelledby="closing-heading">
+      <div class="container closing-band-inner" data-reveal>
+        <div class="closing-band-copy">
+          <p class="section-kicker">Start a conversation</p>
+          <h2 id="closing-heading" class="section-title">Have a workflow, portal, or website in mind?</h2>
+          <p class="section-lead" style="margin-top: 14px;">
+            Reach out directly with your goals and let's turn it into a clean, working product—without bloated timelines.
           </p>
         </div>
 
-        <div class="timeline" data-reveal>
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 01</span>
-            <div>
-              <h3 class="timeline-role">Discovery &amp; Scope</h3>
-              <p class="timeline-org">Workflow &amp; Planning</p>
-            </div>
-            <p class="timeline-summary">
-              We map out your exact workflow, goals, and must-have features before writing a line of code.
-            </p>
-          </div>
-
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 02</span>
-            <div>
-              <h3 class="timeline-role">Rapid Build &amp; Preview</h3>
-              <p class="timeline-org">Iterative Delivery</p>
-            </div>
-            <p class="timeline-summary">
-              You get a working live preview early, with fast iterations based on your direct feedback.
-            </p>
-          </div>
-
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 03</span>
-            <div>
-              <h3 class="timeline-role">Launch &amp; Handover</h3>
-              <p class="timeline-org">Deployment &amp; Ownership</p>
-            </div>
-            <p class="timeline-summary">
-              Clean deployment on reliable hosting with full documentation so you own and control everything.
-            </p>
-          </div>
-        </div>
-
-        <div class="capabilities-grid" data-reveal>
-          <div class="capability-card">
-            <h3 class="capability-title">Web Applications</h3>
-            <p class="capability-desc">
-              Responsive interfaces, client portals, and interactive dashboards.
-            </p>
-            <ul class="capability-list">
-              <li>React &amp; TypeScript <span>Frontend</span></li>
-              <li>HTML5 / CSS3 &amp; Tailwind <span>Styling</span></li>
-              <li>Modern UI/UX <span>Design</span></li>
-            </ul>
-          </div>
-
-          <div class="capability-card">
-            <h3 class="capability-title">Backend &amp; Data</h3>
-            <p class="capability-desc">
-              Databases, authentication, and third-party integrations.
-            </p>
-            <ul class="capability-list">
-              <li>Firebase &amp; Structured Data <span>Database</span></li>
-              <li>REST APIs <span>Integrations</span></li>
-              <li>Google Workspace / Sheets <span>Automation</span></li>
-            </ul>
-          </div>
-
-          <div class="capability-card">
-            <h3 class="capability-title">Deployment &amp; Workflows</h3>
-            <p class="capability-desc">
-              Fast hosting, version control, and AI-assisted delivery.
-            </p>
-            <ul class="capability-list">
-              <li>Vercel, Netlify &amp; Cloudflare <span>Hosting</span></li>
-              <li>GitHub <span>Version Control</span></li>
-              <li>AI-Accelerated Prototyping <span>Delivery</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 7: Contact — Clean Apple Editorial Hairline Rows -->
-    <section id="contact" class="section-dark" data-surface-band="dark" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-grid">
-          <div data-reveal>
-            <p class="section-kicker">Contact</p>
-            <h2 id="contact-heading" class="section-title">Let's build something together</h2>
-            <p class="section-lead" style="margin-top: 16px;">
-              Have a project, internal tool, or website in mind? Reach out directly and let's turn it into a working product.
-            </p>
-
-            <div class="contact-list">
-              <a class="contact-row" href="mailto:abdulrehmanb119@gmail.com">
-                <div>
-                  <span class="contact-row-label">Email</span>
-                  <span class="contact-row-value contact-email-value">abdulrehmanb119@gmail.com</span>
-                </div>
-                <svg class="icon contact-row-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7"/>
-                  <path d="M7 7h10v10"/>
-                </svg>
-              </a>
-
-              <a class="contact-row" href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer">
-                <div>
-                  <span class="contact-row-label">WhatsApp &amp; Mobile</span>
-                  <span class="contact-row-value tabular">0325-2951875</span>
-                </div>
-                <svg class="icon contact-row-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7"/>
-                  <path d="M7 7h10v10"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <form id="contact-form" class="contact-form" novalidate data-reveal style="--reveal-delay: 50ms">
-            <div class="field">
-              <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="contact-email">Email</label>
-              <input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="contact-message">Project or idea</label>
-              <textarea id="contact-message" name="message" placeholder="Brief summary, timeline, and goals" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary-dark">Send message</button>
-            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
-          </form>
+        <div class="closing-band-actions">
+          <a href="./contact.html" class="btn btn-primary-dark">
+            <span>Get in touch</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a href="./about.html" class="btn btn-secondary-dark">How we work</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" data-surface-band="dark">
-    <div class="container footer-inner">
-      <p>© 2026 Rehman Ali</p>
-      <a href="#top" class="footer-top-link">
-        <span>Back to top</span>
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-      </a>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand-name">Rehman Ali</p>
+          <p class="footer-brand-desc">
+            Full Stack Web Automation — fast web applications, custom client portals, dashboards, and practical workflow automations.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Pages</p>
+          <ul class="footer-links">
+            <li><a href="./index.html" aria-current="page">Home</a></li>
+            <li><a href="./work.html">Work</a></li>
+            <li><a href="./services.html">Services</a></li>
+            <li><a href="./about.html">Process</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Direct</p>
+          <ul class="footer-links">
+            <li><a href="mailto:abdulrehmanb119@gmail.com" class="contact-email-value">abdulrehmanb119@gmail.com</a></li>
+            <li><a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer">WhatsApp: 0325-2951875</a></li>
+            <li><a href="tel:+923252951875">Call: 0325-2951875</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-inner">
+        <p>© 2026 Rehman Ali</p>
+        <a href="#top" class="footer-top-link">
+          <span>Back to top</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -687,6 +557,6 @@
   <!-- Toast Region -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3"></script>
+  <script type="module" src="./js/app.js?v=4"></script>
 </body>
 </html>
