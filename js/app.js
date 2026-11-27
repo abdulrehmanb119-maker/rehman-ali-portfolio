@@ -242,6 +242,7 @@ function initHighlightsCarousel() {
   const dots = $$('.carousel-dot');
   const prevBtn = $('#carousel-prev');
   const nextBtn = $('#carousel-next');
+  const counterEl = $('#carousel-counter');
 
   if (!track || !slides.length) return;
 
@@ -254,6 +255,11 @@ function initHighlightsCarousel() {
     });
     if (prevBtn) prevBtn.disabled = activeIdx === 0;
     if (nextBtn) nextBtn.disabled = activeIdx === slides.length - 1;
+    if (counterEl) {
+      const curr = String(activeIdx + 1).padStart(2, '0');
+      const total = String(slides.length).padStart(2, '0');
+      counterEl.textContent = `${curr} / ${total}`;
+    }
   };
 
   const scrollToSlide = (idx) => {
@@ -275,7 +281,6 @@ function initHighlightsCarousel() {
     dot.addEventListener('click', () => scrollToSlide(idx));
   });
 
-  // Sync active pill on manual horizontal scroll
   let scrollDebounce = null;
   track.addEventListener(
     'scroll',
@@ -321,7 +326,7 @@ function initSpecularSurfaces() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Mobile Navigation Drawer
+   6. Full-Viewport Apple Mobile Navigation Sheet
    -------------------------------------------------------------------------- */
 function initMobileDrawer() {
   const btn = $('#mobile-menu-btn');
@@ -330,7 +335,9 @@ function initMobileDrawer() {
 
   const setOpen = (open) => {
     drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
     btn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('modal-open', open);
   };
 
   btn.addEventListener('click', () => {
@@ -341,8 +348,17 @@ function initMobileDrawer() {
     link.addEventListener('click', () => setOpen(false));
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 820) setOpen(false);
+    if (window.innerWidth >= 820 && drawer.classList.contains('is-open')) {
+      setOpen(false);
+    }
   });
 }
 
@@ -386,7 +402,7 @@ function positionSegmentedThumb(container, activeBtn) {
 }
 
 /* --------------------------------------------------------------------------
-   9. Selected Work Filter
+   9. Selected Work Filter with Smooth Entrance
    -------------------------------------------------------------------------- */
 function initWorkFilter() {
   const control = $('#work-filter');
@@ -399,9 +415,17 @@ function initWorkFilter() {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     positionSegmentedThumb(control, btn);
 
+    let visibleCount = 0;
     cards.forEach((card) => {
       const match = filterKey === 'all' || card.dataset.category === filterKey;
+      card.classList.remove('is-filtering');
       card.classList.toggle('is-hidden', !match);
+      if (match && !isMotionReduced()) {
+        card.style.animationDelay = `${visibleCount * 40}ms`;
+        void card.offsetWidth;
+        card.classList.add('is-filtering');
+        visibleCount++;
+      }
     });
   };
 
@@ -422,7 +446,7 @@ function initWorkFilter() {
 }
 
 /* --------------------------------------------------------------------------
-   10. Interactive System Blueprint Explorer (Zero Raw Code!)
+   10. Interactive System Blueprint Explorer
    -------------------------------------------------------------------------- */
 function initCraftExplorer() {
   const control = $('#craft-switcher');
@@ -436,6 +460,7 @@ function initCraftExplorer() {
   const bpTitleEl = $('#blueprint-title');
   const bpMetaEl = $('#blueprint-meta');
   const bpFlowEl = $('#blueprint-flow');
+  const bpDetailBox = $('.blueprint-detail');
   const bpDetailLabel = $('#blueprint-detail-label');
   const bpDetailText = $('#blueprint-detail-text');
 
@@ -443,27 +468,38 @@ function initCraftExplorer() {
 
   const buttons = $$('.segmented-btn', control);
   let activeLayer = 'frontend';
-  let activeNodeIdx = 0;
 
-  const selectBlueprintNode = (layerData, idx) => {
-    activeNodeIdx = idx;
+  const selectBlueprintNode = (layerData, idx, animate = true) => {
     const node = layerData.nodes[idx] || layerData.nodes[0];
     $$('.blueprint-node-btn', bpFlowEl).forEach((btn, i) => {
       btn.setAttribute('aria-pressed', String(i === idx));
     });
-    if (bpDetailLabel && node) {
-      bpDetailLabel.textContent = `Stage ${node.step} — ${node.title}`;
+
+    const commitDetail = () => {
+      if (bpDetailLabel && node) {
+        bpDetailLabel.textContent = `Stage ${node.step} — ${node.title}`;
+      }
+      if (bpDetailText && node) {
+        bpDetailText.textContent = node.detail;
+      }
+    };
+
+    if (!animate || !bpDetailBox || isMotionReduced()) {
+      commitDetail();
+      return;
     }
-    if (bpDetailText && node) {
-      bpDetailText.textContent = node.detail;
-    }
+
+    bpDetailBox.classList.add('is-fading');
+    setTimeout(() => {
+      commitDetail();
+      bpDetailBox.classList.remove('is-fading');
+    }, 110);
   };
 
   const renderLayer = (key, btn, animate = true) => {
     const data = CRAFT_LAYERS[key];
     if (!data) return;
     activeLayer = key;
-    activeNodeIdx = 0;
 
     buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
     positionSegmentedThumb(control, btn);
@@ -520,11 +556,11 @@ function initCraftExplorer() {
 
       $$('.blueprint-node-btn', bpFlowEl).forEach((nodeBtn) => {
         nodeBtn.addEventListener('click', () => {
-          selectBlueprintNode(data, Number(nodeBtn.dataset.nodeIdx));
+          selectBlueprintNode(data, Number(nodeBtn.dataset.nodeIdx), true);
         });
       });
 
-      selectBlueprintNode(data, 0);
+      selectBlueprintNode(data, 0, false);
     };
 
     if (!animate) {
@@ -561,27 +597,41 @@ function initCraftExplorer() {
 }
 
 /* --------------------------------------------------------------------------
-   11. Apple Case-Study Sheet Modal
+   11. Apple Case-Study Sheet Modal with Previous / Next Navigation
    -------------------------------------------------------------------------- */
+let activeProjectIdx = -1;
+
 function openCaseStudy(projectId) {
-  const project = PROJECTS.find((p) => p.id === projectId);
+  const idx = PROJECTS.findIndex((p) => p.id === projectId);
+  const project = PROJECTS[idx];
   const backdrop = $('#sheet-backdrop');
+  const dialog = $('.sheet-dialog', backdrop || document);
   const content = $('#sheet-content');
   const kicker = $('#sheet-kicker');
+  const prevLabel = $('#sheet-prev-label');
+  const nextLabel = $('#sheet-next-label');
   if (!project || !backdrop || !content) return;
 
-  lastFocusedElement = document.activeElement;
+  if (!backdrop.classList.contains('is-open')) {
+    lastFocusedElement = document.activeElement;
+  }
+  activeProjectIdx = idx;
+
+  const prevProject = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const nextProject = PROJECTS[(idx + 1) % PROJECTS.length];
+  if (prevLabel) prevLabel.textContent = prevProject.name;
+  if (nextLabel) nextLabel.textContent = nextProject.name;
   if (kicker) kicker.textContent = `${project.category} · ${project.year}`;
 
   const archHtml = project.architecture
     .map(
-      (node, idx) => `
+      (node, i) => `
       <div class="arch-node">
         <div class="arch-node-name">${node.name}</div>
         <div class="arch-node-sub">${node.sub}</div>
       </div>
       ${
-        idx < project.architecture.length - 1
+        i < project.architecture.length - 1
           ? `<svg class="icon arch-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`
           : ''
       }`
@@ -629,6 +679,7 @@ function openCaseStudy(projectId) {
     </div>
   `;
 
+  if (dialog) dialog.scrollTop = 0;
   backdrop.classList.add('is-open');
   backdrop.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
@@ -641,12 +692,15 @@ function closeCaseStudy() {
   backdrop.classList.remove('is-open');
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  activeProjectIdx = -1;
   lastFocusedElement?.focus();
 }
 
 function initCaseStudyModal() {
   const backdrop = $('#sheet-backdrop');
   const closeBtn = $('#sheet-close');
+  const prevBtn = $('#sheet-prev');
+  const nextBtn = $('#sheet-next');
 
   $$('.project-card[data-project]').forEach((card) => {
     const id = card.dataset.project;
@@ -659,175 +713,33 @@ function initCaseStudyModal() {
     });
   });
 
+  const stepProject = (delta) => {
+    if (activeProjectIdx < 0) return;
+    const nextIdx = (activeProjectIdx + delta + PROJECTS.length) % PROJECTS.length;
+    openCaseStudy(PROJECTS[nextIdx].id);
+  };
+
+  prevBtn?.addEventListener('click', () => stepProject(-1));
+  nextBtn?.addEventListener('click', () => stepProject(1));
   closeBtn?.addEventListener('click', closeCaseStudy);
   backdrop?.addEventListener('click', (e) => {
     if (e.target === backdrop) closeCaseStudy();
   });
-}
-
-/* --------------------------------------------------------------------------
-   12. Command Palette (⌘K Spotlight Signature)
-   -------------------------------------------------------------------------- */
-function initCommandPalette() {
-  const backdrop = $('#cmd-backdrop');
-  const input = $('#cmd-input');
-  const list = $('#cmd-list');
-  const trigger = $('#cmd-trigger');
-  if (!backdrop || !input || !list) return;
-
-  const actions = [
-    { id: 'nav-highlights', label: 'Go to Highlights', meta: 'Section', run: () => jumpTo('#highlights') },
-    { id: 'nav-work', label: 'Go to Selected work', meta: 'Section', run: () => jumpTo('#work') },
-    { id: 'nav-craft', label: 'Go to Capabilities', meta: 'Section', run: () => jumpTo('#craft') },
-    { id: 'nav-exp', label: 'Go to Experience', meta: 'Section', run: () => jumpTo('#experience') },
-    { id: 'nav-contact', label: 'Go to Contact', meta: 'Section', run: () => jumpTo('#contact') },
-    ...PROJECTS.map((p) => ({
-      id: `proj-${p.id}`,
-      label: `Inspect ${p.name}`,
-      meta: p.category,
-      run: () => openCaseStudy(p.id)
-    })),
-    {
-      id: 'act-email',
-      label: `Copy email (${PROFILE.email})`,
-      meta: 'Clipboard',
-      run: () => copyText(PROFILE.email, 'Email address copied')
-    },
-    {
-      id: 'act-phone',
-      label: `Copy mobile (${PROFILE.phone})`,
-      meta: 'Clipboard',
-      run: () => copyText(PROFILE.phone, 'Mobile number copied')
-    },
-    {
-      id: 'act-whatsapp',
-      label: 'Message on WhatsApp',
-      meta: 'External',
-      run: () => window.open(PROFILE.whatsapp, '_blank', 'noopener,noreferrer')
-    },
-    {
-      id: 'act-github',
-      label: 'Open GitHub profile',
-      meta: 'External',
-      run: () => window.open(PROFILE.github, '_blank', 'noopener,noreferrer')
-    },
-    {
-      id: 'act-motion',
-      label: 'Toggle reduced motion',
-      meta: 'Accessibility',
-      run: () => {
-        const reduced = document.body.classList.toggle('reduce-motion');
-        showToast(reduced ? 'Reduced motion enabled' : 'Standard motion restored');
-      }
-    }
-  ];
-
-  let filtered = [...actions];
-  let selectedIdx = 0;
-
-  function jumpTo(hash) {
-    const el = $(hash);
-    if (el) el.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth' });
-  }
-
-  function render() {
-    if (!filtered.length) {
-      list.innerHTML = `<li class="cmd-empty">No matching commands</li>`;
-      return;
-    }
-    list.innerHTML = filtered
-      .map(
-        (item, idx) => `
-        <li class="cmd-item" role="option" data-idx="${idx}" aria-selected="${idx === selectedIdx}">
-          <span class="cmd-item-left">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-            <span>${item.label}</span>
-          </span>
-          <span class="cmd-item-meta">${item.meta}</span>
-        </li>`
-      )
-      .join('');
-  }
-
-  function open() {
-    lastFocusedElement = document.activeElement;
-    input.value = '';
-    filtered = [...actions];
-    selectedIdx = 0;
-    render();
-    backdrop.classList.add('is-open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    requestAnimationFrame(() => input.focus());
-  }
-
-  function close() {
-    if (!backdrop.classList.contains('is-open')) return;
-    backdrop.classList.remove('is-open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-    lastFocusedElement?.focus();
-  }
-
-  function execute(index) {
-    const item = filtered[index];
-    if (!item) return;
-    close();
-    setTimeout(() => item.run(), 40);
-  }
-
-  trigger?.addEventListener('click', open);
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) close();
-  });
-
-  input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
-    filtered = actions.filter(
-      (a) => a.label.toLowerCase().includes(q) || a.meta.toLowerCase().includes(q)
-    );
-    selectedIdx = 0;
-    render();
-  });
-
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      selectedIdx = filtered.length ? (selectedIdx + 1) % filtered.length : 0;
-      render();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      selectedIdx = filtered.length ? (selectedIdx - 1 + filtered.length) % filtered.length : 0;
-      render();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      execute(selectedIdx);
-    }
-  });
-
-  list.addEventListener('click', (e) => {
-    const item = e.target.closest('.cmd-item');
-    if (item) execute(Number(item.dataset.idx));
-  });
 
   document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (backdrop.classList.contains('is-open')) {
-        close();
-      } else {
-        closeCaseStudy();
-        open();
-      }
-    } else if (e.key === 'Escape') {
-      close();
+    if (!backdrop?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
       closeCaseStudy();
+    } else if (e.key === 'ArrowLeft') {
+      stepProject(-1);
+    } else if (e.key === 'ArrowRight') {
+      stepProject(1);
     }
   });
 }
 
 /* --------------------------------------------------------------------------
-   13. Contact Interactions
+   12. Contact Interactions
    -------------------------------------------------------------------------- */
 function initContact() {
   const emailBtn = $('#copy-email-btn');
@@ -881,6 +793,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initWorkFilter();
   initCraftExplorer();
   initCaseStudyModal();
-  initCommandPalette();
   initContact();
 });
