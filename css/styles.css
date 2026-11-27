@@ -1983,33 +1983,325 @@ a {
 }
 
 /* ==========================================================================
-   Choreographed Scroll Reveals & Keynote Entrance
+   ALL CAPS Architectural Editorial Typography System
    ========================================================================== */
 
+body {
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+input,
+textarea,
+.contact-email-value,
+.form-feedback {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  letter-spacing: 0.04em;
+  font-size: 14px;
+}
+
+.nav-link {
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+}
+
+.nav-cta,
+.btn {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+}
+
+.hero-role {
+  font-size: 13px;
+  letter-spacing: 0.09em;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.9vw, 4.15rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.hero-subhead {
+  font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+}
+
+.manifesto-text {
+  font-size: clamp(1.375rem, 3vw, 2.45rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.section-kicker,
+.manifesto-kicker,
+.highlight-tag {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+}
+
+.section-title {
+  font-size: clamp(1.625rem, 3.2vw, 2.65rem);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+.section-lead,
+.project-summary,
+.highlight-desc,
+.craft-lead-summary,
+.craft-pillar-body,
+.timeline-summary,
+.capability-desc,
+.sheet-prose {
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+  line-height: 1.65;
+}
+
+.segmented-btn {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.project-name,
+.highlight-title,
+.craft-lead-title {
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   3D Spatial Prism Centerpiece (Pure GPU CSS 3D preserve-3d)
+   ========================================================================== */
+
+main,
+.section-manifesto,
+.section-light,
+.section-dark {
+  overflow-x: clip;
+}
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .manifesto-grid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: var(--space-12);
+  }
+}
+
+.prism-stage {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 960px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+@media (min-width: 960px) {
+  .prism-stage {
+    height: 300px;
+  }
+}
+
+.prism-stage:active {
+  cursor: grabbing;
+}
+
+.prism-rig {
+  --cube-size: 128px;
+  --half: 64px;
+  --core-size: 56px;
+  --core-half: 28px;
+  position: relative;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (min-width: 960px) {
+  .prism-rig {
+    --cube-size: 156px;
+    --half: 78px;
+    --core-size: 68px;
+    --core-half: 34px;
+  }
+}
+
+.prism-outer,
+.prism-core {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.prism-outer {
+  animation: prismSpin 18s linear infinite;
+}
+
+.prism-core {
+  width: var(--core-size);
+  height: var(--core-size);
+  margin: auto;
+  animation: prismCoreSpin 11s linear infinite reverse;
+}
+
+.prism-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgba(245, 245, 247, 0.22);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 55%, rgba(41, 151, 255, 0.06) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backface-visibility: visible;
+}
+
+.prism-face--front  { transform: translateZ(var(--half)); }
+.prism-face--back   { transform: rotateY(180deg) translateZ(var(--half)); }
+.prism-face--right  { transform: rotateY(90deg) translateZ(var(--half)); }
+.prism-face--left   { transform: rotateY(-90deg) translateZ(var(--half)); }
+.prism-face--top    { transform: rotateX(90deg) translateZ(var(--half)); }
+.prism-face--bottom { transform: rotateX(-90deg) translateZ(var(--half)); }
+
+.prism-core-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(41, 151, 255, 0.55);
+  background: linear-gradient(145deg, rgba(41, 151, 255, 0.28), rgba(245, 245, 247, 0.08));
+  box-shadow: inset 0 0 18px rgba(41, 151, 255, 0.22);
+}
+
+.prism-core-face--front  { transform: translateZ(var(--core-half)); }
+.prism-core-face--back   { transform: rotateY(180deg) translateZ(var(--core-half)); }
+.prism-core-face--right  { transform: rotateY(90deg) translateZ(var(--core-half)); }
+.prism-core-face--left   { transform: rotateY(-90deg) translateZ(var(--core-half)); }
+.prism-core-face--top    { transform: rotateX(90deg) translateZ(var(--core-half)); }
+.prism-core-face--bottom { transform: rotateX(-90deg) translateZ(var(--core-half)); }
+
+.prism-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 210px;
+  height: 210px;
+  margin-top: -105px;
+  margin-left: -105px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 245, 247, 0.14);
+  transform: rotateX(72deg) rotateY(18deg);
+  animation: ringOrbit 14s linear infinite;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .prism-ring {
+    width: 252px;
+    height: 252px;
+    margin-top: -126px;
+    margin-left: -126px;
+  }
+}
+
+@keyframes prismSpin {
+  0%   { transform: rotateX(-18deg) rotateY(0deg) rotateZ(0deg); }
+  50%  { transform: rotateX(18deg) rotateY(180deg) rotateZ(6deg); }
+  100% { transform: rotateX(-18deg) rotateY(360deg) rotateZ(0deg); }
+}
+
+@keyframes prismCoreSpin {
+  0%   { transform: rotateX(24deg) rotateY(0deg); }
+  100% { transform: rotateX(384deg) rotateY(360deg); }
+}
+
+@keyframes ringOrbit {
+  0%   { transform: rotateX(72deg) rotateY(16deg) rotateZ(0deg); }
+  100% { transform: rotateX(72deg) rotateY(16deg) rotateZ(360deg); }
+}
+
+/* ==========================================================================
+   3D Perspective Depth, Scroll Unfold & Interactive Card Tilt
+   ========================================================================== */
+
+.hero-keynote {
+  perspective: 1400px;
+}
+
+.hero-stage-wrap {
+  transform-style: preserve-3d;
+}
+
+.work-grid,
+.capabilities-grid,
+.carousel-track-outer {
+  perspective: 1400px;
+}
+
+.project-card,
+.capability-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card .project-body,
+.capability-card > * {
+  transform: translateZ(16px);
+}
+
+.modal-backdrop {
+  perspective: 1400px;
+}
+
+.sheet-dialog {
+  transform: translateY(24px) rotateX(7deg) scale(0.97);
+  transform-origin: center bottom;
+}
+
+.modal-backdrop.is-open .sheet-dialog {
+  transform: translateY(0) rotateX(0deg) scale(1);
+}
+
+/* Choreographed 3D Scroll Unfold Reveals */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity var(--dur-slow) var(--ease-out),
-              transform var(--dur-slow) var(--ease-out);
+  transform: perspective(1200px) translateY(28px) rotateX(9deg) scale(0.975);
+  transform-origin: center top;
+  transition: opacity 560ms var(--ease-out),
+              transform 640ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1);
 }
 
 .hero-enter {
   opacity: 0;
-  transform: translateY(12px);
-  animation: heroRise 520ms var(--ease-out) forwards;
+  transform: perspective(1200px) translateY(18px) rotateX(7deg);
+  animation: heroRise3D 620ms var(--ease-out) forwards;
   animation-delay: var(--enter-delay, 0ms);
 }
 
-@keyframes heroRise {
+@keyframes heroRise3D {
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: perspective(1200px) translateY(0) rotateX(0deg);
   }
 }
 
@@ -2020,7 +2312,10 @@ a {
   }
 
   [data-reveal],
-  .hero-enter {
+  .hero-enter,
+  .prism-outer,
+  .prism-core,
+  .prism-ring {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
@@ -2035,15 +2330,16 @@ a {
   .segmented-thumb,
   .project-media img,
   .highlight-slide-img,
-  .chart-fill,
-  .sheet-dialog,
-  .cmd-dialog {
+  .sheet-dialog {
     transition: none !important;
   }
 }
 
 body.reduce-motion [data-reveal],
-body.reduce-motion .hero-enter {
+body.reduce-motion .hero-enter,
+body.reduce-motion .prism-outer,
+body.reduce-motion .prism-core,
+body.reduce-motion .prism-ring {
   opacity: 1 !important;
   transform: none !important;
   animation: none !important;
@@ -2061,8 +2357,8 @@ body.reduce-motion .manifesto-word {
   .modal-backdrop,
   .toast,
   .contact-form,
-  .cmd-trigger,
-  .carousel-controls {
+  .carousel-controls,
+  .prism-stage {
     display: none !important;
   }
 

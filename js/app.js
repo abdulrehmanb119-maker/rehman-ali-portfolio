@@ -129,24 +129,25 @@ function initScrollChoreography() {
 
     const reduced = isMotionReduced();
 
-    // Keynote Hero subtle scroll-driven scale & lift (GPU transform only)
+    // Keynote Hero 3D scroll-driven perspective pitch & scale (GPU transform only)
     if (!reduced && heroSection && heroCopy && heroStage) {
       const heroHeight = heroSection.offsetHeight || vh;
       const heroProgress = Math.min(1, Math.max(0, scrollY / (heroHeight * 0.85)));
-      const copyY = -(heroProgress * 28);
+      const copyY = -(heroProgress * 30);
       const copyOpacity = 1 - heroProgress * 0.72;
       const stageScale = 0.96 + heroProgress * 0.08;
-      const stageY = -(heroProgress * 14);
+      const stageY = -(heroProgress * 16);
+      const stageRotateX = 8 - heroProgress * 16;
       heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
       heroCopy.style.opacity = copyOpacity.toFixed(3);
-      heroStage.style.transform = `translate3d(0, ${stageY.toFixed(1)}px, 0) scale(${stageScale.toFixed(4)})`;
+      heroStage.style.transform = `perspective(1400px) translate3d(0, ${stageY.toFixed(1)}px, 0) rotateX(${stageRotateX.toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
     } else if (heroCopy && heroStage) {
       heroCopy.style.transform = '';
       heroCopy.style.opacity = '';
       heroStage.style.transform = '';
     }
 
-    // Apple Keynote Word-by-Word Scroll Illumination
+    // Apple Keynote Word-by-Word Scroll Illumination + 3D Prism Scroll Coupling
     if (manifestoEl && manifestoWords.length) {
       if (reduced) {
         manifestoWords.forEach((w) => w.classList.add('is-lit'));
@@ -158,6 +159,12 @@ function initScrollChoreography() {
         const litCount = Math.round(p * manifestoWords.length);
         for (let i = 0; i < manifestoWords.length; i++) {
           manifestoWords[i].classList.toggle('is-lit', i < litCount);
+        }
+        const prismRig = $('#prism-rig');
+        if (prismRig && !prismRig.dataset.dragging) {
+          const rotY = (p - 0.5) * 48;
+          const rotX = (0.5 - p) * 24;
+          prismRig.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
         }
       }
     }
@@ -702,6 +709,67 @@ function initContact() {
 }
 
 /* --------------------------------------------------------------------------
+   13. Interactive 3D Card Tilt & Draggable 3D Spatial Prism
+   -------------------------------------------------------------------------- */
+function init3DInteractions() {
+  if (isMotionReduced()) return;
+
+  // Interactive 3D pointer tilt on showcase & capability cards (pointer devices)
+  if (!window.matchMedia('(hover: none)').matches) {
+    const tiltCards = $$('.project-card, .capability-card');
+    tiltCards.forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        if (isMotionReduced()) return;
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = nx * 9;
+        const rotX = -ny * 7;
+        card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+      });
+
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Interactive drag-to-rotate 3D Spatial Prism (desktop + touch)
+  const prismStage = $('#prism-stage');
+  const prismRig = $('#prism-rig');
+  if (prismStage && prismRig) {
+    let startX = 0;
+    let startY = 0;
+    let curX = 0;
+    let curY = 0;
+
+    prismStage.addEventListener('pointerdown', (e) => {
+      prismRig.dataset.dragging = 'true';
+      startX = e.clientX;
+      startY = e.clientY;
+      prismStage.setPointerCapture?.(e.pointerId);
+    });
+
+    prismStage.addEventListener('pointermove', (e) => {
+      if (!prismRig.dataset.dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      prismRig.style.transform = `rotateX(${(curX - dy * 0.45).toFixed(1)}deg) rotateY(${(curY + dx * 0.45).toFixed(1)}deg)`;
+    });
+
+    const release = (e) => {
+      if (!prismRig.dataset.dragging) return;
+      curY += (e.clientX - startX) * 0.45;
+      curX -= (e.clientY - startY) * 0.45;
+      delete prismRig.dataset.dragging;
+    };
+
+    prismStage.addEventListener('pointerup', release);
+    prismStage.addEventListener('pointercancel', release);
+  }
+}
+
+/* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
@@ -715,4 +783,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initCraftExplorer();
   initCaseStudyModal();
   initContact();
+  init3DInteractions();
 });

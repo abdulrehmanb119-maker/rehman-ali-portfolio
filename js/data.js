@@ -9,8 +9,7 @@ export const PROFILE = {
   email: 'abdulrehmanb119@gmail.com',
   phone: '0325-2951875',
   phoneHref: 'tel:+923252951875',
-  whatsapp: 'https://wa.me/923252951875',
-  github: 'https://github.com/abdulrehmanb119-maker'
+  whatsapp: 'https://wa.me/923252951875'
 };
 
 export const PROJECTS = [
