@@ -446,55 +446,20 @@ function initWorkFilter() {
 }
 
 /* --------------------------------------------------------------------------
-   10. Interactive System Blueprint Explorer
+   10. Capabilities — Borderless Apple Editorial Switcher
    -------------------------------------------------------------------------- */
 function initCraftExplorer() {
   const control = $('#craft-switcher');
-  const stageBody = $('#craft-stage-body');
-  const titleEl = $('#craft-title');
-  const descEl = $('#craft-desc');
-  const specsEl = $('#craft-specs');
-  const chartTitleEl = $('#craft-chart-title');
-  const chartUnitEl = $('#craft-chart-unit');
-  const barsEl = $('#craft-bars');
-  const bpTitleEl = $('#blueprint-title');
-  const bpMetaEl = $('#blueprint-meta');
-  const bpFlowEl = $('#blueprint-flow');
-  const bpDetailBox = $('.blueprint-detail');
-  const bpDetailLabel = $('#blueprint-detail-label');
-  const bpDetailText = $('#blueprint-detail-text');
+  const stage = $('#craft-editorial');
+  const headlineEl = $('#craft-headline');
+  const summaryEl = $('#craft-summary');
+  const calloutsEl = $('#craft-callouts');
+  const pillarsEl = $('#craft-pillars');
 
-  if (!control || !stageBody || !titleEl || !bpFlowEl) return;
+  if (!control || !stage || !headlineEl || !pillarsEl) return;
 
   const buttons = $$('.segmented-btn', control);
   let activeLayer = 'frontend';
-
-  const selectBlueprintNode = (layerData, idx, animate = true) => {
-    const node = layerData.nodes[idx] || layerData.nodes[0];
-    $$('.blueprint-node-btn', bpFlowEl).forEach((btn, i) => {
-      btn.setAttribute('aria-pressed', String(i === idx));
-    });
-
-    const commitDetail = () => {
-      if (bpDetailLabel && node) {
-        bpDetailLabel.textContent = `Stage ${node.step} — ${node.title}`;
-      }
-      if (bpDetailText && node) {
-        bpDetailText.textContent = node.detail;
-      }
-    };
-
-    if (!animate || !bpDetailBox || isMotionReduced()) {
-      commitDetail();
-      return;
-    }
-
-    bpDetailBox.classList.add('is-fading');
-    setTimeout(() => {
-      commitDetail();
-      bpDetailBox.classList.remove('is-fading');
-    }, 110);
-  };
 
   const renderLayer = (key, btn, animate = true) => {
     const data = CRAFT_LAYERS[key];
@@ -505,75 +470,41 @@ function initCraftExplorer() {
     positionSegmentedThumb(control, btn);
 
     const commit = () => {
-      titleEl.textContent = data.title;
-      descEl.textContent = data.description;
-      specsEl.innerHTML = data.specs
+      headlineEl.textContent = data.headline;
+      summaryEl.textContent = data.summary;
+
+      if (calloutsEl) {
+        calloutsEl.innerHTML = data.callouts
+          .map(
+            (c) => `
+            <div>
+              <div class="craft-callout-figure">${c.figure}</div>
+              <p class="craft-callout-caption">${c.caption}</p>
+            </div>`
+          )
+          .join('');
+      }
+
+      pillarsEl.innerHTML = data.pillars
         .map(
-          (s) => `
-          <li class="craft-spec-item">
-            <span class="craft-spec-key">${s.key}</span>
-            <span class="craft-spec-val tabular">${s.value}</span>
+          (p) => `
+          <li class="craft-pillar">
+            <h4 class="craft-pillar-title">${p.title}</h4>
+            <p class="craft-pillar-body">${p.body}</p>
           </li>`
         )
         .join('');
-
-      chartTitleEl.textContent = data.chartTitle;
-      chartUnitEl.textContent = data.chartUnit;
-      barsEl.innerHTML = data.bars
-        .map(
-          (b) => `
-          <div class="chart-row ${b.primary ? 'is-primary' : ''}">
-            <span class="chart-label">${b.label}</span>
-            <div class="chart-track">
-              <div class="chart-fill" style="transform: scaleX(${(b.pct / 100).toFixed(2)})"></div>
-            </div>
-            <span class="chart-num tabular">${b.value}</span>
-          </div>`
-        )
-        .join('');
-
-      if (bpTitleEl) bpTitleEl.textContent = data.blueprintTitle;
-      if (bpMetaEl) bpMetaEl.textContent = data.blueprintMeta;
-
-      bpFlowEl.innerHTML = data.nodes
-        .map(
-          (node, idx) => `
-          <div>
-            <button type="button" class="blueprint-node-btn" data-node-idx="${idx}" aria-pressed="${idx === 0}">
-              <span class="blueprint-node-left">
-                <span class="blueprint-step tabular">${node.step}</span>
-                <span>
-                  <span class="blueprint-node-title">${node.title}</span>
-                  <span class="blueprint-node-sub" style="display:block;">${node.sub}</span>
-                </span>
-              </span>
-              <span class="blueprint-node-metric tabular">${node.metric}</span>
-            </button>
-            ${idx < data.nodes.length - 1 ? '<div class="blueprint-connector" aria-hidden="true"></div>' : ''}
-          </div>`
-        )
-        .join('');
-
-      $$('.blueprint-node-btn', bpFlowEl).forEach((nodeBtn) => {
-        nodeBtn.addEventListener('click', () => {
-          selectBlueprintNode(data, Number(nodeBtn.dataset.nodeIdx), true);
-        });
-      });
-
-      selectBlueprintNode(data, 0, false);
     };
 
-    if (!animate) {
+    if (!animate || isMotionReduced()) {
       commit();
       return;
     }
 
-    stageBody.classList.add('is-switching');
-    bpFlowEl.classList.add('is-switching');
+    stage.classList.add('is-switching');
     setTimeout(() => {
       commit();
-      stageBody.classList.remove('is-switching');
-      bpFlowEl.classList.remove('is-switching');
+      stage.classList.remove('is-switching');
     }, 150);
   };
 
@@ -742,18 +673,8 @@ function initCaseStudyModal() {
    12. Contact Interactions
    -------------------------------------------------------------------------- */
 function initContact() {
-  const emailBtn = $('#copy-email-btn');
-  const phoneBtn = $('#copy-phone-btn');
   const form = $('#contact-form');
   const feedback = $('#form-feedback');
-
-  emailBtn?.addEventListener('click', () => {
-    copyText(PROFILE.email, 'Email address copied');
-  });
-
-  phoneBtn?.addEventListener('click', () => {
-    copyText(PROFILE.phone, 'Mobile number copied');
-  });
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();

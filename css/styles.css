@@ -537,21 +537,12 @@ a {
   will-change: transform, opacity;
 }
 
-.hero-identity {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--text-sm);
+.hero-role {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--dark-text-secondary);
-  margin-bottom: var(--space-4);
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--dark-positive);
-  flex-shrink: 0;
+  margin-bottom: var(--space-3);
 }
 
 .hero-title {
@@ -814,8 +805,8 @@ a {
 }
 
 .highlight-tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--dark-text-secondary);
   margin-bottom: var(--space-2);
   display: block;
@@ -1276,337 +1267,118 @@ a {
   transform: scale(1.03);
 }
 
-/* Visual Signal Strip on Secondary Cards (Zero Raw Code) */
-.visual-meter {
-  margin-top: var(--space-2);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.visual-meter-seg {
-  height: 5px;
-  flex: 1;
-  border-radius: 3px;
-  background: var(--light-raised);
-}
-
-.visual-meter-seg.is-filled {
-  background: var(--light-text-primary);
-}
-
-.visual-meter-seg.is-accent {
-  background: var(--light-accent);
-}
-
 /* ==========================================================================
-   Section 5: Interactive System Capabilities Blueprint (Zero Raw Code!)
+   Section 5: Capabilities — Borderless Apple Editorial Stage
+   Zero nested cards, zero fake charts, pure typography & 1px hairlines.
    ========================================================================== */
 
-.craft-shell {
+.craft-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--dark-hairline);
+  transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.craft-editorial.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media (min-width: 960px) {
+  .craft-editorial {
+    grid-template-columns: 1fr 1.05fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+}
+
+.craft-lead-title {
+  font-size: clamp(1.625rem, 3vw, 2.375rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--dark-text-primary);
+  margin-bottom: var(--space-4);
+  max-width: 18ch;
+}
+
+.craft-lead-summary {
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--dark-text-secondary);
+  max-width: 42ch;
+}
+
+.craft-callouts {
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--dark-hairline);
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-6);
 }
 
-@media (min-width: 960px) {
-  .craft-shell {
-    grid-template-columns: 1fr 1.08fr;
-    align-items: stretch;
+@media (min-width: 540px) {
+  .craft-callouts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
   }
 }
 
-.craft-panel {
-  position: relative;
-  background: var(--dark-surface);
-  border: 1px solid var(--dark-hairline);
-  border-radius: var(--radius-panel);
-  padding: var(--space-8);
-  box-shadow: var(--highlight-top-dark);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-6);
-  overflow: hidden;
-}
-
-.craft-stage-body {
-  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
-}
-
-.craft-stage-body.is-switching {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.craft-stage-title {
-  font-size: var(--text-xl);
+.craft-callout-figure {
+  font-size: clamp(1.375rem, 2vw, 1.625rem);
   font-weight: 500;
   letter-spacing: -0.02em;
-  margin-bottom: var(--space-3);
+  color: var(--dark-text-primary);
+  margin-bottom: 6px;
 }
 
-.craft-stage-desc {
-  color: var(--dark-text-secondary);
-  line-height: 1.6;
-  margin-bottom: var(--space-6);
-}
-
-.craft-specs {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.craft-spec-item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--dark-hairline);
+.craft-callout-caption {
   font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--dark-text-muted);
 }
 
-.craft-spec-item:last-child {
+.craft-pillars {
+  list-style: none;
+  border-top: 1px solid var(--dark-hairline);
+}
+
+@media (min-width: 960px) {
+  .craft-pillars {
+    border-top: none;
+  }
+}
+
+.craft-pillar {
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--dark-hairline);
+}
+
+.craft-pillar:first-child {
+  padding-top: 0;
+}
+
+.craft-pillar:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.craft-spec-key {
-  color: var(--dark-text-secondary);
-}
-
-.craft-spec-val {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--dark-text-primary);
-  text-align: right;
-}
-
-/* Primary Restrained Benchmark Chart */
-.chart-card {
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--dark-hairline);
-}
-
-.chart-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--space-4);
-}
-
-.chart-title {
-  font-size: 13px;
-  color: var(--dark-text-secondary);
-}
-
-.chart-unit {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--dark-text-muted);
-}
-
-.chart-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.chart-row {
-  display: grid;
-  grid-template-columns: 96px 1fr 56px;
-  align-items: center;
-  gap: var(--space-3);
-  font-size: 12px;
-}
-
-.chart-label {
-  color: var(--dark-text-muted);
-  white-space: nowrap;
-}
-
-.chart-track {
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(245, 245, 247, 0.06);
-  overflow: hidden;
-}
-
-.chart-fill {
-  height: 100%;
-  border-radius: 4px;
-  background: rgba(245, 245, 247, 0.26);
-  transform-origin: left center;
-  transition: transform 440ms var(--ease-out);
-}
-
-.chart-row.is-primary .chart-label {
-  color: var(--dark-text-primary);
-}
-
-.chart-row.is-primary .chart-fill {
-  background: var(--dark-accent);
-}
-
-.chart-num {
-  font-family: var(--font-mono);
-  text-align: right;
-  color: var(--dark-text-secondary);
-}
-
-.chart-row.is-primary .chart-num {
-  color: var(--dark-text-primary);
-}
-
-/* Interactive Visual Architecture Blueprint Stage (Replaces Raw Code!) */
-.blueprint-stage {
-  position: relative;
-  background: #0e0e11;
-  border: 1px solid var(--dark-hairline-strong);
-  border-radius: var(--radius-panel);
-  padding: var(--space-8);
-  box-shadow: var(--highlight-top-dark);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-6);
-  overflow: hidden;
-}
-
-.blueprint-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.blueprint-heading {
-  font-size: var(--text-sm);
+.craft-pillar-title {
+  font-size: var(--text-md);
   font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--dark-text-primary);
+  margin-bottom: var(--space-2);
 }
 
-.blueprint-meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--dark-text-muted);
-}
-
-.blueprint-flow {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
-}
-
-.blueprint-flow.is-switching {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.blueprint-node-btn {
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-card-inner);
-  background: var(--dark-surface);
-  border: 1px solid var(--dark-hairline);
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
-}
-
-.blueprint-node-btn:hover {
-  background: var(--dark-raised);
-  border-color: var(--dark-hairline-strong);
-}
-
-.blueprint-node-btn[aria-pressed="true"] {
-  background: var(--dark-raised);
-  border-color: rgba(41, 151, 255, 0.55);
-  box-shadow: var(--highlight-top-dark);
-}
-
-.blueprint-node-left {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.blueprint-step {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(245, 245, 247, 0.06);
-  border: 1px solid var(--dark-hairline);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 12px;
+.craft-pillar-body {
+  font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--dark-text-secondary);
-  flex-shrink: 0;
-}
-
-.blueprint-node-btn[aria-pressed="true"] .blueprint-step {
-  background: var(--dark-accent);
-  border-color: var(--dark-accent);
-  color: #ffffff;
-}
-
-.blueprint-node-title {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--dark-text-primary);
-}
-
-.blueprint-node-sub {
-  font-size: 12px;
-  color: var(--dark-text-muted);
-  margin-top: 2px;
-}
-
-.blueprint-node-metric {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--dark-text-secondary);
-  white-space: nowrap;
-}
-
-.blueprint-connector {
-  width: 1px;
-  height: 12px;
-  margin-left: 33px;
-  background: var(--dark-hairline-strong);
-}
-
-.blueprint-detail {
-  padding: var(--space-5);
-  border-radius: var(--radius-card-inner);
-  background: rgba(245, 245, 247, 0.035);
-  border: 1px solid var(--dark-hairline);
-}
-
-.blueprint-detail-label {
-  font-size: 12px;
-  color: var(--dark-accent-ink);
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-.blueprint-detail-text {
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--dark-text-secondary);
+  max-width: 46ch;
 }
 
 /* ==========================================================================
@@ -1740,70 +1512,57 @@ a {
   }
 }
 
-.contact-direct {
-  margin-top: var(--space-8);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+.contact-list {
+  margin-top: var(--space-10);
+  border-top: 1px solid var(--dark-hairline);
 }
 
-.email-copy-row {
-  display: inline-flex;
+.contact-row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--dark-surface);
-  border: 1px solid var(--dark-hairline-strong);
-  max-width: 400px;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--dark-hairline);
+  transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-.email-copy-row:hover {
-  background: var(--dark-raised);
-  border-color: rgba(245, 245, 247, 0.24);
+.contact-row:hover {
+  border-bottom-color: var(--dark-hairline-strong);
 }
 
-.email-copy-row:active {
-  transform: scale(0.99);
-}
-
-.email-address {
-  font-family: var(--font-mono);
+.contact-row-label {
+  display: block;
   font-size: 13px;
+  color: var(--dark-text-muted);
+  margin-bottom: 4px;
+}
+
+.contact-row-value {
+  display: block;
+  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--dark-text-primary);
-}
-
-.email-copy-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--dark-text-secondary);
-}
-
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-3);
-}
-
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--text-sm);
-  color: var(--dark-text-secondary);
+  word-break: break-word;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.social-link:hover {
+.contact-row:hover .contact-row-value {
+  color: var(--dark-accent-ink);
+}
+
+.contact-row-arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--dark-text-muted);
+  transition: transform var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
+}
+
+.contact-row:hover .contact-row-arrow {
   color: var(--dark-text-primary);
+  transform: translate(2px, -2px);
 }
 
 .contact-form {
