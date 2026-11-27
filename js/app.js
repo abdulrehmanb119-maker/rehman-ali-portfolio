@@ -1,9 +1,10 @@
 /* ==========================================================================
-   Interactive Behavior & Apple-Inspired Motion Choreography
-   Zero external dependencies, GPU-composited transitions, full keyboard UX.
+   Apple Keynote Interactive Motion & UI Choreography
+   Scroll-driven hero stage, scroll-illuminated manifesto, highlights carousel,
+   animated counters, visual blueprint inspector, case study sheet & ⌘K menu.
    ========================================================================== */
 
-import { PROFILE, INSPECTOR_FILES, PROJECTS, CRAFT_LAYERS } from './data.js';
+import { PROFILE, PROJECTS, CRAFT_LAYERS } from './data.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -11,8 +12,15 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 let lastFocusedElement = null;
 let toastTimer = null;
 
+function isMotionReduced() {
+  return (
+    document.body.classList.contains('reduce-motion') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 /* --------------------------------------------------------------------------
-   1. Toast Feedback
+   1. Toast & Clipboard Helpers
    -------------------------------------------------------------------------- */
 function showToast(message) {
   const toast = $('#toast');
@@ -46,9 +54,9 @@ async function copyText(text, successMessage) {
 }
 
 /* --------------------------------------------------------------------------
-   2. Adaptive Frosted Header, Scroll Progress Hairline & Nav Spy
+   2. Adaptive Frosted Header, Reading Progress, Keynote Hero & Manifesto Scroll
    -------------------------------------------------------------------------- */
-function initScrollChrome() {
+function initScrollChoreography() {
   const header = $('#site-header');
   const progress = $('#scroll-progress');
   const surfaceBands = $$('[data-surface-band]');
@@ -57,19 +65,37 @@ function initScrollChrome() {
     .map((link) => $(link.getAttribute('href')))
     .filter(Boolean);
 
+  // Hero scroll-linked elements
+  const heroSection = $('#hero');
+  const heroCopy = $('#hero-copy');
+  const heroStage = $('#hero-stage');
+
+  // Manifesto scroll-illuminated words
+  const manifestoEl = $('#manifesto-text');
+  let manifestoWords = [];
+  if (manifestoEl) {
+    const raw = manifestoEl.textContent.trim();
+    manifestoEl.innerHTML = raw
+      .split(/\s+/)
+      .map((word) => `<span class="manifesto-word">${word}</span>`)
+      .join(' ');
+    manifestoWords = $$('.manifesto-word', manifestoEl);
+  }
+
   let ticking = false;
 
   const update = () => {
     ticking = false;
     const scrollY = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const vh = window.innerHeight;
+    const maxScroll = document.documentElement.scrollHeight - vh;
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
 
     if (progress) {
       progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    // Detect which surface band sits immediately beneath the fixed 56px nav bar
+    // Adaptive dark/light surface detection
     const probeY = 60;
     let activeSurface = 'dark';
     if (maxScroll > 0 && maxScroll - scrollY <= 48 && surfaceBands.length) {
@@ -87,7 +113,7 @@ function initScrollChrome() {
       header.dataset.surface = activeSurface;
     }
 
-    // Update active navigation link
+    // Active nav link spy
     let currentId = '';
     const offset = 120;
     for (const sec of spySections) {
@@ -100,6 +126,41 @@ function initScrollChrome() {
     navLinks.forEach((link) => {
       link.classList.toggle('is-active', link.getAttribute('href') === currentId);
     });
+
+    const reduced = isMotionReduced();
+
+    // Keynote Hero subtle scroll-driven scale & lift (GPU transform only)
+    if (!reduced && heroSection && heroCopy && heroStage) {
+      const heroHeight = heroSection.offsetHeight || vh;
+      const heroProgress = Math.min(1, Math.max(0, scrollY / (heroHeight * 0.85)));
+      const copyY = -(heroProgress * 28);
+      const copyOpacity = 1 - heroProgress * 0.72;
+      const stageScale = 0.96 + heroProgress * 0.08;
+      const stageY = -(heroProgress * 14);
+      heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
+      heroCopy.style.opacity = copyOpacity.toFixed(3);
+      heroStage.style.transform = `translate3d(0, ${stageY.toFixed(1)}px, 0) scale(${stageScale.toFixed(4)})`;
+    } else if (heroCopy && heroStage) {
+      heroCopy.style.transform = '';
+      heroCopy.style.opacity = '';
+      heroStage.style.transform = '';
+    }
+
+    // Apple Keynote Word-by-Word Scroll Illumination
+    if (manifestoEl && manifestoWords.length) {
+      if (reduced) {
+        manifestoWords.forEach((w) => w.classList.add('is-lit'));
+      } else {
+        const rect = manifestoEl.getBoundingClientRect();
+        const startY = vh * 0.86;
+        const endY = vh * 0.24;
+        const p = Math.min(1, Math.max(0, (startY - rect.top) / (startY - endY + rect.height * 0.35)));
+        const litCount = Math.round(p * manifestoWords.length);
+        for (let i = 0; i < manifestoWords.length; i++) {
+          manifestoWords[i].classList.toggle('is-lit', i < litCount);
+        }
+      }
+    }
   };
 
   const onScroll = () => {
@@ -115,7 +176,152 @@ function initScrollChrome() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Mobile Navigation Drawer
+   3. Animated Impact Counters (Tabular Numerals Count-Up on Reveal)
+   -------------------------------------------------------------------------- */
+function initImpactCounters() {
+  const counters = $$('[data-count-to]');
+  if (!counters.length) return;
+
+  const animateCounter = (el) => {
+    const target = parseFloat(el.dataset.countTo);
+    const decimals = Number(el.dataset.decimals || 0);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+
+    if (isMotionReduced() || Number.isNaN(target)) {
+      el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+      return;
+    }
+
+    const duration = 900;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Apple ease-out quintic deceleration
+      const eased = 1 - Math.pow(1 - t, 3.6);
+      const val = target * eased;
+      el.textContent = `${prefix}${val.toFixed(decimals)}${suffix}`;
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    counters.forEach(animateCounter);
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.4 }
+  );
+
+  counters.forEach((el) => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   4. Apple "Get the Highlights" Horizontal Showcase Carousel
+   -------------------------------------------------------------------------- */
+function initHighlightsCarousel() {
+  const track = $('#highlights-track');
+  const slides = $$('.highlight-slide', track || document);
+  const dots = $$('.carousel-dot');
+  const prevBtn = $('#carousel-prev');
+  const nextBtn = $('#carousel-next');
+
+  if (!track || !slides.length) return;
+
+  let activeIdx = 0;
+
+  const updateControls = (idx) => {
+    activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+    dots.forEach((dot, i) => {
+      dot.setAttribute('aria-selected', String(i === activeIdx));
+    });
+    if (prevBtn) prevBtn.disabled = activeIdx === 0;
+    if (nextBtn) nextBtn.disabled = activeIdx === slides.length - 1;
+  };
+
+  const scrollToSlide = (idx) => {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    const slide = slides[clamped];
+    if (!slide) return;
+    const targetLeft = slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: isMotionReduced() ? 'auto' : 'smooth'
+    });
+    updateControls(clamped);
+  };
+
+  prevBtn?.addEventListener('click', () => scrollToSlide(activeIdx - 1));
+  nextBtn?.addEventListener('click', () => scrollToSlide(activeIdx + 1));
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => scrollToSlide(idx));
+  });
+
+  // Sync active pill on manual horizontal scroll
+  let scrollDebounce = null;
+  track.addEventListener(
+    'scroll',
+    () => {
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+        slides.forEach((s, idx) => {
+          const sCenter = s.offsetLeft + s.offsetWidth / 2;
+          const dist = Math.abs(center - sCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = idx;
+          }
+        });
+        updateControls(closest);
+      }, 60);
+    },
+    { passive: true }
+  );
+
+  updateControls(0);
+}
+
+/* --------------------------------------------------------------------------
+   5. Subtle Anodized Specular Light Sheen on Dark Surfaces
+   -------------------------------------------------------------------------- */
+function initSpecularSurfaces() {
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const surfaces = $$('.project-card--obsidian, .specular-surface');
+  surfaces.forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      el.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      el.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   6. Mobile Navigation Drawer
    -------------------------------------------------------------------------- */
 function initMobileDrawer() {
   const btn = $('#mobile-menu-btn');
@@ -128,8 +334,7 @@ function initMobileDrawer() {
   };
 
   btn.addEventListener('click', () => {
-    const isOpen = drawer.classList.contains('is-open');
-    setOpen(!isOpen);
+    setOpen(!drawer.classList.contains('is-open'));
   });
 
   $$('a', drawer).forEach((link) => {
@@ -137,12 +342,12 @@ function initMobileDrawer() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) setOpen(false);
+    if (window.innerWidth >= 820) setOpen(false);
   });
 }
 
 /* --------------------------------------------------------------------------
-   4. Scroll-Triggered Editorial Reveals
+   7. Scroll-Triggered Editorial Reveals
    -------------------------------------------------------------------------- */
 function initRevealObserver() {
   const targets = $$('[data-reveal]');
@@ -169,77 +374,7 @@ function initRevealObserver() {
 }
 
 /* --------------------------------------------------------------------------
-   5. Hero Live System Inspector Window
-   -------------------------------------------------------------------------- */
-function initHeroInspector() {
-  const tabs = $$('.inspector-tab');
-  const codeEl = $('#inspector-code');
-  const envEl = $('#inspector-env');
-  const gridEl = $('#inspector-metrics');
-  const copyBtn = $('#inspector-copy');
-
-  if (!tabs.length || !codeEl || !gridEl) return;
-
-  let currentKey = 'edge-router.ts';
-
-  const renderFile = (key, animate = true) => {
-    const file = INSPECTOR_FILES[key];
-    if (!file) return;
-    currentKey = key;
-
-    tabs.forEach((t) => {
-      t.setAttribute('aria-selected', String(t.dataset.file === key));
-    });
-
-    const applyContent = () => {
-      codeEl.innerHTML = file.codeHtml;
-      if (envEl) envEl.textContent = file.env;
-      gridEl.innerHTML = file.metrics
-        .map(
-          (m) => `
-          <div class="telemetry-stat">
-            <span class="telemetry-label">${m.label}</span>
-            <span class="telemetry-value tabular">${m.value}</span>
-            <span class="telemetry-delta tabular">${m.delta}</span>
-          </div>`
-        )
-        .join('');
-    };
-
-    if (!animate) {
-      applyContent();
-      return;
-    }
-
-    codeEl.classList.add('is-swapping');
-    setTimeout(() => {
-      applyContent();
-      codeEl.classList.remove('is-swapping');
-    }, 110);
-  };
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      if (tab.dataset.file !== currentKey) {
-        renderFile(tab.dataset.file, true);
-      }
-    });
-  });
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const file = INSPECTOR_FILES[currentKey];
-      if (file) {
-        copyText(file.rawCode, `Copied ${currentKey}`);
-      }
-    });
-  }
-
-  renderFile(currentKey, false);
-}
-
-/* --------------------------------------------------------------------------
-   6. Reusable Tactile Segmented Control Positioning
+   8. Reusable Tactile Segmented Control Positioning
    -------------------------------------------------------------------------- */
 function positionSegmentedThumb(container, activeBtn) {
   const thumb = $('.segmented-thumb', container);
@@ -251,7 +386,7 @@ function positionSegmentedThumb(container, activeBtn) {
 }
 
 /* --------------------------------------------------------------------------
-   7. Selected Work Filter & Asymmetric Bento Cards
+   9. Selected Work Filter
    -------------------------------------------------------------------------- */
 function initWorkFilter() {
   const control = $('#work-filter');
@@ -287,7 +422,7 @@ function initWorkFilter() {
 }
 
 /* --------------------------------------------------------------------------
-   8. Engineering Architecture & Craft Interactive Explorer
+   10. Interactive System Blueprint Explorer (Zero Raw Code!)
    -------------------------------------------------------------------------- */
 function initCraftExplorer() {
   const control = $('#craft-switcher');
@@ -298,19 +433,37 @@ function initCraftExplorer() {
   const chartTitleEl = $('#craft-chart-title');
   const chartUnitEl = $('#craft-chart-unit');
   const barsEl = $('#craft-bars');
-  const filenameEl = $('#craft-filename');
-  const runtimeEl = $('#craft-runtime');
-  const codeEl = $('#craft-code');
+  const bpTitleEl = $('#blueprint-title');
+  const bpMetaEl = $('#blueprint-meta');
+  const bpFlowEl = $('#blueprint-flow');
+  const bpDetailLabel = $('#blueprint-detail-label');
+  const bpDetailText = $('#blueprint-detail-text');
 
-  if (!control || !stageBody || !titleEl) return;
+  if (!control || !stageBody || !titleEl || !bpFlowEl) return;
 
   const buttons = $$('.segmented-btn', control);
   let activeLayer = 'frontend';
+  let activeNodeIdx = 0;
+
+  const selectBlueprintNode = (layerData, idx) => {
+    activeNodeIdx = idx;
+    const node = layerData.nodes[idx] || layerData.nodes[0];
+    $$('.blueprint-node-btn', bpFlowEl).forEach((btn, i) => {
+      btn.setAttribute('aria-pressed', String(i === idx));
+    });
+    if (bpDetailLabel && node) {
+      bpDetailLabel.textContent = `Stage ${node.step} — ${node.title}`;
+    }
+    if (bpDetailText && node) {
+      bpDetailText.textContent = node.detail;
+    }
+  };
 
   const renderLayer = (key, btn, animate = true) => {
     const data = CRAFT_LAYERS[key];
     if (!data) return;
     activeLayer = key;
+    activeNodeIdx = 0;
 
     buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
     positionSegmentedThumb(control, btn);
@@ -343,9 +496,35 @@ function initCraftExplorer() {
         )
         .join('');
 
-      filenameEl.textContent = data.filename;
-      runtimeEl.textContent = data.runtime;
-      codeEl.innerHTML = data.codeHtml;
+      if (bpTitleEl) bpTitleEl.textContent = data.blueprintTitle;
+      if (bpMetaEl) bpMetaEl.textContent = data.blueprintMeta;
+
+      bpFlowEl.innerHTML = data.nodes
+        .map(
+          (node, idx) => `
+          <div>
+            <button type="button" class="blueprint-node-btn" data-node-idx="${idx}" aria-pressed="${idx === 0}">
+              <span class="blueprint-node-left">
+                <span class="blueprint-step tabular">${node.step}</span>
+                <span>
+                  <span class="blueprint-node-title">${node.title}</span>
+                  <span class="blueprint-node-sub" style="display:block;">${node.sub}</span>
+                </span>
+              </span>
+              <span class="blueprint-node-metric tabular">${node.metric}</span>
+            </button>
+            ${idx < data.nodes.length - 1 ? '<div class="blueprint-connector" aria-hidden="true"></div>' : ''}
+          </div>`
+        )
+        .join('');
+
+      $$('.blueprint-node-btn', bpFlowEl).forEach((nodeBtn) => {
+        nodeBtn.addEventListener('click', () => {
+          selectBlueprintNode(data, Number(nodeBtn.dataset.nodeIdx));
+        });
+      });
+
+      selectBlueprintNode(data, 0);
     };
 
     if (!animate) {
@@ -354,12 +533,12 @@ function initCraftExplorer() {
     }
 
     stageBody.classList.add('is-switching');
-    codeEl.classList.add('is-swapping');
+    bpFlowEl.classList.add('is-switching');
     setTimeout(() => {
       commit();
       stageBody.classList.remove('is-switching');
-      codeEl.classList.remove('is-swapping');
-    }, 140);
+      bpFlowEl.classList.remove('is-switching');
+    }, 150);
   };
 
   buttons.forEach((btn) => {
@@ -382,7 +561,7 @@ function initCraftExplorer() {
 }
 
 /* --------------------------------------------------------------------------
-   9. Apple Case-Study Sheet Modal
+   11. Apple Case-Study Sheet Modal
    -------------------------------------------------------------------------- */
 function openCaseStudy(projectId) {
   const project = PROJECTS.find((p) => p.id === projectId);
@@ -443,7 +622,7 @@ function openCaseStudy(projectId) {
     </div>
 
     <div>
-      <h3 class="sheet-section-title">Stack</h3>
+      <h3 class="sheet-section-title">Technologies</h3>
       <div class="sheet-stack">
         ${project.stack.map((tech) => `<span class="stack-tag">${tech}</span>`).join('')}
       </div>
@@ -487,7 +666,7 @@ function initCaseStudyModal() {
 }
 
 /* --------------------------------------------------------------------------
-   10. Command Palette (⌘K Spotlight Signature)
+   12. Command Palette (⌘K Spotlight Signature)
    -------------------------------------------------------------------------- */
 function initCommandPalette() {
   const backdrop = $('#cmd-backdrop');
@@ -497,8 +676,9 @@ function initCommandPalette() {
   if (!backdrop || !input || !list) return;
 
   const actions = [
+    { id: 'nav-highlights', label: 'Go to Highlights', meta: 'Section', run: () => jumpTo('#highlights') },
     { id: 'nav-work', label: 'Go to Selected work', meta: 'Section', run: () => jumpTo('#work') },
-    { id: 'nav-craft', label: 'Go to Architecture & craft', meta: 'Section', run: () => jumpTo('#craft') },
+    { id: 'nav-craft', label: 'Go to Capabilities', meta: 'Section', run: () => jumpTo('#craft') },
     { id: 'nav-exp', label: 'Go to Experience', meta: 'Section', run: () => jumpTo('#experience') },
     { id: 'nav-contact', label: 'Go to Contact', meta: 'Section', run: () => jumpTo('#contact') },
     ...PROJECTS.map((p) => ({
@@ -547,7 +727,7 @@ function initCommandPalette() {
 
   function jumpTo(hash) {
     const el = $(hash);
-    if (el) el.scrollIntoView({ behavior: document.body.classList.contains('reduce-motion') ? 'auto' : 'smooth' });
+    if (el) el.scrollIntoView({ behavior: isMotionReduced() ? 'auto' : 'smooth' });
   }
 
   function render() {
@@ -647,7 +827,7 @@ function initCommandPalette() {
 }
 
 /* --------------------------------------------------------------------------
-   11. Contact Interactions (Copy Email & Inquiry Form)
+   13. Contact Interactions
    -------------------------------------------------------------------------- */
 function initContact() {
   const emailBtn = $('#copy-email-btn');
@@ -692,10 +872,12 @@ function initContact() {
    Boot
    -------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  initScrollChrome();
+  initScrollChoreography();
+  initImpactCounters();
+  initHighlightsCarousel();
+  initSpecularSurfaces();
   initMobileDrawer();
   initRevealObserver();
-  initHeroInspector();
   initWorkFilter();
   initCraftExplorer();
   initCaseStudyModal();

@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rehman Ali — Full-Stack Software Engineer</title>
-  <meta name="description" content="Portfolio of Rehman Ali, a full-stack software engineer building resilient web platforms, distributed APIs, and tactile developer tools.">
+  <meta name="description" content="Portfolio of Rehman Ali, a full-stack software engineer crafting web platforms, resilient APIs, and tactile digital products.">
   <meta property="og:title" content="Rehman Ali — Full-Stack Software Engineer">
   <meta property="og:description" content="Full-stack software engineering across web platforms, distributed APIs, and cloud infrastructure.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#050709">
+  <meta name="theme-color" content="#060606">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Cpath d='M11 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L21 22' stroke='%23f5f5f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060606'/%3E%3Cpath d='M11 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L21 22' stroke='%23f5f5f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,8 +36,9 @@
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
+          <li><a class="nav-link" href="#highlights">Highlights</a></li>
           <li><a class="nav-link" href="#work">Selected work</a></li>
-          <li><a class="nav-link" href="#craft">Architecture</a></li>
+          <li><a class="nav-link" href="#craft">Capabilities</a></li>
           <li><a class="nav-link" href="#experience">Experience</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
@@ -61,103 +62,195 @@
   </header>
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#highlights">Highlights</a>
     <a href="#work">Selected work</a>
-    <a href="#craft">Architecture</a>
+    <a href="#craft">Capabilities</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
 
   <main id="top">
-    <!-- Hero — Obsidian Studio Scene + Live System Inspector -->
-    <section class="hero" data-surface-band="dark" aria-labelledby="hero-heading">
-      <div class="hero-backdrop" aria-hidden="true">
+    <!-- Section 1: Cinematic Apple Keynote Hero -->
+    <section id="hero" class="hero-keynote" data-surface-band="dark" aria-labelledby="hero-heading">
+      <div id="hero-copy" class="container hero-keynote-copy">
+        <p class="hero-identity hero-enter" style="--enter-delay: 0ms">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Rehman Ali · Full-Stack Software Engineer</span>
+        </p>
+
+        <h1 id="hero-heading" class="hero-title hero-enter" style="--enter-delay: 55ms">
+          Software crafted with hardware-level precision
+        </h1>
+
+        <p class="hero-subhead hero-enter" style="--enter-delay: 110ms">
+          Designing and engineering full-stack web platforms, resilient APIs, and tactile interfaces built to feel immediate on every screen.
+        </p>
+
+        <div class="hero-actions hero-enter" style="--enter-delay: 165ms">
+          <a href="#work" class="btn btn-primary-dark">
+            <span>Explore work</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary-dark">Start a conversation</a>
+        </div>
+      </div>
+
+      <div id="hero-stage" class="hero-stage-wrap hero-enter" style="--enter-delay: 220ms">
         <img
-          src="./assets/hero-stage.webp"
-          alt=""
+          src="./assets/hero-keynote.webp"
+          alt="Rim-lit anodized space-black aluminum laptop silhouette representing precision software craftsmanship"
           width="1376"
           height="768"
           fetchpriority="high"
-          class="hero-backdrop-img"
+          class="hero-stage-img"
         >
       </div>
 
-      <div class="container hero-content">
-        <div class="hero-copy">
-          <p class="hero-identity hero-enter" style="--enter-delay: 0ms">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Full-Stack Software Engineer · Web, APIs &amp; Cloud</span>
+      <a href="#manifesto" class="hero-scroll-cue hero-enter" style="--enter-delay: 280ms">
+        <span>Scroll to explore</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- Section 2: Apple Scroll-Illuminated Manifesto & Impact Numbers -->
+    <section id="manifesto" class="section-manifesto" data-surface-band="dark" aria-labelledby="manifesto-kicker">
+      <div class="container">
+        <div class="manifesto-wrap">
+          <p id="manifesto-kicker" class="manifesto-kicker">Engineering philosophy</p>
+          <p id="manifesto-text" class="manifesto-text">
+            Great software feels effortless because every millisecond underneath has been earned. From tactile interfaces that respond in a single frame to distributed backends that stay calm under load, every layer works as one unified system.
           </p>
-
-          <h1 id="hero-heading" class="hero-title hero-enter" style="--enter-delay: 50ms">
-            Software engineered for speed and permanence
-          </h1>
-
-          <p class="hero-subhead hero-enter" style="--enter-delay: 100ms">
-            I design and build full-stack web applications, distributed APIs, and cloud systems with hardware-grade precision from database schema to final pixel.
-          </p>
-
-          <div class="hero-actions hero-enter" style="--enter-delay: 150ms">
-            <a href="#work" class="btn btn-primary-dark">
-              <span>Selected work</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary-dark">Start a conversation</a>
-          </div>
         </div>
 
-        <!-- Product Moment: Interactive System Inspector Window -->
-        <div class="inspector-window hero-enter" style="--enter-delay: 210ms" aria-label="Production engineering inspector">
-          <div class="inspector-bar">
-            <div class="window-dots" aria-hidden="true">
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-            </div>
-
-            <div class="inspector-tabs" role="tablist" aria-label="Code snapshots">
-              <button class="inspector-tab" role="tab" type="button" data-file="edge-router.ts" aria-selected="true">edge-router.ts</button>
-              <button class="inspector-tab" role="tab" type="button" data-file="schema.sql" aria-selected="false">schema.sql</button>
-              <button class="inspector-tab" role="tab" type="button" data-file="telemetry.json" aria-selected="false">telemetry.json</button>
-            </div>
-
-            <button id="inspector-copy" class="inspector-copy-btn" type="button" aria-label="Copy active code snippet">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span>Copy</span>
-            </button>
+        <div class="impact-strip" data-reveal>
+          <div class="impact-item">
+            <span class="impact-value tabular" data-count-to="6" data-suffix="+">6+</span>
+            <span class="impact-label">Years shipping production software</span>
           </div>
-
-          <div class="inspector-body">
-            <div class="inspector-code-wrap">
-              <pre><code id="inspector-code" class="code-block"></code></pre>
-            </div>
-
-            <div class="inspector-telemetry">
-              <div>
-                <div class="telemetry-header">
-                  <span>Runtime telemetry</span>
-                  <span id="inspector-env" class="telemetry-env">iad1 · node-22</span>
-                </div>
-              </div>
-
-              <div id="inspector-metrics" class="telemetry-grid"></div>
-
-              <div class="telemetry-foot">
-                <span>Press <kbd class="kbd">⌘K</kbd> to jump anywhere</span>
-                <a href="#craft" class="telemetry-link">
-                  <span>Explore architecture</span>
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </a>
-              </div>
-            </div>
+          <div class="impact-item">
+            <span class="impact-value tabular" data-count-to="40" data-suffix="+">40+</span>
+            <span class="impact-label">Web platforms &amp; APIs delivered</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-value tabular" data-count-to="1.8" data-decimals="1" data-suffix=" ms">1.8 ms</span>
+            <span class="impact-label">Typical p99 edge response</span>
+          </div>
+          <div class="impact-item">
+            <span class="impact-value tabular" data-count-to="99.99" data-decimals="2" data-suffix="%">99.99%</span>
+            <span class="impact-label">Production uptime standard</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Selected Work — Porcelain Light Band with Varied Proportions -->
+    <!-- Section 3: Apple "Get the Highlights" Interactive Horizontal Showcase -->
+    <section id="highlights" class="section-highlights" data-surface-band="dark" aria-labelledby="highlights-heading">
+      <div class="container highlights-head" data-reveal>
+        <div>
+          <p class="section-kicker">Get the highlights</p>
+          <h2 id="highlights-heading" class="section-title">Craft across every layer</h2>
+        </div>
+      </div>
+
+      <div class="carousel-track-outer">
+        <div id="highlights-track" class="carousel-track" role="region" aria-label="Engineering highlights showcase">
+          <article class="highlight-slide">
+            <img
+              src="./assets/hero-stage.webp"
+              alt="Sculpted space-black aluminum monolith and optical crystal slab in studio lighting"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="highlight-slide-img"
+            >
+            <div class="highlight-scrim" aria-hidden="true"></div>
+            <div class="highlight-slide-content">
+              <span class="highlight-tag">01 · Full-stack ownership</span>
+              <h3 class="highlight-title">One architectural vision from schema to screen</h3>
+              <p class="highlight-desc">
+                Product design, frontend choreography, API contracts, and cloud deployment engineered together so nothing gets lost between handoffs.
+              </p>
+            </div>
+          </article>
+
+          <article class="highlight-slide highlight-slide--light">
+            <img
+              src="./assets/project-telemetry.webp"
+              alt="Brushed natural titanium compact compute module on a daylight porcelain cyclorama"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="highlight-slide-img"
+            >
+            <div class="highlight-scrim" aria-hidden="true"></div>
+            <div class="highlight-slide-content">
+              <span class="highlight-tag">02 · Frame-accurate performance</span>
+              <h3 class="highlight-title">Built for 60 and 120 Hz responsiveness</h3>
+              <p class="highlight-desc">
+                Lean asset budgets, GPU-composited motion, and optimistic state updates keep every tap, scroll, and transition crisp across devices.
+              </p>
+            </div>
+          </article>
+
+          <article class="highlight-slide">
+            <img
+              src="./assets/project-ledger.webp"
+              alt="Stacked matte graphite aluminum plates separated by optical glass wafers"
+              width="1200"
+              height="896"
+              loading="lazy"
+              class="highlight-slide-img"
+            >
+            <div class="highlight-scrim" aria-hidden="true"></div>
+            <div class="highlight-slide-content">
+              <span class="highlight-tag">03 · Resilient backend systems</span>
+              <h3 class="highlight-title">Calm under real production traffic</h3>
+              <p class="highlight-desc">
+                Idempotent APIs, partitioned relational databases, and automated canary rollouts engineered to eliminate downtime and data drift.
+              </p>
+            </div>
+          </article>
+
+          <article class="highlight-slide highlight-slide--light">
+            <img
+              src="./assets/project-platform.webp"
+              alt="Minimalist brushed aluminum display stand with precision glass slate in soft natural daylight"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="highlight-slide-img"
+            >
+            <div class="highlight-scrim" aria-hidden="true"></div>
+            <div class="highlight-slide-content">
+              <span class="highlight-tag">04 · Design-system discipline</span>
+              <h3 class="highlight-title">Interfaces that age gracefully</h3>
+              <p class="highlight-desc">
+                Structured visual hierarchy, accessible keyboard navigation, and disciplined surface systems that scale smoothly as products grow.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="carousel-controls">
+          <button id="carousel-prev" class="carousel-arrow" type="button" aria-label="Previous highlight">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="carousel-dots" role="tablist" aria-label="Highlight slides">
+            <button class="carousel-dot" type="button" role="tab" aria-label="Slide 1" aria-selected="true"></button>
+            <button class="carousel-dot" type="button" role="tab" aria-label="Slide 2" aria-selected="false"></button>
+            <button class="carousel-dot" type="button" role="tab" aria-label="Slide 3" aria-selected="false"></button>
+            <button class="carousel-dot" type="button" role="tab" aria-label="Slide 4" aria-selected="false"></button>
+          </div>
+
+          <button id="carousel-next" class="carousel-arrow" type="button" aria-label="Next highlight">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Selected Work — Crisp Apple Porcelain Band -->
     <section id="work" class="section-light" data-surface-band="light" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-head section-head-split" data-reveal>
@@ -225,7 +318,7 @@
 
           <!-- Asymmetric Wide Obsidian Contrast Card: ClearLedger -->
           <article class="project-card project-card--wide project-card--obsidian" data-project="clearledger" data-category="systems" tabindex="0" role="button" aria-label="Inspect ClearLedger case study" data-reveal style="--reveal-delay: 45ms">
-            <div class="project-media" style="max-height: 290px;">
+            <div class="project-media" style="max-height: 300px;">
               <img
                 src="./assets/project-ledger.webp"
                 alt="Stacked matte graphite aluminum plates separated by optical glass representing ClearLedger immutable settlement layers"
@@ -265,8 +358,17 @@
             </div>
           </article>
 
-          <!-- Asymmetric Narrow Card with Real Coded Workbench Preview: Atelier Sync -->
+          <!-- Asymmetric Narrow Porcelain Studio Card: Atelier Sync -->
           <article class="project-card project-card--narrow" data-project="atelier-sync" data-category="tools" tabindex="0" role="button" aria-label="Inspect Atelier Sync case study" data-reveal style="--reveal-delay: 90ms">
+            <div class="project-media" style="max-height: 240px;">
+              <img
+                src="./assets/project-platform.webp"
+                alt="Minimalist brushed aluminum display stand and glass slate representing the Atelier Sync contract studio"
+                width="1376"
+                height="768"
+                loading="lazy"
+              >
+            </div>
             <div class="project-body">
               <div>
                 <div class="project-meta-row">
@@ -275,31 +377,24 @@
                 </div>
                 <h3 class="project-name">Atelier Sync</h3>
                 <p class="project-summary">
-                  Local-first OpenAPI contract editor that diffs breaking payload changes in WebAssembly and emits zero-dependency TypeScript clients.
+                  Local-first API contract studio that verifies breaking payload changes visually in WebAssembly before code reaches staging.
                 </p>
               </div>
-              <span class="project-action">
-                <span>Inspect case study</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-              </span>
-            </div>
-
-            <div class="mini-workbench" aria-hidden="true">
-              <div class="mini-wb-head">
-                <span>contract.diff</span>
-                <span class="tabular">WASM · 14 ms</span>
-              </div>
-              <div class="mini-wb-row is-highlight">
-                <span class="mini-wb-route">POST /v2/transfers</span>
-                <span class="mini-wb-ms tabular">202 OK</span>
-              </div>
-              <div class="mini-wb-row">
-                <span class="mini-wb-route">GET /v2/accounts/:id</span>
-                <span class="mini-wb-ms tabular">200 OK</span>
-              </div>
-              <div class="mini-wb-row">
-                <span class="mini-wb-route">PUT /v2/webhooks</span>
-                <span class="mini-wb-ms tabular">204 OK</span>
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">14 ms</span>
+                    <span class="project-metric-label">local diff</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">38%</span>
+                    <span class="project-metric-label">faster review</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>Inspect case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
               </div>
             </div>
           </article>
@@ -318,7 +413,14 @@
                 </p>
               </div>
               <div>
-                <div class="project-metrics">
+                <div class="visual-meter" aria-hidden="true">
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-accent"></span>
+                  <span class="visual-meter-seg"></span>
+                </div>
+                <div class="project-metrics" style="margin-top: 16px;">
                   <div class="project-metric">
                     <span class="project-metric-val tabular">6.2M</span>
                     <span class="project-metric-label">daily deliveries</span>
@@ -349,7 +451,14 @@
                 </p>
               </div>
               <div>
-                <div class="project-metrics">
+                <div class="visual-meter" aria-hidden="true">
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-filled"></span>
+                  <span class="visual-meter-seg is-accent"></span>
+                </div>
+                <div class="project-metrics" style="margin-top: 16px;">
                   <div class="project-metric">
                     <span class="project-metric-val tabular">24 ms</span>
                     <span class="project-metric-label">sync p95</span>
@@ -370,25 +479,25 @@
       </div>
     </section>
 
-    <!-- Engineering Architecture & Craft — Obsidian Dark Interactive Stage -->
+    <!-- Section 5: Interactive System Capabilities Blueprint (Obsidian Band — Zero Raw Code) -->
     <section id="craft" class="section-dark" data-surface-band="dark" aria-labelledby="craft-heading">
       <div class="container">
         <div class="section-head section-head-split" data-reveal>
           <div>
-            <p class="section-kicker">Architecture &amp; craft</p>
-            <h2 id="craft-heading" class="section-title">How each layer of the stack fits together</h2>
+            <p class="section-kicker">Capabilities &amp; architecture</p>
+            <h2 id="craft-heading" class="section-title">How each layer of the stack works together</h2>
           </div>
 
           <div id="craft-switcher" class="segmented" role="tablist" aria-label="Engineering layers">
             <div class="segmented-thumb" aria-hidden="true"></div>
-            <button class="segmented-btn" role="tab" type="button" data-layer="frontend" aria-selected="true">Frontend systems</button>
-            <button class="segmented-btn" role="tab" type="button" data-layer="backend" aria-selected="false">Distributed APIs</button>
-            <button class="segmented-btn" role="tab" type="button" data-layer="cloud" aria-selected="false">Cloud infrastructure</button>
+            <button class="segmented-btn" role="tab" type="button" data-layer="frontend" aria-selected="true">Product interfaces</button>
+            <button class="segmented-btn" role="tab" type="button" data-layer="backend" aria-selected="false">APIs &amp; data</button>
+            <button class="segmented-btn" role="tab" type="button" data-layer="cloud" aria-selected="false">Cloud &amp; scale</button>
           </div>
         </div>
 
         <div class="craft-shell" data-reveal style="--reveal-delay: 50ms">
-          <div class="craft-panel">
+          <div class="craft-panel specular-surface">
             <div id="craft-stage-body" class="craft-stage-body">
               <h3 id="craft-title" class="craft-stage-title"></h3>
               <p id="craft-desc" class="craft-stage-desc"></p>
@@ -404,20 +513,25 @@
             </div>
           </div>
 
-          <div class="craft-code-panel">
-            <div class="craft-code-head">
-              <span id="craft-filename">motion-controller.ts</span>
-              <span id="craft-runtime">60 Hz · 120 Hz ProMotion</span>
+          <!-- Interactive Visual Blueprint Stage (No Raw Code) -->
+          <div class="blueprint-stage specular-surface" aria-label="Interactive system blueprint">
+            <div class="blueprint-head">
+              <span id="blueprint-title" class="blueprint-heading">Interface delivery pipeline</span>
+              <span id="blueprint-meta" class="blueprint-meta">60 / 120 Hz · Zero layout shift</span>
             </div>
-            <div class="craft-code-body">
-              <pre><code id="craft-code" class="code-block"></code></pre>
+
+            <div id="blueprint-flow" class="blueprint-flow"></div>
+
+            <div class="blueprint-detail" aria-live="polite">
+              <p id="blueprint-detail-label" class="blueprint-detail-label"></p>
+              <p id="blueprint-detail-text" class="blueprint-detail-text"></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience & Capabilities — Porcelain Light Reading Band -->
+    <!-- Section 6: Experience & Capabilities — Porcelain Light Reading Band -->
     <section id="experience" class="section-light" data-surface-band="light" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -503,7 +617,7 @@
       </div>
     </section>
 
-    <!-- Contact — Obsidian Dark Closing Band -->
+    <!-- Section 7: Contact — Obsidian Dark Closing Band -->
     <section id="contact" class="section-dark" data-surface-band="dark" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact-grid">
@@ -568,7 +682,7 @@
             </div>
           </div>
 
-          <form id="contact-form" class="contact-form" novalidate data-reveal style="--reveal-delay: 50ms">
+          <form id="contact-form" class="contact-form specular-surface" novalidate data-reveal style="--reveal-delay: 50ms">
             <div class="field">
               <label for="contact-name">Name</label>
               <input id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
@@ -591,7 +705,7 @@
 
   <footer class="site-footer" data-surface-band="dark">
     <div class="container footer-inner">
-      <p>© 2026 Rehman Ali. Designed and built with vanilla HTML, CSS, and JavaScript.</p>
+      <p>© 2026 Rehman Ali. Crafted with precision.</p>
       <p class="footer-hint">
         <span>Quick navigation</span>
         <kbd class="kbd">⌘</kbd>
