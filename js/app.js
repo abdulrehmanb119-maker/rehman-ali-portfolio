@@ -4,7 +4,7 @@
    animated counters, visual blueprint inspector, case study sheet & ⌘K menu.
    ========================================================================== */
 
-import { PROFILE, PROJECTS, CRAFT_LAYERS } from './data.js';
+import { PROFILE, PROJECTS, CRAFT_LAYERS } from './data.js?v=3';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));

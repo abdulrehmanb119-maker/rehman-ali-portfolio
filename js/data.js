@@ -19,7 +19,7 @@ export const PROJECTS = [
     category: 'Business portals',
     filterKey: 'portals',
     year: 'Featured',
-    image: './assets/project-telemetry.webp',
+    image: './assets/portal-ui.webp',
     imageAlt: 'Client and compliance portal interface visual',
     tagline: 'Centralized client tracking, deadline alerts, and organized document delivery',
     summary:
@@ -49,7 +49,7 @@ export const PROJECTS = [
     category: 'Web platforms',
     filterKey: 'platforms',
     year: 'Featured',
-    image: './assets/project-ledger.webp',
+    image: './assets/invoicing-ui.webp',
     imageAlt: 'Invoicing and operations dashboard visual',
     tagline: 'Clean browser-based workflow replacing manual spreadsheets and ad-hoc tracking',
     summary:
@@ -79,7 +79,7 @@ export const PROJECTS = [
     category: 'Automation & tools',
     filterKey: 'automation',
     year: 'Featured',
-    image: './assets/project-platform.webp',
+    image: './assets/pipeline-ui.webp',
     imageAlt: 'Automated document and reporting pipeline visual',
     tagline: 'Streamlined data extraction, automated PDF generation, and client notifications',
     summary:
@@ -109,7 +109,7 @@ export const PROJECTS = [
     category: 'Web platforms',
     filterKey: 'platforms',
     year: 'Featured',
-    image: './assets/hero-stage.webp',
+    image: './assets/website-ui.webp',
     imageAlt: 'Business website and service suite studio visual',
     tagline: 'Modern responsive web presence with direct client inquiry workflows',
     summary:
