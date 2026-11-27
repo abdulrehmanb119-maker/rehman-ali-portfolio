@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehman Ali — Full-Stack Software Engineer</title>
+  <meta name="description" content="Portfolio of Rehman Ali, a full-stack software engineer building resilient web platforms, distributed APIs, and tactile developer tools.">
+  <meta property="og:title" content="Rehman Ali — Full-Stack Software Engineer">
+  <meta property="og:description" content="Full-stack software engineering across web platforms, distributed APIs, and cloud infrastructure.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050709">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0d'/%3E%3Cpath d='M11 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L21 22' stroke='%23f5f5f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- Adaptive Frosted Apple Navigation -->
+  <header id="site-header" class="site-header" data-surface="dark">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="Rehman Ali home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19V5h6.5a4 4 0 0 1 0 8H7"/>
+            <path d="m13 13 4.5 6"/>
+          </svg>
+        </span>
+        <span>Rehman Ali</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#work">Selected work</a></li>
+          <li><a class="nav-link" href="#craft">Architecture</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cmd-trigger" class="cmd-trigger" type="button" aria-label="Open command menu">
+          <span class="cmd-trigger-label">Menu</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16"/>
+            <path d="M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#work">Selected work</a>
+    <a href="#craft">Architecture</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <!-- Hero — Obsidian Studio Scene + Live System Inspector -->
+    <section class="hero" data-surface-band="dark" aria-labelledby="hero-heading">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img
+          src="./assets/hero-stage.webp"
+          alt=""
+          width="1376"
+          height="768"
+          fetchpriority="high"
+          class="hero-backdrop-img"
+        >
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="hero-identity hero-enter" style="--enter-delay: 0ms">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Full-Stack Software Engineer · Web, APIs &amp; Cloud</span>
+          </p>
+
+          <h1 id="hero-heading" class="hero-title hero-enter" style="--enter-delay: 50ms">
+            Software engineered for speed and permanence
+          </h1>
+
+          <p class="hero-subhead hero-enter" style="--enter-delay: 100ms">
+            I design and build full-stack web applications, distributed APIs, and cloud systems with hardware-grade precision from database schema to final pixel.
+          </p>
+
+          <div class="hero-actions hero-enter" style="--enter-delay: 150ms">
+            <a href="#work" class="btn btn-primary-dark">
+              <span>Selected work</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary-dark">Start a conversation</a>
+          </div>
+        </div>
+
+        <!-- Product Moment: Interactive System Inspector Window -->
+        <div class="inspector-window hero-enter" style="--enter-delay: 210ms" aria-label="Production engineering inspector">
+          <div class="inspector-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+              <span class="window-dot"></span>
+            </div>
+
+            <div class="inspector-tabs" role="tablist" aria-label="Code snapshots">
+              <button class="inspector-tab" role="tab" type="button" data-file="edge-router.ts" aria-selected="true">edge-router.ts</button>
+              <button class="inspector-tab" role="tab" type="button" data-file="schema.sql" aria-selected="false">schema.sql</button>
+              <button class="inspector-tab" role="tab" type="button" data-file="telemetry.json" aria-selected="false">telemetry.json</button>
+            </div>
+
+            <button id="inspector-copy" class="inspector-copy-btn" type="button" aria-label="Copy active code snippet">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="inspector-body">
+            <div class="inspector-code-wrap">
+              <pre><code id="inspector-code" class="code-block"></code></pre>
+            </div>
+
+            <div class="inspector-telemetry">
+              <div>
+                <div class="telemetry-header">
+                  <span>Runtime telemetry</span>
+                  <span id="inspector-env" class="telemetry-env">iad1 · node-22</span>
+                </div>
+              </div>
+
+              <div id="inspector-metrics" class="telemetry-grid"></div>
+
+              <div class="telemetry-foot">
+                <span>Press <kbd class="kbd">⌘K</kbd> to jump anywhere</span>
+                <a href="#craft" class="telemetry-link">
+                  <span>Explore architecture</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work — Porcelain Light Band with Varied Proportions -->
+    <section id="work" class="section-light" data-surface-band="light" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="section-kicker">Selected work</p>
+            <h2 id="work-heading" class="section-title">Production systems shipped end to end</h2>
+          </div>
+
+          <div id="work-filter" class="segmented" role="group" aria-label="Filter projects by domain">
+            <div class="segmented-thumb" aria-hidden="true"></div>
+            <button class="segmented-btn" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="segmented-btn" type="button" data-filter="systems" aria-pressed="false">Distributed systems</button>
+            <button class="segmented-btn" type="button" data-filter="platforms" aria-pressed="false">Web platforms</button>
+            <button class="segmented-btn" type="button" data-filter="tools" aria-pressed="false">Developer tools</button>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <!-- Lead Full-Width Showcase Card: PulseDB -->
+          <article class="project-card project-card--lead" data-project="pulsedb" data-category="systems" tabindex="0" role="button" aria-label="Inspect PulseDB case study" data-reveal>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Distributed systems</span>
+                  <span class="project-year tabular">2026</span>
+                </div>
+                <h3 class="project-name">PulseDB</h3>
+                <p class="project-summary">
+                  Append-only edge telemetry engine ingesting browser and API traces across 12 regions, bringing p99 query latency down from 410 ms to 28 ms.
+                </p>
+              </div>
+
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">1.8 ms</span>
+                    <span class="project-metric-label">p99 ingest</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">420k/s</span>
+                    <span class="project-metric-label">events/node</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">99.99%</span>
+                    <span class="project-metric-label">availability</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>Inspect case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="project-media">
+              <img
+                src="./assets/project-telemetry.webp"
+                alt="Precision brushed titanium compute module representing the PulseDB edge node architecture"
+                width="1376"
+                height="768"
+                loading="lazy"
+              >
+            </div>
+          </article>
+
+          <!-- Asymmetric Wide Obsidian Contrast Card: ClearLedger -->
+          <article class="project-card project-card--wide project-card--obsidian" data-project="clearledger" data-category="systems" tabindex="0" role="button" aria-label="Inspect ClearLedger case study" data-reveal style="--reveal-delay: 45ms">
+            <div class="project-media" style="max-height: 290px;">
+              <img
+                src="./assets/project-ledger.webp"
+                alt="Stacked matte graphite aluminum plates separated by optical glass representing ClearLedger immutable settlement layers"
+                width="1200"
+                height="896"
+                loading="lazy"
+              >
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Distributed systems</span>
+                  <span class="project-year tabular">2025</span>
+                </div>
+                <h3 class="project-name">ClearLedger</h3>
+                <p class="project-summary">
+                  Multi-currency double-entry settlement engine built on partitioned PostgreSQL 16 with strict idempotency keys and real-time reconciliation.
+                </p>
+              </div>
+
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">3.4 ms</span>
+                    <span class="project-metric-label">commit p99</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">$18M</span>
+                    <span class="project-metric-label">monthly settled</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>Inspect case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Asymmetric Narrow Card with Real Coded Workbench Preview: Atelier Sync -->
+          <article class="project-card project-card--narrow" data-project="atelier-sync" data-category="tools" tabindex="0" role="button" aria-label="Inspect Atelier Sync case study" data-reveal style="--reveal-delay: 90ms">
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Developer tools</span>
+                  <span class="project-year tabular">2025</span>
+                </div>
+                <h3 class="project-name">Atelier Sync</h3>
+                <p class="project-summary">
+                  Local-first OpenAPI contract editor that diffs breaking payload changes in WebAssembly and emits zero-dependency TypeScript clients.
+                </p>
+              </div>
+              <span class="project-action">
+                <span>Inspect case study</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </span>
+            </div>
+
+            <div class="mini-workbench" aria-hidden="true">
+              <div class="mini-wb-head">
+                <span>contract.diff</span>
+                <span class="tabular">WASM · 14 ms</span>
+              </div>
+              <div class="mini-wb-row is-highlight">
+                <span class="mini-wb-route">POST /v2/transfers</span>
+                <span class="mini-wb-ms tabular">202 OK</span>
+              </div>
+              <div class="mini-wb-row">
+                <span class="mini-wb-route">GET /v2/accounts/:id</span>
+                <span class="mini-wb-ms tabular">200 OK</span>
+              </div>
+              <div class="mini-wb-row">
+                <span class="mini-wb-route">PUT /v2/webhooks</span>
+                <span class="mini-wb-ms tabular">204 OK</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Balanced Secondary Row -->
+          <article class="project-card project-card--half" data-project="relaykit" data-category="platforms" tabindex="0" role="button" aria-label="Inspect RelayKit case study" data-reveal>
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Web platforms</span>
+                  <span class="project-year tabular">2024</span>
+                </div>
+                <h3 class="project-name">RelayKit</h3>
+                <p class="project-summary">
+                  Tenant-isolated webhook delivery engine with weighted fair queuing, circuit breakers, and one-click dead-letter replay for 6.2M daily events.
+                </p>
+              </div>
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">6.2M</span>
+                    <span class="project-metric-label">daily deliveries</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">-61%</span>
+                    <span class="project-metric-label">support tickets</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>Inspect case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--half" data-project="canvasdoc" data-category="platforms" tabindex="0" role="button" aria-label="Inspect CanvasDoc case study" data-reveal style="--reveal-delay: 45ms">
+            <div class="project-body">
+              <div>
+                <div class="project-meta-row">
+                  <span class="project-category">Web platforms</span>
+                  <span class="project-year tabular">2024</span>
+                </div>
+                <h3 class="project-name">CanvasDoc</h3>
+                <p class="project-summary">
+                  Multiplayer engineering RFC workspace with live CRDT cursor sync, versioned architecture blocks, and an 18 KB core editor bundle.
+                </p>
+              </div>
+              <div>
+                <div class="project-metrics">
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">24 ms</span>
+                    <span class="project-metric-label">sync p95</span>
+                  </div>
+                  <div class="project-metric">
+                    <span class="project-metric-val tabular">18 KB</span>
+                    <span class="project-metric-label">core gzip</span>
+                  </div>
+                </div>
+                <span class="project-action">
+                  <span>Inspect case study</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Architecture & Craft — Obsidian Dark Interactive Stage -->
+    <section id="craft" class="section-dark" data-surface-band="dark" aria-labelledby="craft-heading">
+      <div class="container">
+        <div class="section-head section-head-split" data-reveal>
+          <div>
+            <p class="section-kicker">Architecture &amp; craft</p>
+            <h2 id="craft-heading" class="section-title">How each layer of the stack fits together</h2>
+          </div>
+
+          <div id="craft-switcher" class="segmented" role="tablist" aria-label="Engineering layers">
+            <div class="segmented-thumb" aria-hidden="true"></div>
+            <button class="segmented-btn" role="tab" type="button" data-layer="frontend" aria-selected="true">Frontend systems</button>
+            <button class="segmented-btn" role="tab" type="button" data-layer="backend" aria-selected="false">Distributed APIs</button>
+            <button class="segmented-btn" role="tab" type="button" data-layer="cloud" aria-selected="false">Cloud infrastructure</button>
+          </div>
+        </div>
+
+        <div class="craft-shell" data-reveal style="--reveal-delay: 50ms">
+          <div class="craft-panel">
+            <div id="craft-stage-body" class="craft-stage-body">
+              <h3 id="craft-title" class="craft-stage-title"></h3>
+              <p id="craft-desc" class="craft-stage-desc"></p>
+              <ul id="craft-specs" class="craft-specs"></ul>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <span id="craft-chart-title" class="chart-title"></span>
+                <span id="craft-chart-unit" class="chart-unit"></span>
+              </div>
+              <div id="craft-bars" class="chart-bars"></div>
+            </div>
+          </div>
+
+          <div class="craft-code-panel">
+            <div class="craft-code-head">
+              <span id="craft-filename">motion-controller.ts</span>
+              <span id="craft-runtime">60 Hz · 120 Hz ProMotion</span>
+            </div>
+            <div class="craft-code-body">
+              <pre><code id="craft-code" class="code-block"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Capabilities — Porcelain Light Reading Band -->
+    <section id="experience" class="section-light" data-surface-band="light" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Experience</p>
+          <h2 id="experience-heading" class="section-title">Track record across product and platform teams</h2>
+          <p class="section-lead">
+            Six years shipping production web applications, resilient backend services, and maintainable engineering foundations.
+          </p>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <div class="timeline-row">
+            <span class="timeline-period tabular">2024 — Present</span>
+            <div>
+              <h3 class="timeline-role">Senior Full-Stack Engineer</h3>
+              <p class="timeline-org">Independent &amp; Product Engineering Partner</p>
+            </div>
+            <p class="timeline-summary">
+              Architecting web platforms, high-throughput APIs, and design systems from initial technical specification through production launch and observability.
+            </p>
+          </div>
+
+          <div class="timeline-row">
+            <span class="timeline-period tabular">2022 — 2024</span>
+            <div>
+              <h3 class="timeline-role">Full-Stack Software Engineer</h3>
+              <p class="timeline-org">Cloud &amp; Developer Infrastructure</p>
+            </div>
+            <p class="timeline-summary">
+              Led multi-tenant telemetry interfaces, partitioned PostgreSQL pipelines, and collaborative workspaces, reducing median API latency by 58% across 14 core endpoints.
+            </p>
+          </div>
+
+          <div class="timeline-row">
+            <span class="timeline-period tabular">2020 — 2022</span>
+            <div>
+              <h3 class="timeline-role">Software Engineer</h3>
+              <p class="timeline-org">Web Platform &amp; Product Systems</p>
+            </div>
+            <p class="timeline-summary">
+              Built accessible UI foundations, automated CI/CD release workflows, and billing services supporting thousands of active daily workspaces.
+            </p>
+          </div>
+        </div>
+
+        <div class="capabilities-grid" data-reveal>
+          <div class="capability-card">
+            <h3 class="capability-title">Frontend &amp; interface craft</h3>
+            <p class="capability-desc">
+              Design systems, fluid interactions, and keyboard-first web software that stays responsive on every viewport.
+            </p>
+            <ul class="capability-list">
+              <li>TypeScript &amp; React / Next.js <span>Primary</span></li>
+              <li>HTML5, CSS Architecture &amp; Motion <span>Native</span></li>
+              <li>Web Performance &amp; Accessibility <span>WCAG AA</span></li>
+            </ul>
+          </div>
+
+          <div class="capability-card">
+            <h3 class="capability-title">Backend &amp; data modeling</h3>
+            <p class="capability-desc">
+              Fault-tolerant APIs, relational data integrity, and streaming ingestion pipelines built for predictable scale.
+            </p>
+            <ul class="capability-list">
+              <li>Node.js, Go &amp; REST / gRPC <span>Primary</span></li>
+              <li>PostgreSQL, ClickHouse &amp; Redis <span>Storage</span></li>
+              <li>Queues, WebSockets &amp; Auth <span>Systems</span></li>
+            </ul>
+          </div>
+
+          <div class="capability-card">
+            <h3 class="capability-title">Cloud &amp; delivery</h3>
+            <p class="capability-desc">
+              Version-controlled infrastructure, progressive deployments, and end-to-end tracing that keep releases calm.
+            </p>
+            <ul class="capability-list">
+              <li>AWS, Cloudflare &amp; Docker <span>Runtime</span></li>
+              <li>Terraform &amp; GitHub Actions <span>Automation</span></li>
+              <li>OpenTelemetry &amp; SLO Alerting <span>Reliability</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact — Obsidian Dark Closing Band -->
+    <section id="contact" class="section-dark" data-surface-band="dark" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div data-reveal>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-heading" class="section-title">Available for select engineering work</h2>
+            <p class="section-lead" style="margin-top: 16px;">
+              Open to senior full-stack roles, technical architecture consulting, and building new software products from zero to launch.
+            </p>
+
+            <div class="contact-direct">
+              <button id="copy-email-btn" class="email-copy-row" type="button" aria-label="Copy email address abdulrehmanb119@gmail.com">
+                <span class="email-address">abdulrehmanb119@gmail.com</span>
+                <span class="email-copy-hint">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span>Copy</span>
+                </span>
+              </button>
+
+              <button id="copy-phone-btn" class="email-copy-row" type="button" aria-label="Copy mobile and WhatsApp number 0325-2951875">
+                <span class="email-address tabular">0325-2951875</span>
+                <span class="email-copy-hint">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span>Copy</span>
+                </span>
+              </button>
+
+              <div class="social-links">
+                <a class="social-link" href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+                <a class="social-link" href="tel:+923252951875">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  <span>Call</span>
+                </a>
+                <a class="social-link" href="mailto:abdulrehmanb119@gmail.com">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                  <span>Direct email</span>
+                </a>
+                <a class="social-link" href="https://github.com/abdulrehmanb119-maker" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate data-reveal style="--reveal-delay: 50ms">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="contact-message">Project or role</label>
+              <textarea id="contact-message" name="message" placeholder="Brief summary, timeline, and goals" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary-dark">Send message</button>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-surface-band="dark">
+    <div class="container footer-inner">
+      <p>© 2026 Rehman Ali. Designed and built with vanilla HTML, CSS, and JavaScript.</p>
+      <p class="footer-hint">
+        <span>Quick navigation</span>
+        <kbd class="kbd">⌘</kbd>
+        <kbd class="kbd">K</kbd>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Case Study Slide-Up Sheet Modal -->
+  <div id="sheet-backdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-dialog">
+      <div class="sheet-header">
+        <span id="sheet-kicker" class="mono" style="font-size: 12px; color: var(--dark-text-muted);">Case study</span>
+        <button id="sheet-close" class="sheet-close" type="button" aria-label="Close case study">
+          <span>Close</span>
+          <kbd class="kbd">Esc</kbd>
+        </button>
+      </div>
+      <div id="sheet-content" class="sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette (⌘K Spotlight Signature) -->
+  <div id="cmd-backdrop" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command menu">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Search sections, projects, or actions" autocomplete="off">
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+      <div class="cmd-footer">
+        <span>Navigate with ↑ ↓ and Enter</span>
+        <span>Rehman Ali</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
