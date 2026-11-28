@@ -4,7 +4,7 @@
    animated counters, visual blueprint inspector, case study sheet & ⌘K menu.
    ========================================================================== */
 
-import { PROFILE, PROJECTS, CRAFT_LAYERS } from './data.js?v=3';
+import { PROFILE, CONTACT_CONFIG, PROJECTS, CRAFT_LAYERS } from './data.js?v=5';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -759,12 +759,36 @@ function initContact() {
     }
   });
 
-  form?.addEventListener('submit', (e) => {
+  const renderHandoffConfirmation = (whatsappUrl, mailtoUrl, prefixText) => {
+    feedback.classList.remove('is-error');
+    feedback.textContent = `${prefixText} `;
+
+    const waLink = document.createElement('a');
+    waLink.href = whatsappUrl;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.textContent = 'Open WhatsApp';
+    waLink.style.textDecoration = 'underline';
+    waLink.style.color = 'var(--dark-text-primary)';
+
+    const sep = document.createTextNode(' · ');
+
+    const mailLink = document.createElement('a');
+    mailLink.href = mailtoUrl;
+    mailLink.textContent = 'Send via Email';
+    mailLink.style.textDecoration = 'underline';
+    mailLink.style.color = 'var(--dark-text-primary)';
+
+    feedback.append(waLink, sep, mailLink);
+  };
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = $('#contact-name')?.value.trim();
     const email = $('#contact-email')?.value.trim();
     const message = $('#contact-message')?.value.trim();
-    const topic = topicInput?.value.trim();
+    const topic = topicInput?.value.trim() || 'Project Inquiry';
+    const submitBtn = $('button[type="submit"]', form);
 
     if (!name || !email || !message) {
       feedback.textContent = 'Please complete your name, email, and project note';
@@ -778,10 +802,63 @@ function initContact() {
       return;
     }
 
-    feedback.classList.remove('is-error');
-    const topicNote = topic ? ` (${topic})` : '';
-    feedback.textContent = `Message prepared for ${PROFILE.name}${topicNote}. Direct email: ${PROFILE.email}`;
-    showToast('Inquiry noted');
+    const summaryLines = [
+      `Hi ${PROFILE.name},`,
+      '',
+      `Project Type: ${topic}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      '',
+      `Project Details:`,
+      message
+    ].join('\n');
+
+    const whatsappUrl = `${PROFILE.whatsapp}?text=${encodeURIComponent(summaryLines)}`;
+    const mailSubject = `New ${topic} Inquiry — ${name}`;
+    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(summaryLines)}`;
+
+    const accessKey = CONTACT_CONFIG?.web3formsAccessKey?.trim();
+    if (accessKey) {
+      feedback.classList.remove('is-error');
+      feedback.textContent = 'Sending your inquiry…';
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: mailSubject,
+            from_name: name,
+            name,
+            email,
+            project_type: topic,
+            message
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          feedback.classList.remove('is-error');
+          feedback.textContent = `Message sent directly to ${PROFILE.name}. I will reply to ${email} shortly.`;
+          showToast('Message sent');
+          form.reset();
+          return;
+        }
+      } catch {
+        // Fall through to pre-filled WhatsApp / email handoff so no inquiry is lost
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    renderHandoffConfirmation(
+      whatsappUrl,
+      mailtoUrl,
+      'Inquiry ready — opened pre-filled WhatsApp message. You can also use:'
+    );
+    showToast('Opening WhatsApp inquiry');
     form.reset();
   });
 }

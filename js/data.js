@@ -1,15 +1,22 @@
 /* ==========================================================================
-   Structured Portfolio Data — Rehman Ali, Full Stack Web Automation
+   Structured Portfolio Data — Rehman Ali, Full-Stack Web & Automation
    Authentic, client-focused independent builder & AI-assisted workflow copy.
    ========================================================================== */
 
 export const PROFILE = {
   name: 'Rehman Ali',
-  role: 'Full Stack Web Automation',
+  role: 'Full-Stack Web & Automation',
   email: 'abdulrehmanb119@gmail.com',
   phone: '0325-2951875',
   phoneHref: 'tel:+923252951875',
   whatsapp: 'https://wa.me/923252951875'
+};
+
+// Optional: Paste your free Web3Forms access key (https://web3forms.com) below
+// for background email delivery. When left blank, form submissions safely open
+// a pre-filled WhatsApp & email inquiry handoff so no message is ever lost.
+export const CONTACT_CONFIG = {
+  web3formsAccessKey: ''
 };
 
 export const PROJECTS = [
