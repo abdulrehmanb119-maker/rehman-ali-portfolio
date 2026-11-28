@@ -135,17 +135,20 @@ function initScrollChoreography() {
     }
 
     const reduced = isMotionReduced();
+    document.documentElement.classList.toggle('scroll-3d-ready', !reduced);
 
-    // Keynote Hero 3D scroll-driven perspective pitch & scale (GPU transform only)
+    // Keynote Hero 3D scroll-driven perspective pitch & depth recede (GPU transform only)
     if (!reduced && heroSection && heroCopy && heroStage) {
       const heroHeight = heroSection.offsetHeight || vh;
       const heroProgress = Math.min(1, Math.max(0, scrollY / (heroHeight * 0.85)));
-      const copyY = -(heroProgress * 30);
-      const copyOpacity = 1 - heroProgress * 0.72;
-      const stageScale = 0.96 + heroProgress * 0.08;
-      const stageY = -(heroProgress * 16);
-      const stageRotateX = 8 - heroProgress * 16;
-      heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0)`;
+      const copyY = -(heroProgress * 36);
+      const copyScale = 1 - heroProgress * 0.045;
+      const copyRotateX = -(heroProgress * 6);
+      const copyOpacity = 1 - heroProgress * 0.78;
+      const stageScale = 0.94 + heroProgress * 0.12;
+      const stageY = -(heroProgress * 22);
+      const stageRotateX = 14 - heroProgress * 26;
+      heroCopy.style.transform = `perspective(1400px) translate3d(0, ${copyY.toFixed(1)}px, 0) rotateX(${copyRotateX.toFixed(2)}deg) scale(${copyScale.toFixed(4)})`;
       heroCopy.style.opacity = copyOpacity.toFixed(3);
       heroStage.style.transform = `perspective(1400px) translate3d(0, ${stageY.toFixed(1)}px, 0) rotateX(${stageRotateX.toFixed(2)}deg) scale(${stageScale.toFixed(4)})`;
     } else if (heroCopy && heroStage) {
@@ -154,7 +157,22 @@ function initScrollChoreography() {
       heroStage.style.transform = '';
     }
 
-    // Apple Keynote Word-by-Word Scroll Illumination + 3D Prism Scroll Coupling
+    // Subpage Hero 3D spatial recede on scroll (Work, Services, Process, Contact)
+    const pageHeroInner = $('.page-hero-inner');
+    if (!reduced && pageHeroInner) {
+      const subP = Math.min(1, Math.max(0, scrollY / 380));
+      const subY = -(subP * 24);
+      const subRx = -(subP * 7);
+      const subSc = 1 - subP * 0.03;
+      const subOp = 1 - subP * 0.45;
+      pageHeroInner.style.transform = `perspective(1200px) translate3d(0, ${subY.toFixed(1)}px, 0) rotateX(${subRx.toFixed(2)}deg) scale(${subSc.toFixed(4)})`;
+      pageHeroInner.style.opacity = subOp.toFixed(3);
+    } else if (pageHeroInner) {
+      pageHeroInner.style.transform = '';
+      pageHeroInner.style.opacity = '';
+    }
+
+    // Apple Keynote Word-by-Word Scroll Illumination + Multi-Axis 3D Prism Choreography
     if (manifestoEl && manifestoWords.length) {
       if (reduced) {
         manifestoWords.forEach((w) => w.classList.add('is-lit'));
@@ -169,11 +187,67 @@ function initScrollChoreography() {
         }
         const prismRig = $('#prism-rig');
         if (prismRig && !prismRig.dataset.dragging) {
-          const rotY = (p - 0.5) * 48;
-          const rotX = (0.5 - p) * 24;
-          prismRig.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+          const rotY = (p - 0.5) * 96;
+          const rotX = (0.5 - p) * 34;
+          const rotZ = (p - 0.5) * 14;
+          const scale = 0.94 + Math.sin(p * Math.PI) * 0.1;
+          prismRig.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
         }
       }
+    }
+
+    // Continuous 3D Scroll Depth on Project Cards, Capability Cards & Media Parallax
+    const depthCards = $$('.project-card, .capability-card');
+    if (depthCards.length) {
+      const mobileScale = window.innerWidth < 768 ? 0.65 : 1;
+      depthCards.forEach((card) => {
+        if (reduced) {
+          card.style.removeProperty('--s-rx');
+          card.style.removeProperty('--s-ty');
+          card.style.removeProperty('--s-sc');
+          return;
+        }
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < -180 || rect.top > vh + 180) return;
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.52) / (vh * 0.72);
+        const clamped = Math.max(-1, Math.min(1, centerOffset));
+        // Pitch up smoothly as card rises from bottom, sit flat near center, gentle tilt leaving top
+        const rx = clamped > 0 ? clamped * 13 * mobileScale : clamped * 5 * mobileScale;
+        const ty = clamped > 0 ? clamped * 22 * mobileScale : 0;
+        const sc = 1 - Math.abs(clamped) * 0.045 * mobileScale;
+        card.style.setProperty('--s-rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--s-ty', `${ty.toFixed(1)}px`);
+        card.style.setProperty('--s-sc', sc.toFixed(4));
+
+        const mediaImg = $('.project-media img', card);
+        if (mediaImg) {
+          const mediaTy = clamped * -14 * mobileScale;
+          mediaImg.style.setProperty('--media-ty', `${mediaTy.toFixed(1)}px`);
+        }
+      });
+    }
+
+    // Continuous 3D Architectural Hinge Depth on Rows, Closing Band & Contact Form
+    const hingeNodes = $$('.timeline-row, .deliverable-row, .principle-item, .home-service-item, .closing-band-inner, .contact-form');
+    if (hingeNodes.length) {
+      const mobileScale = window.innerWidth < 768 ? 0.65 : 1;
+      hingeNodes.forEach((node) => {
+        if (reduced) {
+          node.style.removeProperty('--s-rx');
+          node.style.removeProperty('--s-ty');
+          node.style.removeProperty('--s-sc');
+          return;
+        }
+        const rect = node.getBoundingClientRect();
+        if (rect.bottom < -120 || rect.top > vh + 140) return;
+        const enter = Math.max(0, Math.min(1, (rect.top - vh * 0.62) / (vh * 0.5)));
+        const rx = enter * 14 * mobileScale;
+        const ty = enter * 20 * mobileScale;
+        const sc = 1 - enter * 0.035 * mobileScale;
+        node.style.setProperty('--s-rx', `${rx.toFixed(2)}deg`);
+        node.style.setProperty('--s-ty', `${ty.toFixed(1)}px`);
+        node.style.setProperty('--s-sc', sc.toFixed(4));
+      });
     }
   };
 
@@ -295,10 +369,40 @@ function initHighlightsCarousel() {
     dot.addEventListener('click', () => scrollToSlide(idx));
   });
 
+  const updateSlide3D = () => {
+    if (isMotionReduced()) {
+      slides.forEach((s) => {
+        s.style.transform = '';
+        s.style.opacity = '';
+      });
+      return;
+    }
+    const center = track.scrollLeft + track.clientWidth / 2;
+    const span = Math.max(track.clientWidth * 0.65, 320);
+    const mobileScale = window.innerWidth < 768 ? 0.55 : 1;
+    slides.forEach((s) => {
+      const sCenter = s.offsetLeft + s.offsetWidth / 2;
+      const offset = Math.max(-1.25, Math.min(1.25, (sCenter - center) / span));
+      const ry = -offset * 10 * mobileScale;
+      const sc = 1 - Math.min(1, Math.abs(offset)) * 0.055 * mobileScale;
+      const op = 1 - Math.min(1, Math.abs(offset)) * 0.24;
+      s.style.transform = `perspective(1400px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+      s.style.opacity = op.toFixed(3);
+    });
+  };
+
   let scrollDebounce = null;
+  let slideRaf = false;
   track.addEventListener(
     'scroll',
     () => {
+      if (!slideRaf) {
+        slideRaf = true;
+        requestAnimationFrame(() => {
+          slideRaf = false;
+          updateSlide3D();
+        });
+      }
       clearTimeout(scrollDebounce);
       scrollDebounce = setTimeout(() => {
         const center = track.scrollLeft + track.clientWidth / 2;
@@ -318,7 +422,9 @@ function initHighlightsCarousel() {
     { passive: true }
   );
 
+  window.addEventListener('resize', updateSlide3D, { passive: true });
   updateControls(0);
+  updateSlide3D();
 }
 
 /* --------------------------------------------------------------------------
@@ -893,7 +999,7 @@ function initFaqAccordion() {
 function init3DInteractions() {
   if (isMotionReduced()) return;
 
-  // Interactive 3D pointer tilt on showcase & capability cards (pointer devices)
+  // Interactive 3D pointer tilt on showcase & capability cards (composes cleanly with scroll 3D)
   if (!window.matchMedia('(hover: none)').matches) {
     const tiltCards = $$('.project-card, .capability-card');
     tiltCards.forEach((card) => {
@@ -902,13 +1008,17 @@ function init3DInteractions() {
         const rect = card.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotY = nx * 9;
-        const rotX = -ny * 7;
-        card.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+        const rotY = nx * 8;
+        const rotX = -ny * 6;
+        card.style.setProperty('--h-rx', `${rotX.toFixed(2)}deg`);
+        card.style.setProperty('--h-ry', `${rotY.toFixed(2)}deg`);
+        card.style.setProperty('--h-ty', '-3px');
       });
 
       card.addEventListener('pointerleave', () => {
-        card.style.transform = '';
+        card.style.setProperty('--h-rx', '0deg');
+        card.style.setProperty('--h-ry', '0deg');
+        card.style.setProperty('--h-ty', '0px');
       });
     });
   }

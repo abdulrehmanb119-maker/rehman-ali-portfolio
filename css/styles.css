@@ -2610,32 +2610,114 @@ main,
 }
 
 /* ==========================================================================
-   3D Perspective Depth, Scroll Unfold & Interactive Card Tilt
+   3D Perspective Depth, Continuous 3D Scroll Choreography & Card Tilt
    ========================================================================== */
 
-.hero-keynote {
+.hero-keynote,
+.page-hero,
+.closing-band {
   perspective: 1400px;
 }
 
-.hero-stage-wrap {
+.hero-stage-wrap,
+.page-hero-inner {
   transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
 .work-grid,
 .capabilities-grid,
-.carousel-track-outer {
+.carousel-track-outer,
+.timeline,
+.deliverables-list,
+.principles-grid,
+.home-services-grid,
+.contact-grid {
   perspective: 1400px;
 }
 
 .project-card,
 .capability-card {
+  --s-rx: 0deg;
+  --s-ry: 0deg;
+  --s-ty: 0px;
+  --s-sc: 1;
+  --h-rx: 0deg;
+  --h-ry: 0deg;
+  --h-ty: 0px;
   transform-style: preserve-3d;
+  transform-origin: center center;
   will-change: transform;
+}
+
+.project-card.is-visible,
+.capability-card.is-visible,
+.scroll-3d-ready .project-card.is-visible,
+.scroll-3d-ready .capability-card.is-visible {
+  transform: perspective(1400px)
+             translate3d(0, calc(var(--s-ty) + var(--h-ty)), 0)
+             rotateX(calc(var(--s-rx) + var(--h-rx)))
+             rotateY(calc(var(--s-ry) + var(--h-ry)))
+             scale(var(--s-sc));
+  transition: opacity 520ms var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-mid) var(--ease-out),
+              transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card .project-body,
 .capability-card > * {
   transform: translateZ(16px);
+}
+
+.project-card .project-media {
+  overflow: hidden;
+}
+
+.project-card .project-media img {
+  --media-ty: 0px;
+  transform: translate3d(0, var(--media-ty), 0) scale(1.04);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.project-card:hover .project-media img {
+  transform: translate3d(0, var(--media-ty), 0) scale(1.07);
+}
+
+.highlight-slide {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 260ms var(--ease-out);
+}
+
+.timeline-row,
+.deliverable-row,
+.principle-item,
+.home-service-item,
+.closing-band-inner,
+.contact-form {
+  --s-rx: 0deg;
+  --s-ty: 0px;
+  --s-sc: 1;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.scroll-3d-ready .timeline-row,
+.scroll-3d-ready .deliverable-row,
+.scroll-3d-ready .principle-item,
+.scroll-3d-ready .home-service-item,
+.scroll-3d-ready .closing-band-inner.is-visible,
+.scroll-3d-ready .contact-form.is-visible {
+  transform: perspective(1300px)
+             translate3d(0, var(--s-ty), 0)
+             rotateX(var(--s-rx))
+             scale(var(--s-sc));
+  transition: opacity 520ms var(--ease-out),
+              transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .modal-backdrop {
@@ -2654,10 +2736,10 @@ main,
 /* Choreographed 3D Scroll Unfold Reveals */
 [data-reveal] {
   opacity: 0;
-  transform: perspective(1200px) translateY(28px) rotateX(9deg) scale(0.975);
+  transform: perspective(1200px) translateY(32px) rotateX(12deg) scale(0.965);
   transform-origin: center top;
   transition: opacity 560ms var(--ease-out),
-              transform 640ms var(--ease-out);
+              transform 680ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
