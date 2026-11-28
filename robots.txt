@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdulrehmanb119-maker.github.io/rehman-ali-portfolio/sitemap.xml
