@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://rehman-ali-portfolio-orcin.vercel.app/sitemap.xml
+
+Sitemap: https://rehmanalitech.com/sitemap.xml
