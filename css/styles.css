@@ -771,8 +771,7 @@ summary {
 
 .highlight-slide {
   position: relative;
-  flex: 0 0 min(86vw, 940px);
-  min-height: 420px;
+  flex: 0 0 min(88vw, 900px);
   border-radius: var(--radius-panel);
   overflow: hidden;
   scroll-snap-align: center;
@@ -780,82 +779,93 @@ summary {
   border: 1px solid var(--dark-hairline-strong);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   isolation: isolate;
 }
 
-@media (min-width: 768px) {
-  .highlight-slide {
-    min-height: 500px;
-  }
-}
-
 .highlight-slide--light {
-  background-color: var(--light-recessed);
-  border-color: rgba(255, 255, 255, 0.14);
+  background-color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
   color: var(--light-text-primary);
 }
 
 .highlight-slide-img {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 240px;
   object-fit: cover;
-  z-index: -2;
+  object-position: center top;
+  display: block;
+  border-bottom: 1px solid var(--dark-hairline);
   transition: transform 600ms var(--ease-out);
 }
 
+@media (min-width: 768px) {
+  .highlight-slide-img {
+    max-height: 360px;
+  }
+}
+
+.highlight-slide--light .highlight-slide-img {
+  border-bottom-color: var(--light-hairline);
+}
+
 .highlight-slide:hover .highlight-slide-img {
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
 .highlight-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(6, 6, 6, 0.12) 0%, rgba(6, 6, 6, 0.35) 52%, rgba(6, 6, 6, 0.86) 100%);
-}
-
-.highlight-slide--light .highlight-scrim {
-  background: linear-gradient(180deg, rgba(245, 245, 247, 0.04) 0%, rgba(245, 245, 247, 0.25) 54%, rgba(245, 245, 247, 0.94) 100%);
+  display: none;
 }
 
 .highlight-slide-content {
-  padding: var(--space-8);
-  max-width: 600px;
+  padding: var(--space-6);
+  max-width: 680px;
+  background: var(--dark-surface);
+  position: relative;
+  z-index: 1;
+}
+
+.highlight-slide--light .highlight-slide-content {
+  background: #ffffff;
 }
 
 @media (min-width: 768px) {
   .highlight-slide-content {
-    padding: var(--space-10);
+    padding: var(--space-8) var(--space-10);
   }
 }
 
 .highlight-tag {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--dark-text-secondary);
+  color: var(--dark-accent);
   margin-bottom: var(--space-2);
   display: block;
 }
 
 .highlight-slide--light .highlight-tag {
-  color: var(--light-text-muted);
+  color: var(--light-accent);
 }
 
 .highlight-title {
-  font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.875rem);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   margin-bottom: var(--space-3);
 }
 
 .highlight-desc {
-  font-size: var(--text-base);
-  line-height: 1.55;
+  font-size: var(--text-sm);
+  line-height: 1.58;
   color: var(--dark-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .highlight-desc {
+    font-size: var(--text-base);
+  }
 }
 
 .highlight-slide--light .highlight-desc {
