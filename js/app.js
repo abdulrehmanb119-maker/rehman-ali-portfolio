@@ -719,22 +719,22 @@ function openCaseStudy(projectId) {
       </section>
 
       <section class="sheet-editorial-row">
-        <h3 class="sheet-section-title">The Problem</h3>
+        <h3 class="sheet-section-title">Challenge</h3>
         <p class="sheet-prose">${project.problem}</p>
       </section>
 
       <section class="sheet-editorial-row">
-        <h3 class="sheet-section-title">What I Built</h3>
+        <h3 class="sheet-section-title">Solution</h3>
         <p class="sheet-prose">${project.built}</p>
       </section>
 
       <section class="sheet-editorial-row">
-        <h3 class="sheet-section-title">Key Outcome</h3>
+        <h3 class="sheet-section-title">Impact</h3>
         <p class="sheet-prose">${project.outcome}</p>
       </section>
 
       <section class="sheet-editorial-row">
-        <h3 class="sheet-section-title">Tools &amp; stack</h3>
+        <h3 class="sheet-section-title">Core Capabilities</h3>
         <div class="sheet-stack">
           ${project.stack.map((tech) => `<span class="stack-tag">${tech}</span>`).join('')}
         </div>

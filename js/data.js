@@ -1,20 +1,22 @@
 /* ==========================================================================
-   Structured Portfolio Data — Rehman Ali, Full-Stack Web & Automation
-   Authentic, client-focused independent builder & AI-assisted workflow copy.
+   Structured Portfolio Data — Rehman Ali Tech
+   Commercial B2B Software Positioning: Custom Business Dashboards,
+   Tax & Law Firm ERP Software, Digital Invoicing, Automation & Websites.
+   Zero third-party branding.
    ========================================================================== */
 
 export const PROFILE = {
-  name: 'Rehman Ali',
-  role: 'Full-Stack Web & Automation',
+  name: 'Rehman Ali Tech',
+  role: 'Custom Business Software, ERP & Automation',
   email: 'abdulrehmanb119@gmail.com',
   phone: '0325-2951875',
   phoneHref: 'tel:+923252951875',
   whatsapp: 'https://wa.me/923252951875'
 };
 
-// Optional: Paste your free Web3Forms access key (https://web3forms.com) below
-// for background email delivery. When left blank, form submissions safely open
-// a pre-filled WhatsApp & email inquiry handoff so no message is ever lost.
+// Optional: Paste your Web3Forms access key below for background email delivery.
+// When left blank, form submissions safely open a pre-filled WhatsApp & email
+// inquiry handoff so no client message is ever lost.
 export const CONTACT_CONFIG = {
   web3formsAccessKey: ''
 };
@@ -22,193 +24,193 @@ export const CONTACT_CONFIG = {
 export const PROJECTS = [
   {
     id: 'client-portal',
-    name: 'Client & Compliance Portal',
-    category: 'Business portals',
+    name: 'Legal & Tax Practice ERP Portal',
+    category: 'ERP & Portals',
     filterKey: 'portals',
-    year: 'Featured',
+    year: 'Flagship',
     image: './assets/portal-ui.webp',
-    imageAlt: 'Client and compliance portal interface visual',
-    tagline: 'Centralized client tracking, deadline alerts, and organized document delivery',
+    imageAlt: 'Legal and Tax Practice ERP Portal interface showing compliance overview, hearing schedules, and document vault',
+    tagline: 'Centralizing case diaries, daily cause lists, hearing schedules, and client tax compliance records in one secure portal',
     summary:
-      'A custom web portal built for service teams to track client deliverables, surface upcoming compliance deadlines, and keep required files organized in one place.',
+      'Purpose-built practice management ERP engineered for legal chambers, corporate law firms, and tax advisory teams with role-based permissions and encrypted client archives.',
     metrics: [
-      { value: 'Role-Based', label: 'Client & team access' },
-      { value: 'Automated', label: 'Deadline alerts' },
-      { value: 'Centralized', label: 'Document hub' }
+      { value: 'Role-Based', label: 'Partners, associates & clerks' },
+      { value: 'Automated', label: 'Cause lists & deadlines' },
+      { value: 'Centralized', label: 'Client document vault' }
     ],
     architecture: [
-      { name: 'Client Login', sub: 'Secure Auth' },
-      { name: 'Task Tracker', sub: 'Live Statuses' },
-      { name: 'Document Vault', sub: 'Structured Files' },
-      { name: 'Alert Engine', sub: 'Deadline Notices' }
+      { name: 'Role Access', sub: 'Staff Permissions' },
+      { name: 'Cause Lists', sub: 'Hearing Schedules' },
+      { name: 'Tax Tracker', sub: 'Filing Deadlines' },
+      { name: 'Client Vault', sub: 'Secure Archives' }
     ],
     problem:
-      'Client requests, compliance deadlines, and supporting documents were scattered across email threads and chat messages, leading to missed follow-ups and time-consuming manual check-ins.',
+      'Legal chambers and tax advisory teams relied on scattered physical diaries, disconnected spreadsheets, and chat threads to track daily hearings, filing deadlines, and client records—causing missed follow-ups and slow partner oversight.',
     built:
-      'Built a clean browser-based portal with dedicated client and admin views, automated due-date reminders, structured document uploads, and filterable status tracking across every active account.',
+      'Engineered a unified practice ERP portal featuring automated digital cause lists, centralized case and court logs, client tax compliance trackers, granular staff access controls (partners, associates, clerks), and an organized document vault.',
     outcome:
-      'Replaced fragmented email chains with a single source of truth so teams stay ahead of deadlines and clients can check progress or upload files without back-and-forth messages.',
-    stack: ['React', 'TypeScript', 'Firebase', 'Tailwind CSS', 'Automated Alerts']
+      'Replaced fragmented manual diaries with one authoritative command center—giving partners live visibility across every active matter, eliminating missed compliance dates, and cutting daily administrative coordination time.',
+    stack: ['Role-Based Access', 'Digital Cause Lists', 'Compliance Tracker', 'Document Vault', 'Audit Logs']
   },
   {
     id: 'ops-dashboard',
-    name: 'Invoicing & Operations Dashboard',
-    category: 'Web platforms',
+    name: 'Automated Digital Invoicing & Ledger System',
+    category: 'Invoicing & Dashboards',
     filterKey: 'platforms',
-    year: 'Featured',
+    year: 'Flagship',
     image: './assets/invoicing-ui.webp',
-    imageAlt: 'Invoicing and operations dashboard visual',
-    tagline: 'Clean browser-based workflow replacing manual spreadsheets and ad-hoc tracking',
+    imageAlt: 'Automated Digital Invoicing and Ledger System interface showing itemized billing, client ledgers, and PDF export',
+    tagline: 'Replacing error-prone manual spreadsheets with automated tax calculations, instant branded PDF invoicing, and live payment tracking',
     summary:
-      'A practical operations and billing web app that consolidates client orders, payment statuses, and printable invoices inside one fast dashboard.',
+      'Audit-ready billing and ledger platform engineered to automate itemized invoicing, withholding tax splits, payment status tracking, and reconciliation reporting.',
     metrics: [
-      { value: 'Live View', label: 'Orders & billing' },
-      { value: 'Structured', label: 'Database records' },
-      { value: 'One-Click', label: 'Invoice export' }
+      { value: 'Audit-Ready', label: 'Live client ledgers' },
+      { value: 'Automated', label: 'Tax & withholding splits' },
+      { value: 'One-Click', label: 'Branded PDF invoices' }
     ],
     architecture: [
-      { name: 'Web Dashboard', sub: 'React Interface' },
-      { name: 'Cloud Database', sub: 'Firebase Store' },
-      { name: 'Billing Logic', sub: 'Auto Totals' },
-      { name: 'PDF Export', sub: 'Clean Invoices' }
+      { name: 'Invoice Engine', sub: 'Itemized Billing' },
+      { name: 'Tax Logic', sub: 'Auto Withholding' },
+      { name: 'Client Ledger', sub: 'Paid / Overdue' },
+      { name: 'PDF & Export', sub: 'Audit Reports' }
     ],
     problem:
-      'Day-to-day billing and job tracking depended on fragile multi-tab spreadsheets where copy-paste errors, version conflicts, and slow invoice formatting slowed down operations.',
+      'Billing teams depended on fragile multi-tab spreadsheets where manual tax formulas, duplicate invoice numbers, and delayed reconciliation created costly errors and slowed down receivables collection.',
     built:
-      'Designed and shipped a responsive web dashboard with validated entry forms, automatic subtotal and balance calculations, instant search and filtering, and print-ready digital invoice generation.',
+      'Delivered a fast browser-based invoicing and ledger system with one-click itemized invoice and quotation generation, automated tax and withholding calculations, real-time paid/pending/overdue client ledgers, and exportable accounting summaries.',
     outcome:
-      'Eliminated manual spreadsheet errors, cut weekly invoicing overhead, and gave business owners clear visibility into pending and completed work from desktop or mobile.',
-    stack: ['React', 'TypeScript', 'Firebase', 'HTML5 / CSS3', 'REST APIs']
+      'Eliminated manual billing calculation errors, accelerated invoice turnaround from hours to seconds, and gave leadership instant clarity over cash flow and overdue balances from any device.',
+    stack: ['Itemized Billing', 'Automated Tax Splits', 'Live Client Ledgers', 'Branded PDF Export', 'Reconciliation Reports']
   },
   {
     id: 'doc-pipeline',
-    name: 'Document & Reporting Pipeline',
-    category: 'Automation & tools',
+    name: 'Automated Operations & Reporting Pipeline',
+    category: 'Workflow Automation',
     filterKey: 'automation',
-    year: 'Featured',
+    year: 'Flagship',
     image: './assets/pipeline-ui.webp',
-    imageAlt: 'Automated document and reporting pipeline visual',
-    tagline: 'Streamlined data extraction, automated PDF generation, and client notifications',
+    imageAlt: 'Automated Operations and Reporting Pipeline showing structured data intake, report generation, and client delivery',
+    tagline: 'Turning slow, multi-step office routines into automated digital pipelines with scheduled reports and instant client notifications',
     summary:
-      'An automated back-office workflow that turns structured form and spreadsheet entries into formatted PDF reports and triggers timely client updates.',
+      'End-to-end operational automation converting manual form entries and legacy spreadsheets into validated records, formatted PDF reports, and multi-step approval workflows.',
     metrics: [
-      { value: 'Automated', label: 'PDF reporting' },
-      { value: 'Synced', label: 'Sheets & APIs' },
-      { value: 'Instant', label: 'Client notices' }
+      { value: 'Zero Re-Entry', label: 'Automated data sync' },
+      { value: 'Scheduled', label: 'PDF report builder' },
+      { value: 'Instant', label: 'Client notifications' }
     ],
     architecture: [
-      { name: 'Data Intake', sub: 'Forms & Sheets' },
-      { name: 'Parser Step', sub: 'Structured Sync' },
-      { name: 'PDF Builder', sub: 'Clean Templates' },
-      { name: 'Delivery', sub: 'Email & Alerts' }
+      { name: 'Data Intake', sub: 'Validated Forms' },
+      { name: 'Sync Engine', sub: 'Structured Records' },
+      { name: 'Report Builder', sub: 'Automated PDFs' },
+      { name: 'Notifications', sub: 'Approval & Alerts' }
     ],
     problem:
-      'Team members spent hours every week copying raw figures from forms and Google Sheets into formatted documents, exporting PDFs by hand, and emailing clients individually.',
+      'Operations staff spent hours every week copying figures from intake forms and legacy spreadsheets into formatted documents, manually exporting PDFs, and chasing multi-step internal approvals by email.',
     built:
-      'Created an automated reporting pipeline connecting structured input sources with templated PDF generation, clean data validation, and automatic delivery notifications.',
+      'Built an automated workflow pipeline connecting structured intake forms with centralized databases, multi-step approval routing, templated PDF report generation, and scheduled client status alerts.',
     outcome:
-      'Turned a repetitive manual reporting process into a reliable one-click workflow with consistent formatting and faster client communication.',
-    stack: ['JavaScript', 'Google Workspace', 'Sheets Automation', 'REST APIs', 'AI Workflows']
+      'Removed repetitive administrative bottlenecks, standardized client-facing reports across the organization, and freed operations teams to focus on high-value client delivery.',
+    stack: ['Data Sync Pipelines', 'Approval Workflows', 'Automated PDF Engine', 'Scheduled Alerts', 'Legacy Migration']
   },
   {
     id: 'service-suite',
-    name: 'Business Website & Service Suite',
-    category: 'Web platforms',
+    name: 'Commercial Business Website & Client Intake System',
+    category: 'Commercial Websites',
     filterKey: 'platforms',
-    year: 'Featured',
+    year: 'Flagship',
     image: './assets/website-ui.webp',
-    imageAlt: 'Business website and service suite studio visual',
-    tagline: 'Modern responsive web presence with direct client inquiry workflows',
+    imageAlt: 'Commercial Business Website and Client Intake System interface in dark mode',
+    tagline: 'High-speed corporate web presence integrated with structured client onboarding and lead qualification workflows',
     summary:
-      'A fast, conversion-focused business website built for clear service positioning, effortless mobile browsing, and direct WhatsApp and email lead capture.',
+      'Authority-building commercial website engineered for executive clarity, technical SEO discoverability, rapid mobile browsing, and direct client intake capture.',
     metrics: [
-      { value: 'Mobile-First', label: 'Responsive UI' },
-      { value: 'Direct', label: 'Inquiry capture' },
-      { value: 'Fast Host', label: 'Global edge CDN' }
+      { value: 'Mobile-First', label: 'Executive UI/UX' },
+      { value: 'Qualified', label: 'Client intake flow' },
+      { value: 'SEO-Ready', label: 'Fast global load' }
     ],
     architecture: [
-      { name: 'Brand Landing', sub: 'Responsive UI' },
-      { name: 'Service Showcase', sub: 'Clear Hierarchy' },
-      { name: 'Lead Capture', sub: 'Direct Routing' },
-      { name: 'Edge Hosting', sub: 'Vercel / Cloudflare' }
+      { name: 'Brand Positioning', sub: 'Executive Layout' },
+      { name: 'Service Matrix', sub: 'Clear Deliverables' },
+      { name: 'Client Intake', sub: 'Lead Qualification' },
+      { name: 'Portal-Ready', sub: 'Scalable Base' }
     ],
     problem:
-      'Outdated templates and cluttered landing pages made services hard to understand on mobile devices and added friction before potential clients could reach out.',
+      'Outdated corporate templates buried core commercial offerings, loaded slowly on mobile devices, and failed to capture or qualify incoming B2B project inquiries effectively.',
     built:
-      'Crafted a clean, responsive web presence with clear service breakdowns, fast-loading visual assets, and direct one-tap WhatsApp and inquiry form workflows hosted on modern edge infrastructure.',
+      'Crafted a high-performance, responsive commercial website featuring authoritative service positioning, technical SEO architecture, structured client intake forms, and a scalable foundation ready for future client portals.',
     outcome:
-      'Delivered a sharp, trustworthy first impression on every screen size with a frictionless path from visitor to direct client conversation.',
-    stack: ['HTML5 / CSS3', 'React', 'Tailwind CSS', 'Vercel', 'Cloudflare']
+      'Established immediate commercial credibility on every screen size and streamlined the path from first visit to qualified B2B project conversation.',
+    stack: ['Mobile-First UI/UX', 'Technical SEO', 'Client Intake Forms', 'Lead Qualification', 'Portal-Ready Architecture']
   }
 ];
 
 export const CRAFT_LAYERS = {
   frontend: {
-    headline: 'Responsive interfaces, client portals, and interactive dashboards.',
+    headline: 'Executive interfaces, client portals, and live dashboards.',
     summary:
-      'I design and build clean browser-based interfaces that are intuitive from day one—so clients and internal teams can get work done without training manuals or clutter.',
+      'Clean browser-based systems engineered for operational clarity from day one—so partners, staff, and clients can act immediately without friction.',
     callouts: [
-      { figure: 'React & TypeScript', caption: 'Modern component architecture for portals, dashboards, and web apps' },
-      { figure: 'HTML5, CSS3 & Tailwind', caption: 'Responsive layouts and crisp UI/UX tailored for mobile and desktop' }
+      { figure: 'Executive Dashboards', caption: 'Real-time KPI visibility and structured operational workflows' },
+      { figure: 'Mobile-First UI/UX', caption: 'Crisp, responsive layouts built for desktop and mobile control' }
     ],
     pillars: [
       {
-        title: 'Custom client portals',
-        body: 'Clear, structured workspaces where clients can log in, review progress, share files, and stay updated.'
+        title: 'Custom client & ERP portals',
+        body: 'Dedicated workspaces where leadership, staff, and clients manage cases, files, and deliverables securely.'
       },
       {
-        title: 'Interactive dashboards',
-        body: 'Practical views that turn messy spreadsheets into searchable, filterable screens built around daily tasks.'
+        title: 'Live operational dashboards',
+        body: 'Searchable, filterable views that replace fragmented spreadsheets with live business metrics.'
       },
       {
-        title: 'Modern UI/UX craft',
-        body: 'Clear typography, balanced spacing, and smooth interactions that feel polished on phones, tablets, and desktops.'
+        title: 'Commercial-grade craft',
+        body: 'Authoritative visual hierarchy and fast interactions engineered for daily B2B reliability.'
       }
     ]
   },
   backend: {
-    headline: 'Databases, authentication, and third-party integrations.',
+    headline: 'Centralized databases, role permissions, and billing logic.',
     summary:
-      'I connect your frontend to structured data, secure user logins, and automated workflows—keeping everything practical, reliable, and easy to manage.',
+      'Structured operational backends with granular access controls, audit logs, and automated calculations built to scale with your business.',
     callouts: [
-      { figure: 'Firebase & Auth', caption: 'Structured cloud databases and role-based user access without heavy overhead' },
-      { figure: 'APIs & Workspace', caption: 'REST APIs, Google Workspace / Sheets automation, and clean data sync' }
+      { figure: 'Role-Based Access', caption: 'Granular permissions for partners, associates, staff, and clients' },
+      { figure: 'Audit-Ready Ledgers', caption: 'Automated tax calculations, billing history, and reconciliation exports' }
     ],
     pillars: [
       {
-        title: 'Structured cloud databases',
-        body: 'Clean data schemas in Firebase and relational stores that keep client records, invoices, and statuses accurate.'
+        title: 'Centralized cloud databases',
+        body: 'Structured data architecture keeping client records, invoices, and compliance schedules accurate.'
       },
       {
-        title: 'Google Workspace & Sheets automation',
-        body: 'Connecting forms, spreadsheets, documents, and notifications so routine office tasks run automatically.'
+        title: 'Workflow & report automation',
+        body: 'Connecting intake forms, approvals, PDF generation, and scheduled alerts into one pipeline.'
       },
       {
-        title: 'REST APIs & integrations',
-        body: 'Linking payment tools, messaging channels, and external services into one streamlined workflow.'
+        title: 'Clean system integrations',
+        body: 'Linking billing, document vaults, and notification channels without manual data re-entry.'
       }
     ]
   },
   cloud: {
-    headline: 'Fast hosting, version control, and AI-assisted delivery.',
+    headline: 'Fast deployment, team onboarding, and long-term ownership.',
     summary:
-      'By pairing modern hosting platforms with AI-accelerated prototyping and clean version control, I take ideas from initial concept to live URL quickly without sacrificing quality.',
+      'From interactive prototype to live launch, every system is delivered cleanly with staff onboarding and full organizational ownership.',
     callouts: [
-      { figure: 'Vercel, Netlify & Cloudflare', caption: 'Fast, reliable HTTPS hosting with zero-friction updates' },
-      { figure: 'AI-Accelerated Prototyping', caption: 'Early live previews and rapid iterations driven by your direct feedback' }
+      { figure: 'Interactive Prototypes', caption: 'Validate every workflow screen early before full production launch' },
+      { figure: 'Full Ownership', caption: 'Maintainable codebase, documentation, and direct team handover' }
     ],
     pillars: [
       {
-        title: 'Fast edge deployment',
-        body: 'Clean launches on Vercel, Netlify, or Cloudflare so your site or portal loads quickly anywhere.'
+        title: 'High-speed production launch',
+        body: 'Reliable, fast HTTPS deployment engineered for consistent global performance.'
       },
       {
-        title: 'Version-controlled delivery',
-        body: 'Organized repositories and predictable updates using GitHub so every change is tracked and reversible.'
+        title: 'Quality testing & security',
+        body: 'Thorough workflow validation, permission checks, and responsive testing across devices.'
       },
       {
-        title: 'Clean handover & ownership',
-        body: 'Clear setup documentation and full access handed directly to you—never locked into a black box.'
+        title: 'Team onboarding & support',
+        body: 'Clear documentation and guided handover so your team operates independently.'
       }
     ]
   }
