@@ -9,6 +9,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -41,6 +42,7 @@ img {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   color: inherit;
@@ -49,6 +51,18 @@ textarea {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a,
+button,
+[role="button"],
+input,
+select,
+textarea,
+label,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 :focus-visible {
@@ -3306,6 +3320,46 @@ body.reduce-motion .prism-ring {
 
 body.reduce-motion .manifesto-word {
   color: var(--dark-text-primary) !important;
+}
+
+/* Tactile Mobile Touch Feedback (:active states without browser blue tap flash) */
+.mobile-menu-btn:active {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.site-header[data-surface="light"] .mobile-menu-btn:active {
+  background: rgba(29, 29, 31, 0.08);
+}
+
+.mobile-drawer-links a:active {
+  opacity: 0.72;
+  transform: translateX(3px);
+}
+
+.nav-link:active,
+.brand-mark:active,
+.site-footer a:active,
+.text-link:active {
+  opacity: 0.72;
+}
+
+.segmented-btn:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+
+.faq-trigger:active {
+  opacity: 0.78;
+}
+
+.carousel-dot:active {
+  transform: scale(0.88);
+}
+
+.contact-row:active {
+  opacity: 0.84;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 /* Print Stylesheet */
