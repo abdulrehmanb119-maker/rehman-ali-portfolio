@@ -24,16 +24,16 @@
   <meta name="twitter:title" content="Custom ERP, FBR Digital Invoicing &amp; Web Automation Services | Rehman Ali Tech">
   <meta name="twitter:description" content="Custom ERP software, FBR digital invoicing integration, business dashboards, Google Sheets &amp; Apps Script automation, and commercial websites by Rehman Ali Tech.">
   <meta name="twitter:image" content="https://rehmanalitech.com/assets/og-image.png">
-  <meta name="theme-color" content="#060606">
+  <meta name="theme-color" content="#0B1120">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060606'/%3E%3Cpath d='M11 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L21 22' stroke='%23f5f5f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B1120'/%3E%3Cpath d='M10 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L20 22' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='24' cy='21' r='2' fill='%23E11D48'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=5">
-  <link rel="stylesheet" href="./css/styles.css?v=10">
+  <link rel="stylesheet" href="./css/tokens.css?v=6">
+  <link rel="stylesheet" href="./css/styles.css?v=11">
 
   <!-- Structured Data (Service, OfferCatalog & FAQPage) -->
   <script type="application/ld+json">
@@ -56,12 +56,10 @@
           "@type": "OfferCatalog",
           "name": "Core Commercial Software Services",
           "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tax & Law Firm ERP Software" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "FBR Digital Invoicing & Billing Software" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Business Dashboards & Internal Portals" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Workflow & Process Automation" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial & Corporate Websites" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom SaaS & MVP Product Development" } }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tax & Legal Practice ERP" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "FBR Digital Invoicing & Tax Systems" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud POS & Inventory Management" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Web Portals & Automation" } }
           ]
         }
       },
@@ -114,200 +112,244 @@
 </head>
 <body>
 
-  <header id="site-header" class="site-header" data-surface="dark">
+  <header id="site-header" class="site-header">
     <div class="container nav-inner">
       <a href="https://rehmanalitech.com/" class="brand-mark" aria-label="Rehman Ali Tech home">
-        <span>REHMAN ALI TECH</span>
+        REHMAN ALI TECH<span class="accent-dot">.</span>
       </a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a class="nav-link" href="https://rehmanalitech.com/">Home</a></li>
-          <li><a class="nav-link" href="https://rehmanalitech.com/work.html">Work</a></li>
           <li><a class="nav-link is-active" href="https://rehmanalitech.com/services.html" aria-current="page">Services</a></li>
+          <li><a class="nav-link" href="https://rehmanalitech.com/work.html">Work</a></li>
           <li><a class="nav-link" href="https://rehmanalitech.com/process.html">Process</a></li>
           <li><a class="nav-link" href="https://rehmanalitech.com/contact.html">Contact</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <a href="https://rehmanalitech.com/contact.html" class="nav-cta">Start a project</a>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
-          <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
-        </button>
-      </div>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
+        <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
+      </button>
     </div>
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="https://rehmanalitech.com/" style="--item-delay: 20ms"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/work.html" style="--item-delay: 55ms"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/services.html" aria-current="page" style="--item-delay: 90ms"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/process.html" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/contact.html" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/services.html" aria-current="page"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/work.html"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/process.html"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/contact.html"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     </div>
 
     <div class="mobile-drawer-footer">
-      <p style="font-size: 13px; color: var(--dark-text-muted);">Direct contact</p>
       <div class="mobile-drawer-actions">
-        <a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark">WhatsApp</a>
-        <a href="mailto:abdulrehmanb119@gmail.com" class="btn btn-secondary-dark">Email</a>
+        <a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer" class="btn btn-accent">WhatsApp</a>
+        <a href="mailto:abdulrehmanb119@gmail.com" class="btn btn-outline-light">Email</a>
       </div>
     </div>
   </nav>
 
   <main id="top">
-    <!-- Subpage Hero -->
-    <section class="page-hero" data-surface-band="dark" aria-labelledby="services-page-heading">
+    <!-- Compact Dark Hero Banner -->
+    <section class="page-hero" aria-labelledby="services-heading">
+      <img src="./assets/hero-workspace.webp" alt="" width="1376" height="768" class="page-hero-bg" aria-hidden="true">
+      <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker hero-enter" style="--enter-delay: 0ms">Commercial Services · 06 Core Solutions</p>
-          <h1 id="services-page-heading" class="page-hero-title hero-enter" style="--enter-delay: 55ms">
-            Tailored software engineered for operational control
+          <p class="section-kicker section-kicker--light">Solutions &amp; Capabilities</p>
+          <h1 id="services-heading" class="page-hero-title">
+            OUR SERVICES<span class="accent-dot">.</span>
           </h1>
-          <p class="page-hero-lead hero-enter" style="--enter-delay: 110ms">
-            Six focused B2B capabilities designed to eliminate manual bottlenecks, protect financial accuracy, and give your leadership team complete visibility across daily operations.
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="page-hero-lead">
+            Tailored software solutions for modern businesses—from specialized ERP portals and FBR digital invoicing to cloud POS dashboards and workflow automation.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Executive B2B 6-Card Services Section — Porcelain Light Band -->
-    <section class="section-light" data-surface-band="light" aria-labelledby="deliverables-heading">
+    <!-- Checkerboard Row 1: Visual Left / Text Right — Tax & Legal Practice ERP -->
+    <section id="erp" class="checker-row" aria-labelledby="srv-erp-heading">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker">Core Capabilities</p>
-          <h2 id="deliverables-heading" class="section-title">Six specialized solutions, clear deliverables</h2>
-          <p class="section-lead">
-            Every system is scoped around measurable business outcomes—built cleanly around your exact workflows and handed over with full ownership.
-          </p>
-        </div>
-
-        <div class="b2b-services-grid">
-          <!-- Service 01 -->
-          <article class="b2b-service-card" data-reveal>
-            <div class="b2b-service-head">
-              <span class="b2b-service-num tabular">01</span>
+        <div class="checker-grid">
+          <div class="checker-visual" data-reveal>
+            <div class="browser-frame">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">erp.rehmanalitech.com/compliance</span>
+              </div>
+              <div class="browser-screen">
+                <img src="./assets/portal-ui.webp" alt="Tax and Legal Practice ERP browser dashboard showing compliance status tracking and document vault" width="1376" height="768">
+              </div>
             </div>
-            <h3 class="b2b-service-title">Tax &amp; Law Firm ERP Software</h3>
-            <p class="b2b-service-tagline">Complete Practice, Case &amp; Compliance Management in One Secure Portal</p>
-            <p class="b2b-service-overview">
-              Purpose-built management software designed for legal chambers, corporate law firms, and tax advisory practices to replace scattered diaries and manual trackers.
-            </p>
-            <ul class="b2b-service-deliverables">
-              <li>Automated digital cause lists &amp; daily hearing schedules</li>
-              <li>Centralized case tracking &amp; court/office logs</li>
-              <li>Client tax compliance &amp; deadline trackers</li>
-              <li>Role-based staff access (partners, associates, clerks)</li>
-              <li>Secure document vault &amp; client archives</li>
-            </ul>
-          </article>
+          </div>
 
-          <!-- Service 02 -->
-          <article class="b2b-service-card" data-reveal style="--reveal-delay: 45ms">
-            <div class="b2b-service-head">
-              <span class="b2b-service-num tabular">02</span>
-            </div>
-            <h3 class="b2b-service-title">Digital Invoicing &amp; Billing Software</h3>
-            <p class="b2b-service-tagline">Automated, Audit-Ready Billing &amp; Ledger Management</p>
-            <p class="b2b-service-overview">
-              Custom billing platforms engineered to eliminate manual invoice errors, speed up collections, and maintain clean financial records.
+          <div class="checker-copy" data-reveal>
+            <span class="checker-index tabular">01 · PRACTICE MANAGEMENT</span>
+            <h2 id="srv-erp-heading" class="checker-title">
+              Tax &amp; Legal Practice ERP<span class="accent-dot">.</span>
+            </h2>
+            <span class="accent-bar" aria-hidden="true"></span>
+            <p class="checker-desc">
+              Purpose-built practice management software engineered for legal chambers, corporate law firms, and tax advisory offices to replace scattered physical diaries and manual trackers.
             </p>
-            <ul class="b2b-service-deliverables">
-              <li>One-click itemized invoice &amp; quotation generator with branded PDF export</li>
-              <li>Automated tax calculations &amp; withholding splits</li>
-              <li>Real-time client ledgers (paid, pending, overdue)</li>
-              <li>Automated payment reminders &amp; recurring billing</li>
-              <li>Exportable accounting &amp; tax reconciliation reports</li>
+            <ul class="checker-list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Automated digital cause lists &amp; daily court hearing schedules</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Client tax compliance trackers &amp; automated filing reminders</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Role-based staff permissions for partners, associates, and clerks</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Centralized document vault &amp; encrypted client archives</span></li>
             </ul>
-          </article>
-
-          <!-- Service 03 -->
-          <article class="b2b-service-card" data-reveal>
-            <div class="b2b-service-head">
-              <span class="b2b-service-num tabular">03</span>
+            <div class="checker-cta">
+              <a href="./contact.html?service=Tax%20%26%20Legal%20Practice%20ERP" class="btn btn-accent">
+                <span>Request Demo</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
             </div>
-            <h3 class="b2b-service-title">Custom Business Dashboards &amp; Internal Portals</h3>
-            <p class="b2b-service-tagline">Live Operational Visibility Without Spreadsheet Chaos</p>
-            <p class="b2b-service-overview">
-              Bespoke web applications and executive dashboards tailored to exact business rules, replacing rigid off-the-shelf software.
-            </p>
-            <ul class="b2b-service-deliverables">
-              <li>Real-time KPI tracking &amp; revenue analytics</li>
-              <li>Custom CRM &amp; client onboarding portals</li>
-              <li>Inventory, order &amp; multi-branch tracking</li>
-              <li>Granular user permissions &amp; audit logs</li>
-            </ul>
-          </article>
-
-          <!-- Service 04 -->
-          <article class="b2b-service-card" data-reveal style="--reveal-delay: 45ms">
-            <div class="b2b-service-head">
-              <span class="b2b-service-num tabular">04</span>
-            </div>
-            <h3 class="b2b-service-title">Workflow &amp; Process Automation</h3>
-            <p class="b2b-service-tagline">Eliminate Repetitive Admin &amp; Connect Your Operations</p>
-            <p class="b2b-service-overview">
-              Turn slow, multi-step office routines into automated digital pipelines that eliminate manual data entry and status bottlenecks.
-            </p>
-            <ul class="b2b-service-deliverables">
-              <li>Automated data syncing across forms, trackers &amp; databases</li>
-              <li>Scheduled report generation &amp; automated client notifications</li>
-              <li>Multi-step approval workflows</li>
-              <li>Legacy spreadsheet conversion into structured web workflows</li>
-            </ul>
-          </article>
-
-          <!-- Service 05 -->
-          <article class="b2b-service-card" data-reveal>
-            <div class="b2b-service-head">
-              <span class="b2b-service-num tabular">05</span>
-            </div>
-            <h3 class="b2b-service-title">Commercial &amp; Corporate Websites</h3>
-            <p class="b2b-service-tagline">High-Performance Digital Presence Engineered to Convert</p>
-            <p class="b2b-service-overview">
-              Fast, responsive, authority-building websites engineered for clarity, search engine discoverability, and lead capture.
-            </p>
-            <ul class="b2b-service-deliverables">
-              <li>Custom mobile-first UI/UX design</li>
-              <li>Technical SEO architecture &amp; fast load speeds</li>
-              <li>Integrated client intake forms &amp; booking flows</li>
-              <li>Scalable foundation ready for future client portals</li>
-            </ul>
-          </article>
-
-          <!-- Service 06 -->
-          <article class="b2b-service-card" data-reveal style="--reveal-delay: 45ms">
-            <div class="b2b-service-head">
-              <span class="b2b-service-num tabular">06</span>
-            </div>
-            <h3 class="b2b-service-title">Custom SaaS &amp; MVP Product Development</h3>
-            <p class="b2b-service-tagline">Turn Commercial Software Ideas Into Market-Ready Products</p>
-            <p class="b2b-service-overview">
-              End-to-end product engineering for founders and companies launching proprietary web applications or subscription software.
-            </p>
-            <ul class="b2b-service-deliverables">
-              <li>Rapid interactive prototyping &amp; user flow validation</li>
-              <li>Multi-tenant architecture with user authentication</li>
-              <li>Subscription &amp; billing logic integration</li>
-              <li>Maintainable codebase built for long-term scaling</li>
-            </ul>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Services FAQ Band — Dark Obsidian Band -->
-    <section id="services-faq" class="section-dark" data-surface-band="dark" aria-labelledby="services-faq-heading">
+    <!-- Checkerboard Row 2: Text Left / Visual Right — FBR Digital Invoicing & Tax Systems -->
+    <section id="fbr" class="checker-row checker-row--alt" aria-labelledby="srv-fbr-heading">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="checker-grid">
+          <div class="checker-visual" data-reveal>
+            <div class="browser-frame">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">billing.rehmanalitech.com/fbr-invoices</span>
+              </div>
+              <div class="browser-screen">
+                <img src="./assets/invoicing-ui.webp" alt="FBR Digital Invoicing and Tax Billing software interface showing live ledger and branded PDF export" width="1376" height="768" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="checker-copy" data-reveal>
+            <span class="checker-index tabular">02 · TAX &amp; BILLING COMPLIANCE</span>
+            <h2 id="srv-fbr-heading" class="checker-title">
+              FBR Digital Invoicing &amp; Tax Systems<span class="accent-dot">.</span>
+            </h2>
+            <span class="accent-bar" aria-hidden="true"></span>
+            <p class="checker-desc">
+              PRAL electronic invoicing integration and audit-ready billing platforms built to eliminate manual sales tax errors, accelerate receivables, and maintain spotless financial ledgers.
+            </p>
+            <ul class="checker-list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Direct PRAL / FBR digital invoicing API integration &amp; sandbox testing</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>One-click itemized invoice &amp; quotation builder with branded PDF export</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Automated sales tax, withholding splits, and client ledgers</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Exportable accounting &amp; monthly tax reconciliation reports</span></li>
+            </ul>
+            <div class="checker-cta">
+              <a href="./contact.html?service=FBR%20Digital%20Invoicing" class="btn btn-accent">
+                <span>Request Demo</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkerboard Row 3: Visual Left / Text Right — Cloud POS & Inventory Management -->
+    <section id="pos" class="checker-row" aria-labelledby="srv-pos-heading">
+      <div class="container">
+        <div class="checker-grid">
+          <div class="checker-visual" data-reveal>
+            <div class="browser-frame">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">pos.rehmanalitech.com/operations</span>
+              </div>
+              <div class="browser-screen">
+                <img src="./assets/pipeline-ui.webp" alt="Cloud POS and inventory operations dashboard showing automated stock tracking and reporting pipeline" width="1376" height="768" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="checker-copy" data-reveal>
+            <span class="checker-index tabular">03 · LIVE OPERATIONS</span>
+            <h2 id="srv-pos-heading" class="checker-title">
+              Cloud POS &amp; Inventory Management<span class="accent-dot">.</span>
+            </h2>
+            <span class="accent-bar" aria-hidden="true"></span>
+            <p class="checker-desc">
+              Real-time browser-based POS, stock control, and executive analytics dashboards tailored to your exact pricing tiers, multi-branch stock transfers, and daily cash closing rules.
+            </p>
+            <ul class="checker-list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Fast counter checkout, barcode billing, and receipt printing</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Live stock levels, supplier ledgers, and low-inventory alerts</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Executive profit, margin, and multi-branch KPI dashboards</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Role-based cashier permissions and end-of-day audit logs</span></li>
+            </ul>
+            <div class="checker-cta">
+              <a href="./contact.html?service=Cloud%20POS" class="btn btn-accent">
+                <span>Request Demo</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkerboard Row 4: Text Left / Visual Right — Custom Web Portals & Automation -->
+    <section id="automation" class="checker-row checker-row--alt" aria-labelledby="srv-auto-heading">
+      <div class="container">
+        <div class="checker-grid">
+          <div class="checker-visual" data-reveal>
+            <div class="browser-frame">
+              <div class="browser-chrome" aria-hidden="true">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <span class="browser-url">portal.rehmanalitech.com/workflows</span>
+              </div>
+              <div class="browser-screen">
+                <img src="./assets/website-ui.webp" alt="Custom web portal and commercial website interface with direct client intake workflows" width="1376" height="768" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="checker-copy" data-reveal>
+            <span class="checker-index tabular">04 · AUTOMATION &amp; WEB PLATFORMS</span>
+            <h2 id="srv-auto-heading" class="checker-title">
+              Custom Web Portals &amp; Automation<span class="accent-dot">.</span>
+            </h2>
+            <span class="accent-bar" aria-hidden="true"></span>
+            <p class="checker-desc">
+              Turn slow, repetitive office routines into automated digital pipelines—combining Google Sheets &amp; Apps Script automation, scheduled PDF/WhatsApp reporting, and high-converting commercial websites.
+            </p>
+            <ul class="checker-list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Google Sheets &amp; Apps Script automation with scheduled PDF generation</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Automated WhatsApp &amp; email status notifications for clients</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Custom SaaS MVPs &amp; multi-tenant client onboarding portals</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Fast, technical-SEO commercial websites built to convert leads</span></li>
+            </ul>
+            <div class="checker-cta">
+              <a href="./contact.html?service=Workflow%20%26%20Apps%20Script%20Automation" class="btn btn-accent">
+                <span>Request Demo</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Synced with FAQPage JSON-LD Schema) -->
+    <section id="services-faq" class="section-band" aria-labelledby="services-faq-heading">
+      <div class="container">
+        <div style="margin-bottom: var(--space-10);" data-reveal>
           <p class="section-kicker">Common Questions</p>
-          <h2 id="services-faq-heading" class="section-title">ERP, FBR invoicing &amp; automation FAQ</h2>
+          <h2 id="services-faq-heading" class="section-heading">
+            Frequently Asked Questions<span class="accent-dot">.</span>
+          </h2>
+          <span class="accent-bar" aria-hidden="true"></span>
           <p class="section-lead">
-            Straight answers on integration timelines, custom ERP pricing, and workflow automation before we begin.
+            Straight answers on FBR digital invoicing timelines, custom ERP pricing, and Google Sheets / Apps Script automation.
           </p>
         </div>
 
@@ -370,68 +412,68 @@
         </div>
       </div>
     </section>
-
-    <!-- Closing CTA Band -->
-    <section class="closing-band" data-surface-band="dark" aria-labelledby="services-cta-heading">
-      <div class="container closing-band-inner" data-reveal>
-        <div class="closing-band-copy">
-          <p class="section-kicker">Ready to Build</p>
-          <h2 id="services-cta-heading" class="section-title">Tell us what slows your operations down</h2>
-        </div>
-
-        <div class="closing-band-actions">
-          <a href="./contact.html" class="btn btn-primary-dark">
-            <span>Start a Project</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
-          <a href="./work.html" class="btn btn-secondary-dark">See case studies</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer" data-surface-band="dark">
+  <!-- 4-Column Corporate Footer -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand-name">Rehman Ali Tech</p>
-          <p class="footer-brand-desc">
-            Custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and commercial websites.
+          <p class="footer-brand">REHMAN ALI TECH<span class="accent-dot">.</span></p>
+          <p class="footer-brand-meta">
+            Gujranwala, Punjab, Pakistan<br>
+            <a href="tel:+923252951875">0325-2951875</a><br>
+            <a href="mailto:abdulrehmanb119@gmail.com">abdulrehmanb119@gmail.com</a>
           </p>
         </div>
 
         <div>
-          <p class="footer-col-title">Pages</p>
+          <p class="footer-col-title">Navigation</p>
           <ul class="footer-links">
             <li><a href="https://rehmanalitech.com/">Home</a></li>
-            <li><a href="https://rehmanalitech.com/work.html">Work</a></li>
             <li><a href="https://rehmanalitech.com/services.html" aria-current="page">Services</a></li>
+            <li><a href="https://rehmanalitech.com/work.html">Work</a></li>
             <li><a href="https://rehmanalitech.com/process.html">Process</a></li>
             <li><a href="https://rehmanalitech.com/contact.html">Contact</a></li>
           </ul>
         </div>
 
         <div>
-          <p class="footer-col-title">Direct</p>
+          <p class="footer-col-title">Solutions</p>
           <ul class="footer-links">
-            <li><a href="mailto:abdulrehmanb119@gmail.com" class="contact-email-value">abdulrehmanb119@gmail.com</a></li>
-            <li><a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer">WhatsApp: 0325-2951875</a></li>
-            <li><a href="tel:+923252951875">Call: 0325-2951875</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#erp">Tax &amp; Legal ERP</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#fbr">FBR Digital Invoicing</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#pos">Cloud POS</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#automation">Web Automation</a></li>
           </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Start a Project</p>
+          <p class="footer-cta-copy">
+            Ready to centralize operations, integrate FBR invoicing, or launch a custom platform?
+          </p>
+          <a href="https://rehmanalitech.com/contact.html" class="btn btn-dark">Get a Quote</a>
         </div>
       </div>
 
-      <div class="footer-inner">
-        <p>© 2026 Rehman Ali Tech</p>
-        <a href="#top" class="footer-top-link">
-          <span>Back to top</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-        </a>
+      <div class="footer-bottom">
+        <p>© 2026 Rehman Ali Tech. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://github.com/abdulrehmanb119-maker" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Rehman Ali Tech on GitHub">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Rehman Ali Tech on LinkedIn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=8"></script>
+  <script type="module" src="./js/app.js?v=9"></script>
 </body>
 </html>

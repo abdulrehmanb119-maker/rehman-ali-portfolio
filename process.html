@@ -24,16 +24,16 @@
   <meta name="twitter:title" content="Software Development &amp; Workflow Automation Process | Rehman Ali Tech">
   <meta name="twitter:description" content="Follow Rehman Ali Tech's 4-step software development and workflow automation process: discovery audit, interactive prototype, custom engineering, and onboarding.">
   <meta name="twitter:image" content="https://rehmanalitech.com/assets/og-image.png">
-  <meta name="theme-color" content="#060606">
+  <meta name="theme-color" content="#0B1120">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060606'/%3E%3Cpath d='M11 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L21 22' stroke='%23f5f5f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B1120'/%3E%3Cpath d='M10 22V10h6a3.5 3.5 0 0 1 0 7h-6m5.5 0L20 22' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='24' cy='21' r='2' fill='%23E11D48'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/tokens.css?v=5">
-  <link rel="stylesheet" href="./css/styles.css?v=10">
+  <link rel="stylesheet" href="./css/tokens.css?v=6">
+  <link rel="stylesheet" href="./css/styles.css?v=11">
 
   <!-- Structured Data (FAQPage) -->
   <script type="application/ld+json">
@@ -46,7 +46,7 @@
         "name": "What do I need to prepare before reaching out?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Just a brief outline of the operational bottleneck you want to solve—or a sample of the spreadsheets, diaries, or billing templates your team currently uses. We define the exact workflows and deliverables during the discovery audit."
+          "text": "Just a brief outline of the operational bottleneck you want to solve—or a sample of the spreadsheets, diaries, or billing templates your team currently uses. We define the exact workflows and deliverables during discovery."
         }
       },
       {
@@ -54,7 +54,7 @@
         "name": "How soon will our team see an interactive prototype?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You receive a clickable interactive prototype early in the engagement so leadership and staff can validate screens, permissions, and data flows on desktop and mobile before full production build."
+          "text": "You receive a clickable interactive prototype early in the engagement so leadership and staff can validate screens, permissions, and data flows on desktop and mobile before full production engineering."
         }
       },
       {
@@ -85,228 +85,203 @@
 </head>
 <body>
 
-  <header id="site-header" class="site-header" data-surface="dark">
+  <header id="site-header" class="site-header">
     <div class="container nav-inner">
       <a href="https://rehmanalitech.com/" class="brand-mark" aria-label="Rehman Ali Tech home">
-        <span>REHMAN ALI TECH</span>
+        REHMAN ALI TECH<span class="accent-dot">.</span>
       </a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a class="nav-link" href="https://rehmanalitech.com/">Home</a></li>
-          <li><a class="nav-link" href="https://rehmanalitech.com/work.html">Work</a></li>
           <li><a class="nav-link" href="https://rehmanalitech.com/services.html">Services</a></li>
+          <li><a class="nav-link" href="https://rehmanalitech.com/work.html">Work</a></li>
           <li><a class="nav-link is-active" href="https://rehmanalitech.com/process.html" aria-current="page">Process</a></li>
           <li><a class="nav-link" href="https://rehmanalitech.com/contact.html">Contact</a></li>
         </ul>
       </nav>
 
-      <div class="nav-actions">
-        <a href="https://rehmanalitech.com/contact.html" class="nav-cta">Start a project</a>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
-          <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
-        </button>
-      </div>
+      <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
+        <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
+      </button>
     </div>
-    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="https://rehmanalitech.com/" style="--item-delay: 20ms"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/work.html" style="--item-delay: 55ms"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/services.html" style="--item-delay: 90ms"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/process.html" aria-current="page" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="https://rehmanalitech.com/contact.html" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/services.html"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/work.html"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/process.html" aria-current="page"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/contact.html"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     </div>
 
     <div class="mobile-drawer-footer">
-      <p style="font-size: 13px; color: var(--dark-text-muted);">Direct contact</p>
       <div class="mobile-drawer-actions">
-        <a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer" class="btn btn-primary-dark">WhatsApp</a>
-        <a href="mailto:abdulrehmanb119@gmail.com" class="btn btn-secondary-dark">Email</a>
+        <a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer" class="btn btn-accent">WhatsApp</a>
+        <a href="mailto:abdulrehmanb119@gmail.com" class="btn btn-outline-light">Email</a>
       </div>
     </div>
   </nav>
 
   <main id="top">
-    <!-- Subpage Hero -->
-    <section class="page-hero" data-surface-band="dark" aria-labelledby="about-page-heading">
+    <!-- Compact Dark Hero Banner -->
+    <section class="page-hero" aria-labelledby="process-heading">
+      <img src="./assets/studio-vision.webp" alt="" width="896" height="1200" class="page-hero-bg" aria-hidden="true">
+      <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker hero-enter" style="--enter-delay: 0ms">Delivery Framework · 04 Phases</p>
-          <h1 id="about-page-heading" class="page-hero-title hero-enter" style="--enter-delay: 55ms">
-            From workflow audit to live launch—with total clarity
+          <p class="section-kicker section-kicker--light">How We Work · 04 Phases</p>
+          <h1 id="process-heading" class="page-hero-title">
+            OUR PROCESS<span class="accent-dot">.</span>
           </h1>
-          <p class="page-hero-lead hero-enter" style="--enter-delay: 110ms">
-            A disciplined four-step engineering framework designed for executives, partners, and operations teams—eliminating guesswork from initial scoping through staff onboarding.
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="page-hero-lead">
+            From discovery to production deployment—a disciplined four-step engineering workflow built for clear scope, early live validation, and dependable long-term ownership.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 4-Step Delivery Framework — Porcelain Light Band -->
-    <section id="experience" class="section-light" data-surface-band="light" aria-labelledby="experience-heading">
+    <!-- 4-Step Split Timeline Grid -->
+    <section class="section-band" aria-labelledby="framework-heading">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker">Delivery Framework</p>
-          <h2 id="experience-heading" class="section-title">How we deliver custom software</h2>
+        <div style="margin-bottom: var(--space-12);" data-reveal>
+          <p class="section-kicker">Execution Framework</p>
+          <h2 id="framework-heading" class="section-heading">
+            Four Phases to Launch<span class="accent-dot">.</span>
+          </h2>
+          <span class="accent-bar" aria-hidden="true"></span>
           <p class="section-lead">
-            Four structured phases built to turn operational bottlenecks into reliable, team-ready software on predictable timelines.
+            Every custom ERP, FBR digital invoicing module, POS dashboard, or corporate platform moves through four transparent milestones.
           </p>
         </div>
 
-        <div class="timeline" data-reveal>
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 01</span>
-            <div>
-              <h3 class="timeline-role">Discovery &amp; Workflow Audit</h3>
-              <p class="timeline-org">Operational Mapping</p>
-            </div>
-            <p class="timeline-summary">
-              We audit your existing spreadsheets, billing rules, compliance timelines, and staff roles to define clear requirements and eliminate hidden friction before design begins.
+        <div class="process-grid">
+          <article class="process-step" data-reveal>
+            <span class="process-step-num tabular">01.</span>
+            <h3 class="process-step-title">Discovery &amp; Architecture</h3>
+            <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
+            <p class="process-step-desc">
+              We audit your existing spreadsheets, billing rules, compliance timelines, and staff roles to define exact system specifications, database structure, and fixed delivery milestones before writing code.
             </p>
-          </div>
+            <ul class="process-deliverables">
+              <li>Workflow &amp; bottleneck audit</li>
+              <li>Database schema &amp; role permission plan</li>
+              <li>Fixed milestone scope &amp; timeline</li>
+            </ul>
+          </article>
 
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 02</span>
-            <div>
-              <h3 class="timeline-role">System Architecture &amp; Interactive Prototype</h3>
-              <p class="timeline-org">Blueprint &amp; Validation</p>
-            </div>
-            <p class="timeline-summary">
-              You review the data model, user permissions, and a clickable interactive prototype early—validating every dashboard and workflow screen before full engineering.
+          <article class="process-step" data-reveal>
+            <span class="process-step-num tabular">02.</span>
+            <h3 class="process-step-title">UI/UX &amp; Prototyping</h3>
+            <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
+            <p class="process-step-desc">
+              You receive an interactive browser prototype early so leadership and staff can test real screens, navigation flows, and mobile ergonomics before full engineering commits.
             </p>
-          </div>
+            <ul class="process-deliverables">
+              <li>High-contrast executive UI architecture</li>
+              <li>Interactive clickable preview URL</li>
+              <li>Direct feedback &amp; layout sign-off</li>
+            </ul>
+          </article>
 
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 03</span>
-            <div>
-              <h3 class="timeline-role">Custom Development &amp; Quality Testing</h3>
-              <p class="timeline-org">Precision Engineering</p>
-            </div>
-            <p class="timeline-summary">
-              We build the full application with automated calculations, role-based security, and clean reporting—verified end-to-end across desktop and mobile devices.
+          <article class="process-step" data-reveal>
+            <span class="process-step-num tabular">03.</span>
+            <h3 class="process-step-title">Full-Stack Development</h3>
+            <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
+            <p class="process-step-desc">
+              We engineer the complete application—connecting cloud databases, PRAL/FBR invoicing APIs, automated tax calculations, PDF reporting engines, and Apps Script automations—tested across desktop and mobile.
             </p>
-          </div>
+            <ul class="process-deliverables">
+              <li>Clean React / Next.js / Firebase engineering</li>
+              <li>API integrations &amp; automated PDF exports</li>
+              <li>End-to-end security &amp; QA verification</li>
+            </ul>
+          </article>
 
-          <div class="timeline-row">
-            <span class="timeline-period tabular">Step 04</span>
-            <div>
-              <h3 class="timeline-role">Deployment, Team Onboarding &amp; Support</h3>
-              <p class="timeline-org">Launch &amp; Ownership</p>
-            </div>
-            <p class="timeline-summary">
-              Clean production launch under your control with staff onboarding, clear handover documentation, and ongoing post-launch support as your operations scale.
+          <article class="process-step" data-reveal>
+            <span class="process-step-num tabular">04.</span>
+            <h3 class="process-step-title">Deployment &amp; Support</h3>
+            <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
+            <p class="process-step-desc">
+              We deploy to fast HTTPS cloud infrastructure under your ownership, onboard your staff with clear documentation, and remain available for ongoing support and feature expansion.
             </p>
-          </div>
+            <ul class="process-deliverables">
+              <li>Production edge deployment &amp; domain setup</li>
+              <li>Team onboarding &amp; handover docs</li>
+              <li>Ongoing maintenance &amp; future upgrades</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Engineering Standards & FAQ — Dark Obsidian Band -->
-    <section class="section-dark" data-surface-band="dark" aria-labelledby="principles-heading">
+    <!-- FAQ Section (Synced with FAQPage JSON-LD Schema) -->
+    <section class="section-band section-band--offwhite" aria-labelledby="process-faq-heading">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker">Standards</p>
-          <h2 id="principles-heading" class="section-title">What you can expect on every build</h2>
+        <div style="margin-bottom: var(--space-10);" data-reveal>
+          <p class="section-kicker">Before We Start</p>
+          <h2 id="process-faq-heading" class="section-heading">
+            Common Questions<span class="accent-dot">.</span>
+          </h2>
+          <span class="accent-bar" aria-hidden="true"></span>
         </div>
 
-        <div class="principles-grid" data-reveal>
-          <div class="principle-item">
-            <span class="principle-num tabular">01</span>
-            <h3 class="principle-title">Complete Ownership</h3>
-            <p class="principle-body">
-              Interface design, business logic, database architecture, and deployment handled together so nothing gets lost in translation.
-            </p>
-          </div>
-
-          <div class="principle-item">
-            <span class="principle-num tabular">02</span>
-            <h3 class="principle-title">Operational Clarity</h3>
-            <p class="principle-body">
-              Executive dashboards and portals structured around real daily decisions—giving partners and managers instant visibility.
-            </p>
-          </div>
-
-          <div class="principle-item">
-            <span class="principle-num tabular">03</span>
-            <h3 class="principle-title">Role-Based Security</h3>
-            <p class="principle-body">
-              Granular permissions, audit logs, and structured archives keeping sensitive client and financial records protected.
-            </p>
-          </div>
-
-          <div class="principle-item">
-            <span class="principle-num tabular">04</span>
-            <h3 class="principle-title">Built to Scale</h3>
-            <p class="principle-body">
-              Maintainable architecture engineered to support new branches, higher client volume, and future portal modules cleanly.
-            </p>
-          </div>
-        </div>
-
-        <div style="margin-top: clamp(4rem, 8vw, 6rem);" data-reveal>
-          <div class="section-head">
-            <p class="section-kicker">Common Questions</p>
-            <h2 class="section-title">Before we start</h2>
-          </div>
-
-          <div class="faq-list">
-            <div class="faq-item is-open">
-              <button class="faq-trigger" type="button" aria-expanded="true">
-                <span>What do I need to prepare before reaching out?</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              </button>
-              <div class="faq-panel">
-                <div class="faq-panel-inner">
-                  <p class="faq-answer">
-                    Just a brief outline of the operational bottleneck you want to solve—or a sample of the spreadsheets, diaries, or billing templates your team currently uses. We define the exact workflows and deliverables during the discovery audit.
-                  </p>
-                </div>
+        <div class="faq-list" data-reveal>
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>What do I need to prepare before reaching out?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Just a brief outline of the operational bottleneck you want to solve—or a sample of the spreadsheets, diaries, or billing templates your team currently uses. We define the exact workflows and deliverables during discovery.
+                </p>
               </div>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>How soon will our team see an interactive prototype?</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              </button>
-              <div class="faq-panel">
-                <div class="faq-panel-inner">
-                  <p class="faq-answer">
-                    You receive a clickable interactive prototype early in the engagement so leadership and staff can validate screens, permissions, and data flows on desktop and mobile before full production build.
-                  </p>
-                </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>How soon will our team see an interactive prototype?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  You receive a clickable interactive prototype early in the engagement so leadership and staff can validate screens, permissions, and data flows on desktop and mobile before full production engineering.
+                </p>
               </div>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>Do we retain full ownership of the finished software?</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              </button>
-              <div class="faq-panel">
-                <div class="faq-panel-inner">
-                  <p class="faq-answer">
-                    Yes, 100%. Every system is deployed cleanly under your control with clear documentation and guided team onboarding—never locked into proprietary black boxes.
-                  </p>
-                </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Do we retain full ownership of the finished software?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Yes, 100%. Every system is deployed cleanly under your control with clear documentation and guided team onboarding—never locked into proprietary black boxes.
+                </p>
               </div>
             </div>
+          </div>
 
-            <div class="faq-item">
-              <button class="faq-trigger" type="button" aria-expanded="false">
-                <span>Can you convert our legacy spreadsheets into a centralized web system?</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              </button>
-              <div class="faq-panel">
-                <div class="faq-panel-inner">
-                  <p class="faq-answer">
-                    Yes—we routinely migrate fragmented spreadsheets, manual invoicing sheets, and paper diaries into structured web dashboards, ERP portals, and automated reporting pipelines.
-                  </p>
-                </div>
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Can you convert our legacy spreadsheets into a centralized web system?</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">
+                  Yes—we routinely migrate fragmented spreadsheets, manual invoicing sheets, and paper diaries into structured web dashboards, ERP portals, and automated reporting pipelines.
+                </p>
               </div>
             </div>
           </div>
@@ -314,67 +289,87 @@
       </div>
     </section>
 
-    <!-- Closing CTA Band -->
-    <section class="closing-band" data-surface-band="dark" aria-labelledby="about-cta-heading">
-      <div class="container closing-band-inner" data-reveal>
-        <div class="closing-band-copy">
-          <p class="section-kicker">Let's Start</p>
-          <h2 id="about-cta-heading" class="section-title">Ready to turn manual operations into centralized software?</h2>
-        </div>
-
-        <div class="closing-band-actions">
-          <a href="./contact.html" class="btn btn-primary-dark">
-            <span>Start a Project</span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </a>
-          <a href="./work.html" class="btn btn-secondary-dark">Inspect work</a>
+    <!-- Dark CTA Banner -->
+    <section class="banner-dark" aria-labelledby="process-cta-heading">
+      <div class="container">
+        <div class="banner-dark-inner" data-reveal>
+          <p class="section-kicker section-kicker--light">Ready to Begin</p>
+          <h2 id="process-cta-heading" class="section-heading section-heading--light">
+            Start Your Discovery Audit<span class="accent-dot">.</span>
+          </h2>
+          <span class="accent-bar accent-bar--center" aria-hidden="true"></span>
+          <p class="section-lead section-lead--light" style="margin-inline: auto;">
+            Share your workflow goals and receive a structured architecture recommendation and fixed quote.
+          </p>
+          <div class="banner-actions">
+            <a href="./contact.html" class="btn btn-accent">Get a Quote</a>
+            <a href="./work.html" class="btn btn-outline-light">View Portfolio</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" data-surface-band="dark">
+  <!-- 4-Column Corporate Footer -->
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand-name">Rehman Ali Tech</p>
-          <p class="footer-brand-desc">
-            Custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and commercial websites.
+          <p class="footer-brand">REHMAN ALI TECH<span class="accent-dot">.</span></p>
+          <p class="footer-brand-meta">
+            Gujranwala, Punjab, Pakistan<br>
+            <a href="tel:+923252951875">0325-2951875</a><br>
+            <a href="mailto:abdulrehmanb119@gmail.com">abdulrehmanb119@gmail.com</a>
           </p>
         </div>
 
         <div>
-          <p class="footer-col-title">Pages</p>
+          <p class="footer-col-title">Navigation</p>
           <ul class="footer-links">
             <li><a href="https://rehmanalitech.com/">Home</a></li>
-            <li><a href="https://rehmanalitech.com/work.html">Work</a></li>
             <li><a href="https://rehmanalitech.com/services.html">Services</a></li>
+            <li><a href="https://rehmanalitech.com/work.html">Work</a></li>
             <li><a href="https://rehmanalitech.com/process.html" aria-current="page">Process</a></li>
             <li><a href="https://rehmanalitech.com/contact.html">Contact</a></li>
           </ul>
         </div>
 
         <div>
-          <p class="footer-col-title">Direct</p>
+          <p class="footer-col-title">Solutions</p>
           <ul class="footer-links">
-            <li><a href="mailto:abdulrehmanb119@gmail.com" class="contact-email-value">abdulrehmanb119@gmail.com</a></li>
-            <li><a href="https://wa.me/923252951875" target="_blank" rel="noopener noreferrer">WhatsApp: 0325-2951875</a></li>
-            <li><a href="tel:+923252951875">Call: 0325-2951875</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#erp">Tax &amp; Legal ERP</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#fbr">FBR Digital Invoicing</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#pos">Cloud POS</a></li>
+            <li><a href="https://rehmanalitech.com/services.html#automation">Web Automation</a></li>
           </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Start a Project</p>
+          <p class="footer-cta-copy">
+            Ready to centralize operations, integrate FBR invoicing, or launch a custom platform?
+          </p>
+          <a href="https://rehmanalitech.com/contact.html" class="btn btn-dark">Get a Quote</a>
         </div>
       </div>
 
-      <div class="footer-inner">
-        <p>© 2026 Rehman Ali Tech</p>
-        <a href="#top" class="footer-top-link">
-          <span>Back to top</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
-        </a>
+      <div class="footer-bottom">
+        <p>© 2026 Rehman Ali Tech. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://github.com/abdulrehmanb119-maker" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Rehman Ali Tech on GitHub">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Rehman Ali Tech on LinkedIn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=8"></script>
+  <script type="module" src="./js/app.js?v=9"></script>
 </body>
 </html>
