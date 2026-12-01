@@ -15,11 +15,17 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background-color: var(--bg-white);
+}
+
+section[id],
+[id] {
+  scroll-margin-top: calc(var(--nav-height) + 16px);
 }
 
 body {
@@ -484,7 +490,7 @@ summary {
   background-color: var(--bg-dark);
   color: #ffffff;
   overflow: hidden;
-  padding: calc(var(--nav-height) + var(--space-12)) var(--space-6) var(--space-16);
+  padding: calc(var(--nav-height) + clamp(56px, 7vw, 88px)) var(--space-6) clamp(72px, 8vw, 96px);
 }
 
 .hero-bg-img {
@@ -578,7 +584,7 @@ summary {
   position: relative;
   background-color: var(--bg-dark);
   color: #ffffff;
-  padding: calc(var(--nav-height) + var(--space-16)) 0 var(--space-16);
+  padding: calc(var(--nav-height) + clamp(68px, 8vw, 96px)) 0 clamp(56px, 6vw, 80px);
   overflow: hidden;
   border-bottom: 1px solid var(--border-dark);
 }
@@ -896,7 +902,7 @@ summary {
 .banner-dark {
   background-color: var(--bg-dark);
   color: #ffffff;
-  padding: var(--space-24) 0;
+  padding: calc(var(--nav-height) + var(--space-12)) 0 var(--space-24);
   text-align: center;
 }
 
