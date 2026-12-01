@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rehman Ali Tech | Custom Dashboards, ERP &amp; Automation</title>
-  <meta name="description" content="Rehman Ali Tech builds custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and commercial websites.">
+  <title>Rehman Ali Tech | Custom Business Dashboards, ERP &amp; Automation</title>
+  <meta name="description" content="Rehman Ali Tech is a custom software development studio in Gujranwala, Pakistan building business dashboards, tax &amp; law firm ERP software, FBR digital invoicing, and workflow automation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://rehmanalitech.com/">
 
   <!-- Open Graph -->
   <meta property="og:site_name" content="Rehman Ali Tech">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Rehman Ali Tech | Custom Dashboards, ERP &amp; Automation">
-  <meta property="og:description" content="Rehman Ali Tech builds custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and commercial websites.">
+  <meta property="og:title" content="Rehman Ali Tech | Custom Business Dashboards, ERP &amp; Automation">
+  <meta property="og:description" content="Rehman Ali Tech is a custom software development studio in Gujranwala, Pakistan building business dashboards, tax &amp; law firm ERP software, FBR digital invoicing, and workflow automation.">
   <meta property="og:url" content="https://rehmanalitech.com/">
   <meta property="og:image" content="https://rehmanalitech.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Rehman Ali Tech — Custom Business Dashboards, ERP Software and Digital Invoicing">
+  <meta property="og:image:alt" content="Rehman Ali Tech — Custom Business Dashboards, ERP Software and FBR Digital Invoicing">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Rehman Ali Tech | Custom Dashboards, ERP &amp; Automation">
-  <meta name="twitter:description" content="Rehman Ali Tech builds custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and commercial websites.">
+  <meta name="twitter:title" content="Rehman Ali Tech | Custom Business Dashboards, ERP &amp; Automation">
+  <meta name="twitter:description" content="Rehman Ali Tech is a custom software development studio in Gujranwala, Pakistan building business dashboards, tax &amp; law firm ERP software, FBR digital invoicing, and workflow automation.">
   <meta name="twitter:image" content="https://rehmanalitech.com/assets/og-image.png">
   <meta name="theme-color" content="#060606">
 
@@ -35,11 +35,54 @@
   <link rel="stylesheet" href="./css/tokens.css?v=5">
   <link rel="stylesheet" href="./css/styles.css?v=10">
 
-  <!-- Structured Data (Person, WebSite & Commercial Software Applications) -->
+  <!-- Structured Data (Organization, Person, WebSite & Commercial Software Applications) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://rehmanalitech.com/#organization",
+        "name": "Rehman Ali Tech",
+        "url": "https://rehmanalitech.com/",
+        "logo": "https://rehmanalitech.com/assets/og-image.png",
+        "image": "https://rehmanalitech.com/assets/og-image.png",
+        "description": "Custom software development studio in Gujranwala, Pakistan specializing in ERP software, FBR digital invoicing integration, custom business dashboards, and workflow automation.",
+        "email": "mailto:abdulrehmanb119@gmail.com",
+        "telephone": "+92-325-2951875",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Gujranwala",
+          "addressRegion": "Punjab",
+          "addressCountry": "PK"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Pakistan" },
+          { "@type": "Place", "name": "Worldwide" }
+        ],
+        "founder": {
+          "@id": "https://rehmanalitech.com/#person"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+92-325-2951875",
+          "email": "abdulrehmanb119@gmail.com",
+          "contactType": "sales",
+          "availableLanguage": ["English", "Urdu"]
+        },
+        "knowsAbout": [
+          "ERP Software",
+          "FBR Digital Invoicing Integration",
+          "Custom Business Dashboards",
+          "Workflow Automation",
+          "Tax & Law Firm ERP Software",
+          "POS & Billing Software",
+          "Commercial & Corporate Websites"
+        ],
+        "sameAs": [
+          "https://github.com/abdulrehmanb119-maker"
+        ]
+      },
       {
         "@type": "Person",
         "@id": "https://rehmanalitech.com/#person",
@@ -47,17 +90,14 @@
         "alternateName": "Rehman Ali Tech",
         "url": "https://rehmanalitech.com/",
         "image": "https://rehmanalitech.com/assets/og-image.png",
-        "jobTitle": "Commercial Software Engineer & B2B Systems Architect",
-        "description": "Founder of Rehman Ali Tech, building custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and corporate websites.",
+        "jobTitle": "Founder & Commercial Software Engineer",
+        "worksFor": {
+          "@id": "https://rehmanalitech.com/#organization"
+        },
         "email": "mailto:abdulrehmanb119@gmail.com",
         "telephone": "+92-325-2951875",
-        "knowsAbout": [
-          "Custom Business Dashboards",
-          "Tax & Law Firm ERP Software",
-          "Digital Invoicing & Billing Software",
-          "Workflow & Process Automation",
-          "Commercial & Corporate Websites",
-          "Custom SaaS & MVP Development"
+        "sameAs": [
+          "https://github.com/abdulrehmanb119-maker"
         ]
       },
       {
@@ -65,10 +105,11 @@
         "@id": "https://rehmanalitech.com/#website",
         "url": "https://rehmanalitech.com/",
         "name": "Rehman Ali Tech",
-        "description": "Custom business dashboards, tax and law firm ERP software, digital invoicing systems, workflow automation, and commercial websites.",
+        "description": "Custom business dashboards, tax and law firm ERP software, FBR digital invoicing integration, workflow automation, and commercial websites.",
         "publisher": {
-          "@id": "https://rehmanalitech.com/#person"
-        }
+          "@id": "https://rehmanalitech.com/#organization"
+        },
+        "inLanguage": "en"
       },
       {
         "@type": "ItemList",
@@ -86,7 +127,7 @@
               "url": "https://rehmanalitech.com/work.html#client-portal",
               "image": "https://rehmanalitech.com/assets/portal-ui.webp",
               "description": "Centralizing manual case diaries, digital cause lists, hearing schedules, and client tax compliance records with role-based staff permissions.",
-              "author": { "@id": "https://rehmanalitech.com/#person" }
+              "author": { "@id": "https://rehmanalitech.com/#organization" }
             }
           },
           {
@@ -100,7 +141,7 @@
               "url": "https://rehmanalitech.com/work.html#ops-dashboard",
               "image": "https://rehmanalitech.com/assets/invoicing-ui.webp",
               "description": "Replacing error-prone manual spreadsheets with automated tax calculations, instant branded PDF invoicing, and live payment tracking.",
-              "author": { "@id": "https://rehmanalitech.com/#person" }
+              "author": { "@id": "https://rehmanalitech.com/#organization" }
             }
           },
           {
@@ -114,7 +155,7 @@
               "url": "https://rehmanalitech.com/work.html#doc-pipeline",
               "image": "https://rehmanalitech.com/assets/pipeline-ui.webp",
               "description": "Converting slow multi-step office routines into automated digital pipelines with scheduled report generation and client notifications.",
-              "author": { "@id": "https://rehmanalitech.com/#person" }
+              "author": { "@id": "https://rehmanalitech.com/#organization" }
             }
           },
           {
@@ -128,7 +169,7 @@
               "url": "https://rehmanalitech.com/work.html#service-suite",
               "image": "https://rehmanalitech.com/assets/website-ui.webp",
               "description": "High-speed corporate web presence integrated with structured client onboarding and lead qualification workflows.",
-              "author": { "@id": "https://rehmanalitech.com/#person" }
+              "author": { "@id": "https://rehmanalitech.com/#organization" }
             }
           }
         ]
@@ -148,22 +189,22 @@
   <!-- Adaptive Translucent Apple Navigation -->
   <header id="site-header" class="site-header" data-surface="dark">
     <div class="container nav-inner">
-      <a href="./index.html" class="brand-mark" aria-label="Rehman Ali Tech home">
+      <a href="https://rehmanalitech.com/" class="brand-mark" aria-label="Rehman Ali Tech home">
         <span>REHMAN ALI TECH</span>
       </a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a class="nav-link is-active" href="./index.html" aria-current="page">Home</a></li>
-          <li><a class="nav-link" href="./work.html">Work</a></li>
-          <li><a class="nav-link" href="./services.html">Services</a></li>
-          <li><a class="nav-link" href="./process.html">Process</a></li>
-          <li><a class="nav-link" href="./contact.html">Contact</a></li>
+          <li><a class="nav-link is-active" href="https://rehmanalitech.com/" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="https://rehmanalitech.com/work.html">Work</a></li>
+          <li><a class="nav-link" href="https://rehmanalitech.com/services.html">Services</a></li>
+          <li><a class="nav-link" href="https://rehmanalitech.com/process.html">Process</a></li>
+          <li><a class="nav-link" href="https://rehmanalitech.com/contact.html">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="./contact.html" class="nav-cta">Start a project</a>
+        <a href="https://rehmanalitech.com/contact.html" class="nav-cta">Start a project</a>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="menu-bar menu-bar--top" aria-hidden="true"></span>
           <span class="menu-bar menu-bar--bot" aria-hidden="true"></span>
@@ -175,11 +216,11 @@
 
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-drawer-links">
-      <a href="./index.html" aria-current="page" style="--item-delay: 20ms"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="./work.html" style="--item-delay: 55ms"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="./services.html" style="--item-delay: 90ms"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="./process.html" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-      <a href="./contact.html" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/" aria-current="page" style="--item-delay: 20ms"><span>Home</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/work.html" style="--item-delay: 55ms"><span>Work</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/services.html" style="--item-delay: 90ms"><span>Services</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/process.html" style="--item-delay: 125ms"><span>Process</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="https://rehmanalitech.com/contact.html" style="--item-delay: 160ms"><span>Contact</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
     </div>
 
     <div class="mobile-drawer-footer">
@@ -632,11 +673,11 @@
         <div>
           <p class="footer-col-title">Pages</p>
           <ul class="footer-links">
-            <li><a href="./index.html" aria-current="page">Home</a></li>
-            <li><a href="./work.html">Work</a></li>
-            <li><a href="./services.html">Services</a></li>
-            <li><a href="./process.html">Process</a></li>
-            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="https://rehmanalitech.com/" aria-current="page">Home</a></li>
+            <li><a href="https://rehmanalitech.com/work.html">Work</a></li>
+            <li><a href="https://rehmanalitech.com/services.html">Services</a></li>
+            <li><a href="https://rehmanalitech.com/process.html">Process</a></li>
+            <li><a href="https://rehmanalitech.com/contact.html">Contact</a></li>
           </ul>
         </div>
 
