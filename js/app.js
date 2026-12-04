@@ -66,9 +66,9 @@ function initMobileDrawer() {
   });
 }
 
-/* 3. Progressive Reveal on Scroll (No hidden flash, zero blocking preloaders) */
+/* 3. Scroll-Triggered Reveal Choreography (Once-only IntersectionObserver) */
 function initScrollReveals() {
-  const nodes = $$('[data-reveal]');
+  const nodes = $$('.reveal, .reveal-left, .reveal-right, [data-reveal]');
   if (!nodes.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
@@ -87,7 +87,7 @@ function initScrollReveals() {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
   );
 
   nodes.forEach((el) => io.observe(el));

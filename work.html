@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/tokens.css?v=6">
-  <link rel="stylesheet" href="./css/styles.css?v=13">
+  <link rel="stylesheet" href="./css/styles.css?v=14">
 
   <!-- Structured Data (CollectionPage & 4 SoftwareApplication Case Studies) -->
   <script type="application/ld+json">
@@ -162,12 +162,12 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="page-hero-inner">
-          <p class="section-kicker section-kicker--light">Case Studies · 04 Flagship Systems</p>
-          <h1 id="work-heading" class="page-hero-title">
+          <p class="section-kicker section-kicker--light hero-anim-1">Case Studies · 04 Flagship Systems</p>
+          <h1 id="work-heading" class="page-hero-title hero-anim-2">
             OUR PORTFOLIO<span class="accent-dot">.</span>
           </h1>
-          <span class="accent-bar" aria-hidden="true"></span>
-          <p class="page-hero-lead">
+          <span class="accent-bar hero-anim-3" aria-hidden="true"></span>
+          <p class="page-hero-lead hero-anim-3">
             Selected software systems &amp; web applications engineered for legal chambers, tax consultancies, and commercial operations. Select any project to inspect the full case study.
           </p>
         </div>
@@ -194,7 +194,7 @@
 
         <div class="portfolio-grid">
           <!-- Card 1 -->
-          <article class="project-card" data-project="client-portal" data-category="erp" tabindex="0" role="button" aria-label="Inspect Tax and Legal Practice ERP Portal case study" data-reveal>
+          <article class="project-card reveal" data-project="client-portal" data-category="erp" tabindex="0" role="button" aria-label="Inspect Tax and Legal Practice ERP Portal case study">
             <div class="project-card-media">
               <img src="./assets/portal-ui.webp" alt="Tax and Legal Practice ERP Portal interface showing compliance overview and document vault" width="1376" height="768">
             </div>
@@ -220,7 +220,7 @@
           </article>
 
           <!-- Card 2 -->
-          <article class="project-card" data-project="ops-dashboard" data-category="pos" tabindex="0" role="button" aria-label="Inspect FBR Digital Invoicing and Cloud POS case study" data-reveal>
+          <article class="project-card reveal reveal-delay-1" data-project="ops-dashboard" data-category="pos" tabindex="0" role="button" aria-label="Inspect FBR Digital Invoicing and Cloud POS case study">
             <div class="project-card-media">
               <img src="./assets/invoicing-ui.webp" alt="FBR Digital Invoicing and Cloud POS dashboard showing itemized billing and PDF export" width="1376" height="768" loading="lazy">
             </div>
@@ -246,7 +246,7 @@
           </article>
 
           <!-- Card 3 -->
-          <article class="project-card" data-project="doc-pipeline" data-category="pos" tabindex="0" role="button" aria-label="Inspect Automated Reporting and Sheets Pipeline case study" data-reveal>
+          <article class="project-card reveal" data-project="doc-pipeline" data-category="pos" tabindex="0" role="button" aria-label="Inspect Automated Reporting and Sheets Pipeline case study">
             <div class="project-card-media">
               <img src="./assets/pipeline-ui.webp" alt="Automated Reporting and Google Sheets Pipeline showing data intake, PDF generation, and client delivery" width="1376" height="768" loading="lazy">
             </div>
@@ -272,7 +272,7 @@
           </article>
 
           <!-- Card 4 -->
-          <article class="project-card" data-project="service-suite" data-category="web" tabindex="0" role="button" aria-label="Inspect Commercial Corporate Web Platform case study" data-reveal>
+          <article class="project-card reveal reveal-delay-1" data-project="service-suite" data-category="web" tabindex="0" role="button" aria-label="Inspect Commercial Corporate Web Platform case study">
             <div class="project-card-media">
               <img src="./assets/website-ui.webp" alt="Commercial corporate web platform and client intake system interface" width="1376" height="768" loading="lazy">
             </div>
@@ -303,7 +303,7 @@
     <!-- Dark CTA Banner -->
     <section class="banner-dark" aria-labelledby="work-cta-heading">
       <div class="container">
-        <div class="banner-dark-inner" data-reveal>
+        <div class="banner-dark-inner reveal">
           <p class="section-kicker section-kicker--light">Custom Engineering</p>
           <h2 id="work-cta-heading" class="section-heading section-heading--light">
             Need a Custom System<span class="accent-dot">?</span>
@@ -395,6 +395,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=9"></script>
+  <script type="module" src="./js/app.js?v=10"></script>
 </body>
 </html>

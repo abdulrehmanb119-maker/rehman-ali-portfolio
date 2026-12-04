@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/tokens.css?v=6">
-  <link rel="stylesheet" href="./css/styles.css?v=13">
+  <link rel="stylesheet" href="./css/styles.css?v=14">
 
   <!-- Structured Data (Service, OfferCatalog & FAQPage) -->
   <script type="application/ld+json">
@@ -163,12 +163,12 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="page-hero-inner">
-          <p class="section-kicker section-kicker--light">Solutions &amp; Capabilities</p>
-          <h1 id="services-heading" class="page-hero-title">
+          <p class="section-kicker section-kicker--light hero-anim-1">Solutions &amp; Capabilities</p>
+          <h1 id="services-heading" class="page-hero-title hero-anim-2">
             OUR SERVICES<span class="accent-dot">.</span>
           </h1>
-          <span class="accent-bar" aria-hidden="true"></span>
-          <p class="page-hero-lead">
+          <span class="accent-bar hero-anim-3" aria-hidden="true"></span>
+          <p class="page-hero-lead hero-anim-3">
             Custom software, FBR Digital Invoicing (PRAL), cloud POS, and workflow automation tailored for trading, manufacturing, retail, and tax &amp; legal firms in Gujranwala and across Pakistan.
           </p>
         </div>
@@ -179,7 +179,7 @@
     <section id="erp" class="checker-row" aria-labelledby="srv-erp-heading">
       <div class="container">
         <div class="checker-grid">
-          <div class="checker-visual" data-reveal>
+          <div class="checker-visual reveal-left">
             <div class="browser-frame">
               <div class="browser-chrome" aria-hidden="true">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -191,7 +191,7 @@
             </div>
           </div>
 
-          <div class="checker-copy" data-reveal>
+          <div class="checker-copy reveal-right">
             <span class="checker-index tabular">01 · PRACTICE MANAGEMENT</span>
             <h2 id="srv-erp-heading" class="checker-title">
               Tax &amp; Legal Practice ERP<span class="accent-dot">.</span>
@@ -221,7 +221,7 @@
     <section id="fbr" class="checker-row checker-row--alt" aria-labelledby="srv-fbr-heading">
       <div class="container">
         <div class="checker-grid">
-          <div class="checker-visual" data-reveal>
+          <div class="checker-visual reveal-right">
             <div class="browser-frame">
               <div class="browser-chrome" aria-hidden="true">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -233,7 +233,7 @@
             </div>
           </div>
 
-          <div class="checker-copy" data-reveal>
+          <div class="checker-copy reveal-left">
             <span class="checker-index tabular">02 · TAX &amp; BILLING COMPLIANCE</span>
             <h2 id="srv-fbr-heading" class="checker-title">
               FBR Digital Invoicing &amp; Tax Systems<span class="accent-dot">.</span>
@@ -263,7 +263,7 @@
     <section id="pos" class="checker-row" aria-labelledby="srv-pos-heading">
       <div class="container">
         <div class="checker-grid">
-          <div class="checker-visual" data-reveal>
+          <div class="checker-visual reveal-left">
             <div class="browser-frame">
               <div class="browser-chrome" aria-hidden="true">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -275,7 +275,7 @@
             </div>
           </div>
 
-          <div class="checker-copy" data-reveal>
+          <div class="checker-copy reveal-right">
             <span class="checker-index tabular">03 · LIVE OPERATIONS</span>
             <h2 id="srv-pos-heading" class="checker-title">
               Cloud POS &amp; Inventory Management<span class="accent-dot">.</span>
@@ -305,7 +305,7 @@
     <section id="automation" class="checker-row checker-row--alt" aria-labelledby="srv-auto-heading">
       <div class="container">
         <div class="checker-grid">
-          <div class="checker-visual" data-reveal>
+          <div class="checker-visual reveal-right">
             <div class="browser-frame">
               <div class="browser-chrome" aria-hidden="true">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -317,7 +317,7 @@
             </div>
           </div>
 
-          <div class="checker-copy" data-reveal>
+          <div class="checker-copy reveal-left">
             <span class="checker-index tabular">04 · AUTOMATION &amp; WEB PLATFORMS</span>
             <h2 id="srv-auto-heading" class="checker-title">
               Custom Web Portals &amp; Automation<span class="accent-dot">.</span>
@@ -346,7 +346,7 @@
     <!-- FAQ Section (Synced with FAQPage JSON-LD Schema) -->
     <section id="services-faq" class="section-band" aria-labelledby="services-faq-heading">
       <div class="container">
-        <div style="margin-bottom: var(--space-10);" data-reveal>
+        <div style="margin-bottom: var(--space-10);" class="reveal">
           <p class="section-kicker">Common Questions</p>
           <h2 id="services-faq-heading" class="section-heading">
             Frequently Asked Questions<span class="accent-dot">.</span>
@@ -357,7 +357,7 @@
           </p>
         </div>
 
-        <div class="faq-list" data-reveal>
+        <div class="faq-list reveal reveal-delay-1">
           <div class="faq-item is-open">
             <button class="faq-trigger" type="button" aria-expanded="true">
               <span>How long does FBR Digital Invoicing integration take?</span>
@@ -468,6 +468,6 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=9"></script>
+  <script type="module" src="./js/app.js?v=10"></script>
 </body>
 </html>

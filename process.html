@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./css/tokens.css?v=6">
-  <link rel="stylesheet" href="./css/styles.css?v=13">
+  <link rel="stylesheet" href="./css/styles.css?v=14">
 
   <!-- Structured Data (FAQPage) -->
   <script type="application/ld+json">
@@ -132,12 +132,12 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="page-hero-inner">
-          <p class="section-kicker section-kicker--light">How We Work · 04 Phases</p>
-          <h1 id="process-heading" class="page-hero-title">
+          <p class="section-kicker section-kicker--light hero-anim-1">How We Work · 04 Phases</p>
+          <h1 id="process-heading" class="page-hero-title hero-anim-2">
             OUR PROCESS<span class="accent-dot">.</span>
           </h1>
-          <span class="accent-bar" aria-hidden="true"></span>
-          <p class="page-hero-lead">
+          <span class="accent-bar hero-anim-3" aria-hidden="true"></span>
+          <p class="page-hero-lead hero-anim-3">
             From discovery to production deployment—a disciplined four-step engineering workflow built for clear scope, early live validation, and dependable long-term ownership.
           </p>
         </div>
@@ -147,7 +147,7 @@
     <!-- 4-Step Split Timeline Grid -->
     <section class="section-band" aria-labelledby="framework-heading">
       <div class="container">
-        <div style="margin-bottom: var(--space-12);" data-reveal>
+        <div class="reveal" style="margin-bottom: var(--space-12);">
           <p class="section-kicker">Execution Framework</p>
           <h2 id="framework-heading" class="section-heading">
             Four Phases to Launch<span class="accent-dot">.</span>
@@ -159,7 +159,7 @@
         </div>
 
         <div class="process-grid">
-          <article class="process-step" data-reveal>
+          <article class="process-step reveal">
             <span class="process-step-num tabular">01.</span>
             <h3 class="process-step-title">Discovery &amp; Architecture</h3>
             <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
@@ -173,7 +173,7 @@
             </ul>
           </article>
 
-          <article class="process-step" data-reveal>
+          <article class="process-step reveal reveal-delay-1">
             <span class="process-step-num tabular">02.</span>
             <h3 class="process-step-title">UI/UX &amp; Prototyping</h3>
             <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
@@ -187,7 +187,7 @@
             </ul>
           </article>
 
-          <article class="process-step" data-reveal>
+          <article class="process-step reveal reveal-delay-2">
             <span class="process-step-num tabular">03.</span>
             <h3 class="process-step-title">Full-Stack Development</h3>
             <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
@@ -201,7 +201,7 @@
             </ul>
           </article>
 
-          <article class="process-step" data-reveal>
+          <article class="process-step reveal reveal-delay-3">
             <span class="process-step-num tabular">04.</span>
             <h3 class="process-step-title">Deployment &amp; Support</h3>
             <span class="accent-bar accent-bar--sm" aria-hidden="true"></span>
@@ -221,7 +221,7 @@
     <!-- FAQ Section (Synced with FAQPage JSON-LD Schema) -->
     <section class="section-band section-band--offwhite" aria-labelledby="process-faq-heading">
       <div class="container">
-        <div style="margin-bottom: var(--space-10);" data-reveal>
+        <div class="reveal" style="margin-bottom: var(--space-10);">
           <p class="section-kicker">Before We Start</p>
           <h2 id="process-faq-heading" class="section-heading">
             Common Questions<span class="accent-dot">.</span>
@@ -229,7 +229,7 @@
           <span class="accent-bar" aria-hidden="true"></span>
         </div>
 
-        <div class="faq-list" data-reveal>
+        <div class="faq-list reveal reveal-delay-1">
           <div class="faq-item is-open">
             <button class="faq-trigger" type="button" aria-expanded="true">
               <span>What do I need to prepare before reaching out?</span>
@@ -292,7 +292,7 @@
     <!-- Dark CTA Banner -->
     <section class="banner-dark" aria-labelledby="process-cta-heading">
       <div class="container">
-        <div class="banner-dark-inner" data-reveal>
+        <div class="banner-dark-inner reveal">
           <p class="section-kicker section-kicker--light">Ready to Begin</p>
           <h2 id="process-cta-heading" class="section-heading section-heading--light">
             Start Your Discovery Audit<span class="accent-dot">.</span>
@@ -360,6 +360,6 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./js/app.js?v=9"></script>
+  <script type="module" src="./js/app.js?v=10"></script>
 </body>
 </html>

@@ -203,12 +203,16 @@ summary {
   text-transform: uppercase;
   cursor: pointer;
   border: 1.5px solid transparent;
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+  transition: background-color var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1), color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
+.btn:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
 .btn:active {
-  transform: scale(0.98);
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 .btn-accent {
@@ -259,11 +263,11 @@ summary {
 .btn .icon {
   width: 16px;
   height: 16px;
-  transition: transform var(--dur-fast) ease;
+  transition: transform var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn:hover .icon {
-  transform: translateX(3px);
+  transform: translate3d(4px, 0, 0);
 }
 
 /* ==========================================================================
@@ -283,10 +287,12 @@ summary {
 }
 
 .site-header.is-scrolled {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-bottom-color: var(--border-light);
   color: var(--ink-heading);
-  box-shadow: 0 2px 16px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 18px rgba(15, 23, 42, 0.06);
 }
 
 .nav-inner {
@@ -502,6 +508,8 @@ summary {
   object-position: center;
   z-index: 0;
   opacity: 0.78;
+  will-change: transform;
+  animation: heroAmbientZoom 18s ease-in-out infinite alternate;
 }
 
 .hero-overlay {
@@ -561,7 +569,7 @@ summary {
   position: absolute;
   bottom: 28px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -573,6 +581,7 @@ summary {
   text-transform: uppercase;
   color: var(--ink-on-dark-muted);
   transition: color var(--dur-fast) ease;
+  animation: scrollCueBounce 2.2s ease-in-out infinite;
 }
 
 .hero-scroll-indicator:hover {
@@ -1035,6 +1044,13 @@ summary {
   background-color: var(--bg-dark);
   overflow: hidden;
   box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
+  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease, transform var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-frame:hover {
+  border-color: var(--accent);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(225, 29, 72, 0.18);
+  transform: translate3d(0, -2px, 0);
 }
 
 .browser-chrome {
@@ -1090,11 +1106,11 @@ summary {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform var(--dur-slow) var(--ease-editorial);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .browser-frame:hover .browser-screen img {
-  transform: scale(1.02);
+  transform: scale3d(1.03, 1.03, 1);
 }
 
 /* ==========================================================================
@@ -1160,13 +1176,13 @@ summary {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease, transform var(--dur-base) var(--ease-editorial);
+  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease, transform var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(225, 29, 72, 0.16);
+  transform: translate3d(0, -2px, 0);
 }
 
 .project-card:active {
@@ -1189,11 +1205,11 @@ summary {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform var(--dur-slow) var(--ease-editorial);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover .project-card-media img {
-  transform: scale(1.03);
+  transform: scale3d(1.03, 1.03, 1);
 }
 
 .project-card-body {
@@ -1947,19 +1963,124 @@ summary {
   transform: translateY(0);
 }
 
-/* Subtle Reveal Motion (Progressive — never hides content if JS disabled) */
+/* ==========================================================================
+   GPU-Accelerated Editorial Animations & Scroll Reveal Choreography
+   Strictly GPU-composited properties (transform & opacity) for 60fps mobile.
+   ========================================================================== */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroAmbientZoom {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+  to {
+    transform: scale3d(1.06, 1.06, 1);
+  }
+}
+
+@keyframes scrollCueBounce {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-50%, 6px, 0);
+  }
+}
+
+.hero-anim-1,
+.hero-anim-2,
+.hero-anim-3,
+.hero-anim-4 {
+  animation: heroFadeUp 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-anim-1 { animation-delay: 0.1s; }
+.hero-anim-2 { animation-delay: 0.2s; }
+.hero-anim-3 { animation-delay: 0.35s; }
+.hero-anim-4 { animation-delay: 0.5s; }
+
+/* Service, Process & Contact Card Crimson Accent Micro-Interactions */
+.split-cell-icon,
+.contact-info-icon {
+  transition: border-color var(--dur-base) ease, color var(--dur-base) ease, background-color var(--dur-base) ease, transform var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-cell:hover .split-cell-icon,
+.contact-info-item:hover .contact-info-icon {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translate3d(0, -2px, 0);
+}
+
+.process-step {
+  transition: background-color var(--dur-base) ease, box-shadow var(--dur-base) ease;
+}
+
+.process-step:hover {
+  background-color: var(--bg-offwhite);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.checker-row {
+  overflow-x: clip;
+}
+
+/* Scroll-Triggered Reveal Choreography (Progressive — visible if JS disabled) */
+.js-ready .reveal,
+.js-ready .reveal-left,
+.js-ready .reveal-right,
 .js-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 420ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1), transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
+@media (min-width: 960px) {
+  .js-ready .reveal-left {
+    transform: translate3d(-28px, 0, 0);
+  }
+
+  .js-ready .reveal-right {
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+.js-ready .reveal.is-visible,
+.js-ready .reveal-left.is-visible,
+.js-ready .reveal-right.is-visible,
 .js-ready [data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
+.js-ready .reveal-delay-1 { transition-delay: 100ms; }
+.js-ready .reveal-delay-2 { transition-delay: 200ms; }
+.js-ready .reveal-delay-3 { transition-delay: 300ms; }
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-bg-img,
+  .hero-scroll-indicator,
+  .hero-anim-1,
+  .hero-anim-2,
+  .hero-anim-3,
+  .hero-anim-4 {
+    animation: none !important;
+  }
+
+  .js-ready .reveal,
+  .js-ready .reveal-left,
+  .js-ready .reveal-right,
   .js-ready [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
