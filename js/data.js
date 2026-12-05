@@ -5,6 +5,7 @@
 
 export const PROFILE = {
   name: 'Rehman Ali Tech',
+  founder: 'Rehman Ali',
   location: 'Gujranwala, Punjab, Pakistan',
   email: 'abdulrehmanb119@gmail.com',
   phone: '0325-2951875',
@@ -22,67 +23,99 @@ export const CONTACT_CONFIG = {
 
 export const PROJECTS = [
   {
-    id: 'client-portal',
-    name: 'Tax & Legal Practice ERP Portal',
-    category: 'ERP & Legal Tech',
-    filterKey: 'erp',
-    image: './assets/portal-ui.webp',
-    imageAlt: 'Tax and Legal Practice ERP Portal interface showing compliance overview, cause lists, and document vault',
-    tagline: 'Centralizing manual case diaries, daily cause lists, hearing schedules, and client tax compliance records with role-based permissions.',
+    id: 'service-suite',
+    name: 'Commercial Brand Platform & SaaS Portal',
+    category: 'Websites & SaaS',
+    filterKey: 'websites-saas',
+    image: './assets/website-ui.webp',
+    imageAlt: 'Commercial corporate web platform and SaaS onboarding portal interface',
+    tagline: 'High-converting corporate editorial web presence paired with multi-tenant SaaS client onboarding and technical SEO.',
     problem:
-      'Legal chambers and tax advisory firms relied on scattered physical diaries, spreadsheets, and chat messages to track daily hearings, filing deadlines, and client records—leading to missed follow-ups and limited partner visibility.',
+      'Outdated templates hid core software capabilities, loaded sluggishly over mobile networks, and lacked structured account onboarding for incoming B2B clients.',
     solution:
-      'Engineered a unified practice management ERP featuring automated digital cause lists, centralized case and court logs, client tax compliance trackers, granular role permissions (partners, associates, clerks), and an organized document vault.',
+      'Designed and shipped a fast, responsive Next.js commercial platform with editorial split-grid hierarchy, JSON-LD SEO schema, role-based workspace provisioning, and instant lead qualification.',
     impact:
-      'Replaced fragmented diaries with a single real-time command center so partners have live visibility across every active file while staff cut daily coordination overhead.',
-    stack: ['React', 'Next.js', 'Firebase', 'Tailwind CSS', 'Role-Based Auth']
+      'Delivered sub-second mobile page loads, higher qualified commercial inquiries, and a unified portal entry point for recurring clients.',
+    stack: ['Next.js', 'React', 'Vercel', 'Technical SEO', 'RBAC Auth']
+  },
+  {
+    id: 'ai-workflow-suite',
+    name: 'AI Document Parsing & Smart Support Assistant',
+    category: 'AI & Automation',
+    filterKey: 'ai-automation',
+    image: './assets/pipeline-ui.webp',
+    imageAlt: 'AI document extraction pipeline and automated support routing console',
+    tagline: 'Intelligent document parsing, automated data validation, and AI-assisted client support synced directly into operational cloud tables.',
+    problem:
+      'Operations staff spent hours manually re-keying incoming supplier invoices, PDF purchase orders, and repetitive support queries across spreadsheets and messaging apps.',
+    solution:
+      'Built an AI-powered intake workflow that extracts structured line items, taxes, and customer entities from uploaded PDFs/images, routes exceptions for review, and triggers smart responses.',
+    impact:
+      'Reduced manual document entry overhead by over 75% while giving customer teams structured, searchable records within seconds of upload.',
+    stack: ['AI LLM APIs', 'Next.js', 'Firebase', 'OCR Pipeline', 'Webhooks']
   },
   {
     id: 'ops-dashboard',
-    name: 'FBR Digital Invoicing & Cloud POS',
-    category: 'POS & Dashboards',
-    filterKey: 'pos',
+    name: 'Executive Analytics & Cloud POS (FBR/PRAL Ready)',
+    category: 'Dashboards & POS',
+    filterKey: 'dashboards-pos',
     image: './assets/invoicing-ui.webp',
-    imageAlt: 'FBR Digital Invoicing and Cloud POS dashboard showing itemized billing, client ledgers, and PDF export',
-    tagline: 'PRAL electronic invoicing integration, automated sales tax splits, real-time inventory ledgers, and instant branded PDF billing.',
+    imageAlt: 'Executive revenue dashboard, Cloud POS, and FBR digital invoicing billing terminal',
+    tagline: 'Multi-branch retail and wholesale Cloud POS featuring live margin dashboards, stock alerts, PDF billing, and FBR/PRAL digital invoicing compatibility.',
     problem:
-      'Commercial billing teams depended on manual multi-tab spreadsheets where sales tax calculation errors, missing invoice sequences, and slow reconciliation delayed receivables and complicated FBR compliance.',
+      'Growing trading and retail businesses relied on disconnected counters and error-prone spreadsheets that delayed daily profit visibility, stock reordering, and tax compliance.',
     solution:
-      'Built a fast browser-based invoicing and POS dashboard with PRAL/FBR digital invoicing hooks, one-click itemized PDF invoices, automated withholding and sales tax calculations, live inventory sync, and paid/overdue client ledgers.',
+      'Engineered a browser-based Cloud POS and executive KPI dashboard with real-time branch reporting, barcode checkout, customer ledgers, branded PDFs, and seamless FBR/PRAL invoice syncing.',
     impact:
-      'Eliminated spreadsheet calculation errors, accelerated invoice generation from hours to seconds, and delivered audit-ready ledgers accessible from desktop and mobile.',
+      'Eliminated calculation errors, gave leadership live branch-level margin visibility from desktop or mobile, and sped up counter checkout and digital tax reporting.',
     stack: ['React', 'Firebase', 'PRAL / FBR API', 'PDF Engine', 'Tailwind CSS']
   },
   {
-    id: 'doc-pipeline',
-    name: 'Automated Reporting & Sheets Pipeline',
-    category: 'POS & Dashboards',
-    filterKey: 'pos',
-    image: './assets/pipeline-ui.webp',
-    imageAlt: 'Automated Reporting and Google Sheets Pipeline showing data intake, PDF report builder, and WhatsApp/email delivery',
-    tagline: 'Turning slow spreadsheet routines into automated Google Apps Script pipelines with scheduled PDF reports and WhatsApp/email alerts.',
+    id: 'b2b-commerce-portal',
+    name: 'B2B E-Commerce Storefront & Order Portal',
+    category: 'Websites & SaaS',
+    filterKey: 'websites-saas',
+    image: './assets/website-ui.webp',
+    imageAlt: 'B2B e-commerce catalog, tier pricing, and self-service wholesale order portal',
+    tagline: 'Custom B2B storefront and self-service distributor dashboard with tiered wholesale pricing, credit limits, and live shipment status.',
     problem:
-      'Operations teams spent hours every week copying raw figures across Google Sheets, formatting client PDFs by hand, and manually messaging clients for approvals and status updates.',
+      'Distributors placed bulk orders over scattered voice notes and PDF price lists, creating pricing mistakes, stock conflicts, and delayed invoice follow-ups.',
     solution:
-      'Created an automated data pipeline combining Google Cloud / Apps Script with structured web forms, multi-step approval routing, templated PDF generation, and automated client delivery notifications.',
+      'Created a dedicated web storefront and client dashboard where approved buyers browse live catalog stock, view account-specific pricing tiers, place repeat orders, and download statements.',
     impact:
-      'Converted repetitive back-office formatting into a reliable one-click workflow with consistent reporting quality and faster client turnaround.',
+      'Enabled 24/7 self-service ordering across regional buyers and cut order-confirmation back-and-forth across sales desks.',
+    stack: ['Next.js', 'React', 'Cloud Database', 'Client Portal', 'Stripe / Local Gateways']
+  },
+  {
+    id: 'doc-pipeline',
+    name: 'Workflow & WhatsApp Reporting Pipeline',
+    category: 'AI & Automation',
+    filterKey: 'ai-automation',
+    image: './assets/pipeline-ui.webp',
+    imageAlt: 'Automated workflow and Google Apps Script PDF and WhatsApp reporting pipeline',
+    tagline: 'Connecting cloud databases, web intake forms, Google Apps Script, automated PDF reports, and instant WhatsApp/email client notifications.',
+    problem:
+      'Back-office teams repeated manual copy-paste routines weekly across Google Sheets, hand-formatted PDF summaries, and chased approvals through chat.',
+    solution:
+      'Architected an end-to-end automation pipeline linking structured web forms with Apps Script / webhook workers for scheduled PDF generation, multi-step approvals, and WhatsApp alerts.',
+    impact:
+      'Converted hours of repetitive weekly administration into zero-touch scheduled execution with consistent branded client reporting.',
     stack: ['Google Apps Script', 'Google Cloud', 'REST APIs', 'PDF Automation', 'WhatsApp Alerts']
   },
   {
-    id: 'service-suite',
-    name: 'Commercial Corporate Web Platform',
-    category: 'Web Platforms',
-    filterKey: 'web',
-    image: './assets/website-ui.webp',
-    imageAlt: 'Commercial corporate web platform and structured client intake system interface',
-    tagline: 'High-speed editorial corporate web presence engineered for technical SEO discoverability, authority, and structured lead capture.',
+    id: 'client-portal',
+    name: 'Enterprise Tax & Legal Practice ERP',
+    category: 'Enterprise & Legal ERP',
+    filterKey: 'enterprise-erp',
+    image: './assets/portal-ui.webp',
+    imageAlt: 'Enterprise tax and legal practice ERP interface showing compliance overview and document vault',
+    tagline: 'Internal operations ERP centralizing case diaries, digital cause lists, filing deadlines, staff RBAC permissions, and encrypted client document vaults.',
     problem:
-      'Outdated corporate templates obscured core commercial capabilities, loaded slowly on mobile networks, and created friction before B2B buyers could request a quote.',
+      'Advisory firms and multi-partner chambers struggled with physical diaries, scattered folders, and fragmented Excel sheets—causing coordination bottlenecks and limited oversight.',
     solution:
-      'Designed and shipped a fast, responsive corporate platform with crisp split-grid editorial hierarchy, structured JSON-LD SEO architecture, instant client intake routing, and a scalable foundation ready for future client portals.',
+      'Built a tailored enterprise practice ERP uniting daily cause lists, automated tax filing trackers, partner/associate/clerk role permissions, billing logs, and an encrypted client vault.',
     impact:
-      'Established immediate commercial credibility on every screen size with a frictionless path from first search visit to qualified project inquiry.',
-    stack: ['Next.js', 'Tailwind CSS', 'Vercel', 'Technical SEO', 'Client Intake']
+      'Replaced manual office diaries with a real-time cloud command center offering full partner accountability and instant file retrieval.',
+    stack: ['React', 'Next.js', 'Firebase', 'Role-Based Auth', 'Tailwind CSS']
   }
 ];

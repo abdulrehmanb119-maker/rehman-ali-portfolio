@@ -4,7 +4,7 @@
    Case Study Modal, FAQ Accordion, Static-Safe Contact Form & Subtle Reveals.
    ========================================================================== */
 
-import { PROFILE, CONTACT_CONFIG, PROJECTS } from './data.js';
+import { PROFILE, CONTACT_CONFIG, PROJECTS } from './data.js?v=6';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -93,22 +93,79 @@ function initScrollReveals() {
   nodes.forEach((el) => io.observe(el));
 }
 
-/* 4. Instant Portfolio Category Filter (Work Page — Zero Preloader) */
+/* 4. Interactive Live UI Mockup Tabs (Home Page Showcase) */
+function initLiveMockupTabs() {
+  const root = $('#live-showcase');
+  if (!root) return;
+
+  const tabs = $$('[role="tab"]', root);
+  const panels = $$('[role="tabpanel"]', root);
+  const urlBar = $('#mockup-url', root);
+  if (!tabs.length || !panels.length) return;
+
+  const activate = (nextTab, moveFocus = false) => {
+    const targetId = nextTab.getAttribute('aria-controls');
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.setAttribute('tabindex', selected ? '0' : '-1');
+    });
+
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== targetId;
+    });
+
+    if (urlBar && nextTab.dataset.url) {
+      urlBar.textContent = nextTab.dataset.url;
+    }
+
+    if (moveFocus) {
+      nextTab.focus();
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab, false));
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      if (e.key === 'ArrowRight') nextIdx = (index + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+      if (nextIdx !== null) {
+        e.preventDefault();
+        activate(tabs[nextIdx], true);
+      }
+    });
+  });
+}
+
+/* 5. Instant Portfolio Category Filter (Work Page — 5 Tabs + Live Count) */
 function initWorkFilter() {
   const bar = $('#work-filter');
   if (!bar) return;
 
   const tabs = $$('.filter-tab', bar);
   const cards = $$('.project-card[data-category]');
+  const countEl = $('#work-filter-count');
 
   const applyFilter = (key) => {
+    let visibleCount = 0;
     tabs.forEach((tab) => {
       tab.setAttribute('aria-pressed', String(tab.dataset.filter === key));
     });
     cards.forEach((card) => {
       const match = key === 'all' || card.dataset.category === key;
       card.classList.toggle('is-hidden', !match);
+      if (match) {
+        card.classList.add('is-visible');
+        visibleCount += 1;
+      }
     });
+    if (countEl) {
+      countEl.textContent = `Showing ${visibleCount} of ${cards.length} systems`;
+    }
   };
 
   tabs.forEach((tab) => {
@@ -116,7 +173,7 @@ function initWorkFilter() {
   });
 }
 
-/* 5. Case Study Modal Sheet */
+/* 6. Case Study Modal Sheet */
 function initCaseStudyModal() {
   const backdrop = $('#sheet-backdrop');
   const content = $('#sheet-content');
@@ -134,8 +191,10 @@ function initCaseStudyModal() {
   const render = (index) => {
     activeIndex = (index + PROJECTS.length) % PROJECTS.length;
     const project = PROJECTS[activeIndex];
+    const curr = String(activeIndex + 1).padStart(2, '0');
+    const total = String(PROJECTS.length).padStart(2, '0');
     if (topTitle) topTitle.textContent = project.category;
-    if (counter) counter.textContent = `0${activeIndex + 1} / 0${PROJECTS.length}`;
+    if (counter) counter.textContent = `${curr} / ${total}`;
 
     content.innerHTML = `
       <div>
@@ -165,7 +224,7 @@ function initCaseStudyModal() {
         </div>
       </div>
       <div style="padding-top: 8px;">
-        <a href="https://rehmanalitech.com/contact.html" class="btn btn-accent">Request Similar System</a>
+        <a href="https://rehmanalitech.com/contact.html#scope-estimator" class="btn btn-accent">Scope Similar System</a>
       </div>
     `;
     content.scrollTop = 0;
@@ -218,7 +277,7 @@ function initCaseStudyModal() {
   }
 }
 
-/* 6. FAQ Accordion (Services & Process Pages) */
+/* 7. FAQ Accordion (Home, Services & Process Pages) */
 function initFaqAccordion() {
   const items = $$('.faq-item');
   if (!items.length) return;
@@ -240,7 +299,113 @@ function initFaqAccordion() {
   });
 }
 
-/* 7. Static-Hosting-Safe Contact Form & Copy Email Utility */
+/* 8. Interactive Project Scope Estimator (Contact Page) */
+function initScopeEstimator() {
+  const estimator = $('#scope-estimator');
+  if (!estimator) return;
+
+  const scopePills = $$('.scope-pill[data-scope]', estimator);
+  const timelinePills = $$('.scope-pill[data-timeline]', estimator);
+  const summaryText = $('#scope-summary-text', estimator);
+  const waBtn = $('#scope-wa-btn', estimator);
+  const emailBtn = $('#scope-email-btn', estimator);
+  const applyBtn = $('#scope-apply-btn', estimator);
+  const serviceSelect = $('#contact-service');
+  const messageField = $('#contact-message');
+
+  const selectedScopes = new Set();
+  let selectedTimeline = '1–2 Months';
+
+  const preset = new URLSearchParams(window.location.search).get('service');
+  if (preset) {
+    const needle = preset.toLowerCase();
+    scopePills.forEach((pill) => {
+      const label = (pill.dataset.scope || '').toLowerCase();
+      if (label.includes(needle) || needle.split(/\s+/).some((w) => w.length > 2 && label.includes(w))) {
+        selectedScopes.add(pill.dataset.scope);
+        pill.setAttribute('aria-pressed', 'true');
+      }
+    });
+  }
+
+  const updateReadout = () => {
+    const scopesArr = Array.from(selectedScopes);
+    const scopeLabel = scopesArr.length ? scopesArr.join(', ') : 'Custom Software Consultation';
+
+    if (summaryText) {
+      summaryText.textContent = scopesArr.length
+        ? `Selected Scope: ${scopeLabel} · Target Timeline: ${selectedTimeline}`
+        : `Select one or more deliverables above to generate your WhatsApp or Email scope brief (Timeline: ${selectedTimeline}).`;
+    }
+
+    const bodyText = [
+      'Hello Rehman Ali Tech,',
+      '',
+      'I would like to request a project scope & quote:',
+      `- Deliverables: ${scopeLabel}`,
+      `- Target Timeline: ${selectedTimeline}`,
+      '',
+      'Please share next steps and availability.'
+    ].join('\n');
+
+    if (waBtn) {
+      waBtn.href = `${PROFILE.whatsapp}?text=${encodeURIComponent(bodyText)}`;
+    }
+    if (emailBtn) {
+      const subject = `[Project Scope] ${scopeLabel} (${selectedTimeline})`;
+      emailBtn.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    }
+  };
+
+  scopePills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const val = pill.dataset.scope;
+      if (!val) return;
+      if (selectedScopes.has(val)) {
+        selectedScopes.delete(val);
+        pill.setAttribute('aria-pressed', 'false');
+      } else {
+        selectedScopes.add(val);
+        pill.setAttribute('aria-pressed', 'true');
+      }
+      updateReadout();
+    });
+  });
+
+  timelinePills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      selectedTimeline = pill.dataset.timeline || '1–2 Months';
+      timelinePills.forEach((p) => p.setAttribute('aria-pressed', String(p === pill)));
+      updateReadout();
+    });
+  });
+
+  applyBtn?.addEventListener('click', () => {
+    const scopesArr = Array.from(selectedScopes);
+    const scopeLabel = scopesArr.length ? scopesArr.join(', ') : 'Custom Software Consultation';
+
+    if (serviceSelect && scopesArr.length) {
+      const firstNeedle = scopesArr[0].toLowerCase().split(/[\s/]+/).find((w) => w.length > 2) || '';
+      const matchedOpt = Array.from(serviceSelect.options).find(
+        (opt) => opt.value.toLowerCase().includes(firstNeedle)
+      );
+      if (matchedOpt) serviceSelect.value = matchedOpt.value;
+    }
+
+    if (messageField) {
+      messageField.value = `Requested Deliverables: ${scopeLabel}\nTarget Timeline: ${selectedTimeline}\n\nProject Overview:\n`;
+      messageField.focus();
+    }
+
+    const inquirySection = $('#inquiry-heading');
+    inquirySection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Scope applied to inquiry form');
+  });
+
+  updateReadout();
+}
+
+/* 9. Static-Hosting-Safe Contact Form & Copy Email Utility */
 function initContactForm() {
   const copyBtn = $('#copy-email-btn');
   copyBtn?.addEventListener('click', async () => {
@@ -255,7 +420,7 @@ function initContactForm() {
   const form = $('#contact-form');
   if (!form) return;
 
-  // Pre-select service dropdown if passed via ?service=... from Services REQUEST DEMO buttons
+  // Pre-select service dropdown if passed via ?service=...
   const serviceSelect = $('#contact-service');
   const params = new URLSearchParams(window.location.search);
   const preset = params.get('service');
@@ -334,8 +499,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyHeader();
   initMobileDrawer();
   initScrollReveals();
+  initLiveMockupTabs();
   initWorkFilter();
   initCaseStudyModal();
   initFaqAccordion();
+  initScopeEstimator();
   initContactForm();
 });
