@@ -2090,18 +2090,8 @@ summary {
 }
 
 /* ==========================================================================
-   Hero Founder Attribution & Hash Anchor Helper
+   Hash Anchor Offset Helper
    ========================================================================== */
-.hero-founder {
-  font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-on-dark-muted);
-  margin-top: var(--space-5);
-}
-
 .anchor-offset {
   display: block;
   height: 0;
@@ -2304,14 +2294,6 @@ summary {
   line-height: 1.15;
 }
 
-.mock-kpi-delta {
-  display: inline-block;
-  margin-top: var(--space-2);
-  font-size: 12px;
-  font-weight: 600;
-  color: #047857;
-}
-
 .mock-chart-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -2470,28 +2452,16 @@ summary {
 
 .mock-badge {
   font-family: var(--font-heading);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 4px 8px;
+  padding: 3px 8px;
   border-radius: var(--radius-sharp);
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-strong);
-  color: var(--ink-heading);
+  background-color: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--ink-muted);
   white-space: nowrap;
-}
-
-.mock-badge--accent {
-  background-color: var(--accent-soft);
-  border-color: var(--accent-border);
-  color: var(--accent);
-}
-
-.mock-badge--ok {
-  background-color: rgba(4, 120, 87, 0.08);
-  border-color: rgba(4, 120, 87, 0.25);
-  color: #047857;
 }
 
 /* AI Workflow Panel */
@@ -2659,14 +2629,6 @@ summary {
   border-color: var(--accent);
   color: var(--accent);
   background-color: var(--accent-soft);
-}
-
-.bento-num {
-  font-family: var(--font-heading);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--ink-muted);
 }
 
 .bento-title {
